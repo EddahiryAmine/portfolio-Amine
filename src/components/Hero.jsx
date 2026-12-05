@@ -4,6 +4,7 @@ import Marquee from "./Marquee.jsx";
 import Rise from "./Rise.jsx";
 import { COMPANY, PROFILE, ROLE } from "../data/content.js";
 import { useT } from "../i18n/lang.jsx";
+import { unlockAudio } from "../lib/audioUnlock.js";
 import { reducedMotion } from "../hooks/useReducedMotion.js";
 import portrait from "../assets/amine.webp";
 import capLogo from "../assets/logos/capgemini.png";
@@ -49,7 +50,7 @@ export default function Hero({ ready, onSwitch }) {
 
       <div className="h2-left">
         <Rise delay={0.42}>
-          <button className="wr-launch" onClick={() => setStory(true)} onPointerEnter={() => import("./Wrapped.jsx")}>
+          <button className="wr-launch" onClick={() => { unlockAudio(); setStory(true); }} onPointerEnter={() => import("./Wrapped.jsx")}>
             <span className="wr-launch-av"><img src={portrait} alt="" /></span>
             <span className="wr-launch-t"><b>{lang === "en" ? "Discover Amine" : "Découvrir Amine"}</b><small>{lang === "en" ? "My story in 1 minute" : "Mon parcours en 1 minute"}</small></span>
             <span className="wr-launch-play"><Icon name="play" size={13} /></span>

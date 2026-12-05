@@ -169,3 +169,11 @@
 .s-photo, .s-flash { align-items: stretch; }
 .wr-collage { inset: 13% 6% auto; }
 .wr .wr-slide { padding: 0; margin: 0; } /* annule le padding global des <section> du site */
+
+/* Son : bouton sous-titres + sous-titres */
+.wr-top .wr-cc { width: auto; padding: 0 10px; border-radius: 99px; font: 800 11px "Inter", system-ui, sans-serif; letter-spacing: 0.06em; opacity: 0.75; }
+.wr-top .wr-cc.on { opacity: 1; background: var(--ink); color: var(--bg); }
+.wr-caption { position: absolute; z-index: 6; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px);
+  margin: 0; padding: 8px 14px; border-radius: 12px; background: rgba(0, 0, 0, 0.72); color: #fff; font: 600 14.5px/1.35 "Inter", system-ui, sans-serif; text-align: center;
+  backdrop-filter: blur(6px); animation: wrCap 0.4s 0.35s ease both; pointer-events: none; }
+@keyframes wrCap { from { opacity: 0; transform: translate(-50%, 8px); } }

@@ -1,0 +1,40 @@
+{
+ "fr": {
+  "pro-intro": "Salut, moi c’est Amine Eddahiry. Viens, je te raconte.",
+  "pro-today": "Aujourd’hui, je suis ingénieur logiciel chez Capgemini, à Casablanca.",
+  "pro-path": "Mon parcours, en quatre étapes : de BS-Link à Capgemini.",
+  "pro-certs": "Vingt et une certifications, dont Oracle Java SE 17.",
+  "pro-numbers": "Sept projets, quarante-deux technologies, trois langues.",
+  "pro-top": "Mon top 5 : C#, .NET, Oracle, Azure DevOps et Swagger.",
+  "pro-school": "Côté études : un diplôme d’ingénieur MIAGE, à l’EMSI.",
+  "pro-photo": "Et quand je ne code pas… je photographie la ville.",
+  "pro-song": "Ma chanson en boucle : Before I Go.",
+  "pro-end": "Et maintenant ? À toi de jouer.",
+  "perso-intro": "Bienvenue de mon côté perso.",
+  "perso-pcount": "Quarante photos, et ça continue.",
+  "perso-flash": "Les rues, les marinas, les couchers de soleil.",
+  "perso-series": "Voici mes séries préférées.",
+  "perso-fav": "Ma lumière préférée ? La golden hour.",
+  "perso-song": "Et toujours une chanson en fond.",
+  "perso-end": "Merci d’être passé."
+ },
+ "en": {
+  "pro-intro": "Hi, I’m Amine Eddahiry. Come on, let me show you.",
+  "pro-today": "Today, I’m a software engineer at Capgemini, in Casablanca.",
+  "pro-path": "My journey, in four steps: from BS-Link to Capgemini.",
+  "pro-certs": "Twenty-one certifications, including Oracle Java SE 17.",
+  "pro-numbers": "Seven projects, forty-two technologies, three languages.",
+  "pro-top": "My top five: C#, .NET, Oracle, Azure DevOps and Swagger.",
+  "pro-school": "Education: a MIAGE engineering degree, at EMSI.",
+  "pro-photo": "And when I’m not coding… I photograph the city.",
+  "pro-song": "My song on repeat: Before I Go.",
+  "pro-end": "What’s next? Your move.",
+  "perso-intro": "Welcome to my personal side.",
+  "perso-pcount": "Forty photos, and counting.",
+  "perso-flash": "Streets, marinas, sunsets.",
+  "perso-series": "Here are my favorite series.",
+  "perso-fav": "My favorite light? Golden hour.",
+  "perso-song": "And always a song in the background.",
+  "perso-end": "Thanks for stopping by."
+ }
+}

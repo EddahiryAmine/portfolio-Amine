@@ -9,7 +9,14 @@ import portrait from "../assets/amine.webp";
 import capgemini from "../assets/logos/capgemini.png";
 import eqdom from "../assets/logos/eqdom.png";
 import cvPdf from "../assets/CV_Amine_Eddahiry.pdf";
+import { createStoryAudio } from "../lib/storyAudio.js";
+import CAPTIONS from "../assets/story/captions.json";
 import "../styles/wrapped.css";
+
+// Voix de la story (une par diapositive et par langue) : fichiers chargés seulement à l'ouverture.
+const VOICE = Object.fromEntries(Object.entries(import.meta.glob("../assets/story/*.mp3", { eager: true, query: "?url", import: "default" }))
+  .map(([p, u]) => [p.split("/").pop().replace(/\.mp3$/, ""), u]));
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } return null; };
 
 // « Découvrir Amine » : récit plein écran façon Wrapped.
 // Compte à rebours, vagues de couleur qui partent du doigt, mots géants qui défilent, photos en rafale.
@@ -23,7 +30,7 @@ const L = {
     certs: "certifications", certsSub: "dont Oracle Certified Professional, Java SE 17", numbers: "Et aussi", projects: "projets", techs: "technologies", langs: "langues",
     top: "Mon top 5", topSub: "technologies que j’utilise le plus", school: "Côté études", photo: "Quand je ne code pas…", photoSub: "je photographie la ville",
     photoN: "{n} photos dans ma galerie", song: "Ma chanson en boucle", end: "Et maintenant ?", projectsBtn: "Voir mes projets", cv: "Télécharger le CV",
-    review: "Laisser un avis", perso: "Côté perso", contact: "Me contacter", replay: "Revoir", close: "Fermer", prev: "Précédent", next: "Suivant", pause: "Pause", play: "Lecture",
+    review: "Laisser un avis", perso: "Côté perso", contact: "Me contacter", replay: "Revoir", close: "Fermer", prev: "Précédent", next: "Suivant", pause: "Pause", play: "Lecture", soundOn: "Couper le son", soundOff: "Activer le son", cc: "Sous-titres",
     pIntro: "Le côté perso de", pCount: "photos", pCountSub: "prises dans les rues, les marinas et les couchers de soleil", pSeries: "Mes séries préférées",
     pFav: "Ma lumière préférée", pFavSub: "{n} photos dans cette série", pGallery: "Voir la galerie", pPro: "Retour au côté pro", insta: "Instagram",
   },
@@ -32,7 +39,7 @@ const L = {
     certs: "certifications", certsSub: "including Oracle Certified Professional, Java SE 17", numbers: "Also", projects: "projects", techs: "technologies", langs: "languages",
     top: "My top 5", topSub: "technologies I use the most", school: "Education", photo: "When I’m not coding…", photoSub: "I photograph the city",
     photoN: "{n} photos in my gallery", song: "My song on repeat", end: "What’s next?", projectsBtn: "See my projects", cv: "Download my CV",
-    review: "Leave a review", perso: "Personal side", contact: "Contact me", replay: "Replay", close: "Close", prev: "Previous", next: "Next", pause: "Pause", play: "Play",
+    review: "Leave a review", perso: "Personal side", contact: "Contact me", replay: "Replay", close: "Close", prev: "Previous", next: "Next", pause: "Pause", play: "Play", soundOn: "Mute", soundOff: "Unmute", cc: "Subtitles",
     pIntro: "The personal side of", pCount: "photos", pCountSub: "taken in streets, marinas and sunsets", pSeries: "My favorite series",
     pFav: "My favorite light", pFavSub: "{n} photos in this series", pGallery: "See the gallery", pPro: "Back to the pro side", insta: "Instagram",
   },
@@ -84,6 +91,10 @@ export default function Wrapped({ onClose, onSwitch, mode = "pro" }) {
   const [shown, setShown] = useState(null); // couleur de fond affichée (en retard sur la vague)
   const [flood, setFlood] = useState(null); // { color, x, y, id }
   const [paused, setPaused] = useState(false);
+  const [sound, setSound] = useState(store("wr-sound") !== "off");
+  const [cc, setCc] = useState(store("wr-cc") === "on");
+  const [voiceMs, setVoiceMs] = useState(0);
+  const audio = useRef(null);
   const hold = useRef(null), root = useRef(null), origin = useRef(null);
 
   const first = PROFILE.name.split(" ")[0];
@@ -245,6 +256,8 @@ export default function Wrapped({ onClose, onSwitch, mode = "pro" }) {
     const o = origin.current || { x: innerWidth / 2, y: innerHeight / 2 };
     origin.current = null;
     setFlood({ color: COLORS[slides[to].bg], x: o.x, y: o.y, id: Date.now() });
+    audio.current?.whoosh();
+    setVoiceMs(0);
     setI(to);
   }
   const next = () => change(i + 1), prev = () => change(i - 1);
@@ -254,18 +267,41 @@ export default function Wrapped({ onClose, onSwitch, mode = "pro" }) {
     const t = setTimeout(() => { setShown(slides[i].bg); setFlood(null); }, reduced() ? 0 : 750);
     return () => clearTimeout(t);
   }, [flood]);
-  // Compte à rebours
+  // Son : moteur créé à l'ouverture, voix préchargées, tout s'arrête à la fermeture
   useEffect(() => {
-    if (count <= 0) return;
+    const a = createStoryAudio();
+    audio.current = a;
+    if (!a) return;
+    a.setMuted(store("wr-sound") === "off");
+    slides.forEach((x) => a.load(VOICE[`${mode}-${x.k}-${lang}`]));
+    return () => { a.stop(); audio.current = null; };
+  }, []);
+  // Voix de la diapositive affichée ; la durée de la diapositive s'adapte à la voix
+  useEffect(() => {
+    if (count > 0 || !audio.current) return;
+    let live = true;
+    audio.current.voice(VOICE[`${mode}-${cur.k}-${lang}`]).then((d) => { if (live && d) setVoiceMs(Math.round(d * 1000)); });
+    return () => { live = false; };
+  }, [i, count]);
+  useEffect(() => { if (!audio.current) return; paused ? audio.current.pause() : audio.current.resume(); }, [paused]);
+  const toggleSound = () => { audio.current?.resume(); const v = !sound; setSound(v); store("wr-sound", v ? "on" : "off"); audio.current?.setMuted(!v); };
+  const toggleCc = () => { const v = !cc; setCc(v); store("wr-cc", v ? "on" : "off"); };
+  const caption = (CAPTIONS[lang] || CAPTIONS.fr)[`${mode}-${cur.k}`];
+  const slideMs = Math.max(cur.ms || SLIDE_MS, voiceMs ? voiceMs + 1500 : 0);
+
+  // Compte à rebours (bips), puis la musique démarre
+  useEffect(() => {
+    if (count <= 0) { audio.current?.startMusic(); return; }
+    audio.current?.blip(count === 1);
     const t = setTimeout(() => setCount((c) => c - 1), 750);
     return () => clearTimeout(t);
   }, [count]);
   // Avance automatique
   useEffect(() => {
     if (count > 0 || paused || cur.auto === false) return;
-    const t = setTimeout(next, cur.ms || SLIDE_MS);
+    const t = setTimeout(next, slideMs);
     return () => clearTimeout(t);
-  }, [i, paused, count]);
+  }, [i, paused, count, slideMs]);
   // Clavier, défilement bloqué
   useEffect(() => {
     const key = (e) => {
@@ -284,6 +320,7 @@ export default function Wrapped({ onClose, onSwitch, mode = "pro" }) {
   const up = (e) => {
     if (hold.current === "held") { hold.current = null; setPaused(false); return; }
     clearTimeout(hold.current); hold.current = null;
+    if (!paused) audio.current?.resume(); // un appui débloque le son si le navigateur l’avait bloqué
     if (e.target.closest("a, button")) return;
     origin.current = { x: e.clientX, y: e.clientY };
     const r = e.currentTarget.getBoundingClientRect();
@@ -308,12 +345,14 @@ export default function Wrapped({ onClose, onSwitch, mode = "pro" }) {
         <div className="wr-bars">
           {slides.map((x, k) => (
             <span key={x.k} className={k < i ? "done" : k === i ? "cur" + (paused ? " paused" : "") : ""}>
-              <i key={k === i ? "c" + i : "n"} style={k === i ? { animationDuration: (cur.auto === false ? 1 : cur.ms || SLIDE_MS) + "ms" } : undefined} />
+              <i key={k === i ? "c" + i : "n"} style={k === i ? { animationDuration: (cur.auto === false ? 1 : slideMs) + "ms" } : undefined} />
             </span>
           ))}
         </div>
         <div className="wr-top">
           <span className="wr-me"><img src={portrait} alt="" />{PROFILE.name}</span>
+          <button onClick={toggleCc} className={"wr-cc" + (cc ? " on" : "")} aria-label={s.cc} aria-pressed={cc}>CC</button>
+          <button onClick={toggleSound} aria-label={sound ? s.soundOn : s.soundOff}><Icon name={sound ? "volume" : "mute"} size={17} /></button>
           <button onClick={() => setPaused(!paused)} aria-label={paused ? s.play : s.pause}><Icon name={paused ? "play" : "pause"} size={16} /></button>
           <button onClick={onClose} aria-label={s.close}><Icon name="close" size={20} /></button>
         </div>
@@ -321,6 +360,7 @@ export default function Wrapped({ onClose, onSwitch, mode = "pro" }) {
           onPointerLeave={() => { if (hold.current === "held") setPaused(false); clearTimeout(hold.current); hold.current = null; }}>
           <section className={"wr-slide s-" + cur.k + (cur.full ? " full" : "")} key={cur.k + i}>{cur.body()}</section>
         </div>
+        {(cc || !sound) && caption && <p className="wr-caption" key={"cap" + i} aria-live="polite">{caption}</p>}
       </div>
       <button className="wr-nav l" onClick={(e) => { origin.current = { x: e.clientX || innerWidth / 2, y: e.clientY || innerHeight / 2 }; prev(); }} aria-label={s.prev} disabled={i === 0}>‹</button>
       <button className="wr-nav r" onClick={(e) => { origin.current = { x: e.clientX || innerWidth / 2, y: e.clientY || innerHeight / 2 }; next(); }} aria-label={s.next} disabled={i === n - 1}>›</button>

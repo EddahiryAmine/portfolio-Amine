@@ -11,6 +11,7 @@ import PhotoWall from "../components/PhotoWall.jsx";
 import { PHOTOS } from "../data/photos.js";
 import { PROFILE, SPOTIFY } from "../data/content.js";
 import { useT } from "../i18n/lang.jsx";
+import { unlockAudio } from "../lib/audioUnlock.js";
 import me1 from "../assets/perso-1.webp";
 import me2 from "../assets/perso-2.webp";
 import me3 from "../assets/perso-3.webp";
@@ -51,7 +52,7 @@ export default function Photography({ onSwitch }) {
         <h1 aria-label={TITLE} key={TITLE}>{[...TITLE].map((ch, i) => <span key={i} style={{ "--i": i }} aria-hidden="true">{ch}</span>)}</h1>
         <div className="phero-grid">
           <div>
-            <button className="wr-launch perso-launch" onClick={() => setStory(true)}>
+            <button className="wr-launch perso-launch" onClick={() => { unlockAudio(); setStory(true); }}>
               <span className="wr-launch-av"><img src={me1} alt="" /></span>
               <span className="wr-launch-t"><b>{lang === "en" ? "My photo story" : "Ma story photo"}</b><small>{lang === "en" ? "The city through my lens, in 1 minute" : "La ville à travers mon objectif, en 1 minute"}</small></span>
               <span className="wr-launch-play"><Icon name="play" size={13} /></span>
