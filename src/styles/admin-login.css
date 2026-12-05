@@ -4,14 +4,61 @@
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
 body:has(.lg-page) { background: #F8FAFC; }
 
-/* Panneau photo */
-.lg-art { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 36px 40px; color: #fff; background-size: cover; background-position: center; overflow: hidden; }
-.lg-art::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2, 6, 23, 0.55) 0%, rgba(2, 6, 23, 0.1) 40%, rgba(2, 6, 23, 0.75) 100%); }
-.lg-art > * { position: relative; }
-.lg-art-top { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; }
-.lg-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px); font: 600 16px "Newsreader", Georgia, serif; }
-.lg-quote { max-width: 26ch; margin: 0 0 14px; font: 400 clamp(24px, 2.4vw, 34px)/1.25 "Newsreader", Georgia, serif; }
-.lg-meta { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+/* Panneau photo : diaporama (fondu enchaîné + zoom lent façon Ken Burns) */
+.lg-art { position: relative; overflow: hidden; background: #020617; color: #fff; transition: clip-path 1.1s cubic-bezier(0.7, 0, 0.2, 1); clip-path: inset(0); }
+.lg-slide { position: absolute; inset: -2%; background-size: cover; background-position: var(--o, 50% 50%); opacity: 0; transform: scale(1.12);
+  transition: opacity 1.4s ease, transform 7.5s linear; will-change: opacity, transform; }
+.lg-slide.on { opacity: 1; transform: scale(1); }
+.lg-art::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.45) 0%, transparent 22%, transparent 70%, rgba(2, 6, 23, 0.7) 100%); }
+/* Barres de progression façon « story » */
+.lg-bars { position: absolute; z-index: 2; top: 22px; left: 24px; right: 24px; display: flex; gap: 6px; }
+.lg-bars button { flex: 1; height: 3px; padding: 0; border: 0; border-radius: 3px; background: rgba(255, 255, 255, 0.28); overflow: hidden; cursor: pointer; }
+.lg-bars i { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+.lg-bars .done i { transform: scaleX(1); }
+.lg-bars .cur i { animation: lgBar linear forwards; }
+.lg-bars .cur.paused i { animation-play-state: paused; }
+@keyframes lgBar { to { transform: scaleX(1); } }
+/* Légende : uniquement le titre de la photo */
+.lg-cap { position: absolute; z-index: 2; left: 24px; bottom: 22px; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 99px;
+  background: rgba(2, 6, 23, 0.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px;
+  animation: lgCap 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.lg-cap small { color: rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; }
+@keyframes lgCap { from { opacity: 0; transform: translateY(10px); } }
+/* Connexion réussie : la photo s'ouvre en grand */
+.lg-page.is-ok .lg-art { position: fixed; inset: 0; z-index: 30; animation: lgOpen 1.2s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+@keyframes lgOpen { from { clip-path: inset(0 47% 0 0 round 0); } to { clip-path: inset(0 0 0 0 round 0); } }
+.lg-page.is-ok .lg-bars, .lg-page.is-ok .lg-cap { opacity: 0; transition: opacity 0.3s; }
+
+/* Alertes */
+.lg-alert { position: fixed; z-index: 40; top: 20px; right: 20px; width: min(360px, calc(100vw - 32px)); display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 16px;
+  border-radius: 16px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--lg-ink);
+  box-shadow: 0 24px 50px -20px rgba(2, 6, 23, 0.45), 0 0 0 1px rgba(15, 23, 42, 0.06); overflow: hidden; animation: lgAlert 0.5s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
+@keyframes lgAlert { from { opacity: 0; transform: translateY(-14px) scale(0.96); } }
+.lg-alert > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.lg-alert b { font-size: 14px; }
+.lg-alert small { font-size: 13px; color: var(--lg-mut); }
+.lg-alert-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
+.lg-alert.err .lg-alert-ico { background: #FEE2E2; color: #DC2626; animation: lgPop 0.5s 0.1s both; }
+.lg-alert.warn .lg-alert-ico { background: #FEF3C7; color: #D97706; animation: lgPop 0.5s 0.1s both; }
+.lg-alert.ok .lg-alert-ico { background: #DCFCE7; color: #16A34A; animation: lgPop 0.5s 0.1s both; }
+@keyframes lgPop { from { transform: scale(0.4) rotate(-20deg); } }
+.lg-alert > button { flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: none; color: var(--lg-mut); cursor: pointer; }
+.lg-alert > button:hover { background: #F1F5F9; color: var(--lg-ink); }
+.lg-alert-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; transform-origin: left; animation: lgBar 4.5s linear reverse both; }
+.lg-alert.err .lg-alert-bar { background: #DC2626; } .lg-alert.warn .lg-alert-bar { background: #D97706; }
+
+/* Avatar + cadenas animé */
+.lg-head { position: relative; width: fit-content; }
+.lg-lock { position: absolute; right: -8px; bottom: -6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--lg-ink); color: #fff;
+  box-shadow: 0 0 0 3px var(--lg-bg); transition: background 0.3s; }
+.lg-lock svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.lg-lock .lg-shackle { transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); transform-origin: 16px 11px; }
+.lg-lock.busy { animation: lgPulse 1s ease-in-out infinite; }
+@keyframes lgPulse { 50% { box-shadow: 0 0 0 3px var(--lg-bg), 0 0 0 7px rgba(37, 99, 235, 0.25); } }
+.lg-lock.ok { background: #16A34A; }
+.lg-lock.ok .lg-shackle { transform: translate(5px, -2px) rotate(25deg); }
+.lg-lock.err { background: #DC2626; animation: lgShake 0.4s; }
 
 /* Formulaire */
 .lg-main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 40px 24px; }
@@ -41,8 +88,6 @@ body:has(.lg-page) { background: #F8FAFC; }
 .lg-otp i.on { border-color: #94A3B8; }
 .lg-otp:focus-within i.cur { border-color: var(--lg-acc-2); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
 
-.lg-err { display: flex; align-items: center; gap: 8px; min-height: 20px; margin: 4px 0 12px; font-size: 14px; color: #DC2626; visibility: hidden; }
-.lg-err.show { visibility: visible; }
 .lg-btn { width: 100%; height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 12px; background: var(--lg-ink); color: #fff;
   font: 600 15px "Inter", system-ui, sans-serif; cursor: pointer; transition: background 0.2s, transform 0.2s, opacity 0.2s; }
 .lg-btn:hover:not(:disabled) { background: var(--lg-acc); }
@@ -55,12 +100,15 @@ body:has(.lg-page) { background: #F8FAFC; }
 .lg-back:hover { color: var(--lg-ink); }
 
 @media (max-width: 900px) {
-  .lg-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: 200px auto; }
-  .lg-art { padding: 22px 24px; }
-  .lg-quote { font-size: 22px; margin-bottom: 8px; }
+  .lg-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: 220px auto; }
+  .lg-bars { top: 14px; left: 16px; right: 16px; }
+  .lg-cap { left: 16px; bottom: 14px; font-size: 12px; padding: 6px 12px; }
+  .lg-page.is-ok .lg-art { animation-name: lgOpenM; }
+  @keyframes lgOpenM { from { clip-path: inset(0 0 calc(100% - 220px) 0); } to { clip-path: inset(0); } }
+  .lg-alert { top: auto; bottom: 16px; right: 16px; }
   .lg-main { padding: 32px 20px 28px; justify-content: flex-start; }
 }
-@media (max-width: 420px) { .lg-art-bottom .lg-quote { display: none; } .lg-page { grid-template-rows: 150px auto; } }
+@media (max-width: 420px) { .lg-page { grid-template-rows: 190px auto; } }
 @media (prefers-reduced-motion: reduce) { .lg-card, .lg-card.shake { animation: none; } }
 
 /* ---------- Icônes Font Awesome dans le tableau de bord ---------- */
@@ -84,3 +132,6 @@ body:has(.lg-page) { background: #F8FAFC; }
 .lg-input .fa-i.lg-ico { width: 44px; flex: none; }
 .adm-drop .fa-i, .adm-photos-drop .fa-i { font-size: 26px; color: #0A84FF; }
 .adm .adm-brand img { flex: none; }
+
+.lg-btn { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .lg-slide { transition: opacity 0.4s; transform: none !important; } .lg-bars .cur i { animation: none; transform: scaleX(1); } }
