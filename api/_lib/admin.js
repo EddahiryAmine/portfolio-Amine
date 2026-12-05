@@ -170,6 +170,13 @@ export function github(env = process.env) {
       const items = await api(`/contents/${dir}?ref=${encodeURIComponent(branch)}`);
       return items.filter((x) => x.type === "file").map((x) => ({ name: x.name, path: x.path, sha: x.sha }));
     },
+    // Crée la branche de travail à partir d'une autre si elle n'existe pas encore (ex. branche « feedback »).
+    async ensureBranch(from = "main") {
+      try { await api(`/git/ref/heads/${encodeURIComponent(branch)}`); return; } catch (e) { if (e.status !== 404) throw e; }
+      const src = await api(`/git/ref/heads/${encodeURIComponent(from)}`);
+      try { await api("/git/refs", { method: "POST", body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: src.object.sha }) }); }
+      catch (e) { if (e.status !== 422) throw e; } // créée entre-temps par une autre requête
+    },
     // files : [{ path, content (Buffer|string) }] ou [{ path, delete: true }]
     async commit(files, message) {
       const ref = await api(`/git/ref/heads/${encodeURIComponent(branch)}`);

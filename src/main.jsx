@@ -10,6 +10,7 @@ import "./styles/hero.css";
 import "./styles/transition.css";
 import "./styles/photography.css";
 import "./styles/photowall.css";
+import "./styles/wrapped-launch.css";
 import "./styles/extra.css";
 import "./styles/wow.css";
 import "./styles/cases.css";

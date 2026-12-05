@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import FA from "./fa.jsx";
 import Login from "./Login.jsx";
+import VisitorReviews from "./VisitorReviews.jsx";
 import { SECTIONS } from "./schema.js";
 import { Field, Photos, api, label18 } from "./parts.jsx";
 import portrait from "../../assets/amine.webp";
@@ -187,7 +188,7 @@ function Security({ needCode, flash, onTrack }) {
 }
 
 // ---------- Tableau de bord ----------
-const NAV = [{ id: "home", label: "Accueil", icon: "grid" }, ...SECTIONS, { id: "security", label: "Sécurité", icon: "card" }];
+const NAV = [{ id: "home", label: "Accueil", icon: "grid" }, { id: "visitors", label: "Avis visiteurs", icon: "inbox", note: "Avis laissés par les visiteurs sur la page « Avis ». Modifie, masque ou supprime-les, puis appuie sur Enregistrer." }, ...SECTIONS, { id: "security", label: "Sécurité", icon: "card" }];
 
 export default function Admin() {
   const [state, setState] = useState("loading"); // loading | login | welcome | ready | goodbye | error
@@ -301,13 +302,16 @@ export default function Admin() {
         <main className="adm-main" key={tab}>
           <header className="adm-top">
             <h1><span className="ax-ico"><FA name={sec.icon} /></span>{sec.label}</h1>
-            <span className={"adm-status" + (dirty ? " dirty" : "")}>{dirty ? <><FA name="alert" /> Non publié</> : <><FA name="ok" /> À jour</>}</span>
-            <button className={"ios-btn adm-primary ax-publish" + (dirty ? " pulse" : "")} onClick={save} disabled={!dirty || saving}>{saving ? <><FA name="spinner" spin /> Envoi…</> : <><FA name="upload" /> Publier</>}</button>
+            {tab !== "visitors" && <>
+              <span className={"adm-status" + (dirty ? " dirty" : "")}>{dirty ? <><FA name="alert" /> Non publié</> : <><FA name="ok" /> À jour</>}</span>
+              <button className={"ios-btn adm-primary ax-publish" + (dirty ? " pulse" : "")} onClick={save} disabled={!dirty || saving}>{saving ? <><FA name="spinner" spin /> Envoi…</> : <><FA name="upload" /> Publier</>}</button>
+            </>}
           </header>
           {sec.note && <p className="adm-note">{sec.note}</p>}
 
           {tab === "home" && <Home data={data} go={go} lastPublish={lastPublish} />}
           {tab === "security" && <Security needCode={needCode} flash={flash} onTrack={() => {}} />}
+          {tab === "visitors" && <VisitorReviews flash={flash} />}
 
           {sec.kind === "object" && (
             <div className="adm-card adm-grid2 ax-in">

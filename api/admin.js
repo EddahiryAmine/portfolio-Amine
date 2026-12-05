@@ -10,6 +10,7 @@ import {
   sameOrigin, sessionCookie, slugify, toJson, tooManyAttempts, totp, validatePhotos, validateSite, verifyPassword, verifyTotp,
   AUTH_PATH, hashPassword, openHash, sealHash, sessionStart,
 } from "./_lib/admin.js";
+import { feedbackStore, validateInbox } from "./_lib/feedback.js";
 
 export const config = { api: { bodyParser: { sizeLimit: "4mb" } } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -127,6 +128,21 @@ export default async function handler(req, res, deps = {}) {
       if (typeof next !== "string" || next.length < 12 || next.length > 200) return send(res, 400, { error: "weak" });
       if (next === current) return send(res, 400, { error: "same" });
       const sha = await gh().commit([{ path: AUTH_PATH, content: toJson({ note: "Mot de passe admin haché puis chiffré. Illisible sans la clé secrète de Vercel.", data: sealHash(hashPassword(next), secret) }) }], "admin: changement du mot de passe");
+      return send(res, 200, { ok: true, commit: sha });
+    }
+
+    // ----- Avis des visiteurs (branche « feedback » : aucune reconstruction du site) -----
+    if (action === "feedback" && req.method === "GET") {
+      const { sha, data } = await (deps.feedback || feedbackStore(env)).read();
+      return send(res, 200, { sha, inbox: validateInbox({ settings: data.settings, entries: data.entries || [] }) });
+    }
+    if (action === "feedback-save") {
+      if (req.method !== "POST" || !sameOrigin(req)) return send(res, 403, { error: "origin" });
+      const fs = deps.feedback || feedbackStore(env);
+      const inbox = validateInbox(req.body?.inbox);
+      const cur = await fs.read();
+      if (cur.sha !== (req.body?.sha ?? null)) return send(res, 409, { error: "conflict" });
+      const sha = await fs.write(inbox, "admin: modération des avis");
       return send(res, 200, { ok: true, commit: sha });
     }
 

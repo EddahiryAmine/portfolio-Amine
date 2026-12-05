@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import Icon from "./Icons.jsx";
 import Marquee from "./Marquee.jsx";
 import Rise from "./Rise.jsx";
@@ -8,12 +8,15 @@ import { reducedMotion } from "../hooks/useReducedMotion.js";
 import portrait from "../assets/amine.webp";
 import capLogo from "../assets/logos/capgemini.png";
 
+// Story « Découvrir Amine » : chargée seulement au clic, elle n’alourdit pas la page d’accueil.
+const Wrapped = lazy(() => import("./Wrapped.jsx"));
 const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
 // Hero : grand nom en défilement, portrait avec halo et léger relief qui suit la souris,
 // message + boutons façon iOS, et pile de notifications façon écran verrouillé d'iPhone.
-export default function Hero({ ready }) {
-  const { t } = useT();
+export default function Hero({ ready, onSwitch }) {
+  const { t, lang } = useT();
+  const [story, setStory] = useState(false);
   const root = useRef(null);
   const move = (e) => {
     if (reducedMotion() || e.pointerType === "touch") return;
@@ -39,6 +42,13 @@ export default function Hero({ ready }) {
       <div className="fade" />
 
       <div className="h2-left">
+        <Rise delay={0.42}>
+          <button className="wr-launch" onClick={() => setStory(true)} onPointerEnter={() => import("./Wrapped.jsx")}>
+            <span className="wr-launch-av"><img src={portrait} alt="" /></span>
+            <span className="wr-launch-t"><b>{lang === "en" ? "Discover Amine" : "Découvrir Amine"}</b><small>{lang === "en" ? "My story in 1 minute" : "Mon parcours en 1 minute"}</small></span>
+            <span className="wr-launch-play"><Icon name="play" size={13} /></span>
+          </button>
+        </Rise>
         <Rise delay={0.5}><span className="h2-pill"><i />{ROLE} · {COMPANY}</span></Rise>
         <Rise delay={0.58}><p className="h2-title">{t("hero.title1")} <em>{t("hero.title2")}</em></p></Rise>
         <Rise delay={0.66}>
@@ -62,6 +72,7 @@ export default function Hero({ ready }) {
         ))}
       </div>
 
+      {story && <Suspense fallback={null}><Wrapped onClose={() => setStory(false)} onSwitch={onSwitch} /></Suspense>}
       <button className="h2-scroll" onClick={() => go("about")} aria-label={t("hero.scroll")}><span /></button>
     </header>
   );

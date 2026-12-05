@@ -34,7 +34,7 @@ export default function Home({ ready, onSwitch, theme, onTheme, onPalette }) {
       <div className="stars" aria-hidden="true" />
       <Nav theme={theme} onTheme={onTheme} onSwitch={onSwitch} onPalette={onPalette} />
 
-      <Hero ready={ready} />
+      <Hero ready={ready} onSwitch={onSwitch} />
 
       <About />
       <Experience />

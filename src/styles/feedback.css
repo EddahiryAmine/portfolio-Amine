@@ -89,3 +89,7 @@
 .wip-ghost { border: 1px solid var(--line); color: var(--ink); }
 .soon-tag { padding: 3px 8px; border-radius: 999px; font: 700 10.5px var(--ios-font); text-transform: uppercase; letter-spacing: 0.04em; background: #FF9F0A; color: #1a1208; }
 @media (prefers-reduced-motion: reduce) { .wip-ring, .wip-ico, .wip-bar i, .wip-pill i { animation: none; } }
+/* Peu d’avis : pas de défilement, cartes centrées */
+.rv-track.still { animation: none; width: auto; justify-content: center; flex-wrap: wrap; padding: 0 16px; }
+.rv-marquee:has(.rv-track.still) { -webkit-mask-image: none; mask-image: none; }
+.rv-card blockquote { white-space: pre-line; overflow-wrap: anywhere; }

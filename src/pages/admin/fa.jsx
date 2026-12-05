@@ -3,7 +3,7 @@ import {
   faGaugeHigh, faUser, faBriefcase, faFolderOpen, faAward, faGraduationCap, faLanguage, faCommentDots, faImages, faShieldHalved,
   faRightFromBracket, faArrowUpRightFromSquare, faLock, faKey, faEye, faEyeSlash, faMobileScreenButton, faCircleCheck, faCloudArrowUp,
   faArrowUp, faArrowDown, faTrashCan, faPlus, faChevronDown, faCookieBite, faBan, faServer, faUserSecret, faFingerprint, faClock,
-  faCircleExclamation, faSpinner, faRocket, faCamera, faHandSparkles, faXmark, faCodeBranch, faGlobe, faPen,
+  faCircleExclamation, faSpinner, faRocket, faCamera, faHandSparkles, faXmark, faCodeBranch, faGlobe, faPen, faInbox, faRotate,
 } from "@fortawesome/free-solid-svg-icons";
 
 // Icônes de l'espace admin (Font Awesome, version gratuite). Nom court -> icône.
@@ -13,7 +13,7 @@ const MAP = {
   key: faKey, eye: faEye, eyeOff: faEyeSlash, phone: faMobileScreenButton, ok: faCircleCheck, upload: faCloudArrowUp, up: faArrowUp,
   down: faArrowDown, trash: faTrashCan, plus: faPlus, chevron: faChevronDown, cookie: faCookieBite, ban: faBan, server: faServer,
   incognito: faUserSecret, finger: faFingerprint, clock: faClock, alert: faCircleExclamation, spinner: faSpinner, rocket: faRocket,
-  camera: faCamera, hello: faHandSparkles, close: faXmark, git: faCodeBranch, web: faGlobe, edit: faPen,
+  camera: faCamera, hello: faHandSparkles, close: faXmark, git: faCodeBranch, web: faGlobe, edit: faPen, inbox: faInbox, refresh: faRotate,
 };
 
 export default function FA({ name, className = "", spin, ...rest }) {

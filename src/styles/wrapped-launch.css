@@ -1,0 +1,15 @@
+/* ---------- Bouton « Découvrir Amine » en haut de l'accueil ---------- */
+.wr-launch { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 6px 16px 6px 6px; border: 0; border-radius: 99px; cursor: pointer;
+  background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.35), inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
+  backdrop-filter: blur(10px); font: inherit; transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.wr-launch:hover { transform: translateY(-2px) scale(1.02); }
+.wr-launch-av { position: relative; width: 44px; height: 44px; border-radius: 50%; padding: 3px; flex: none; }
+.wr-launch-av::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#C6F432, #FF3D8B, #4D96FF, #C6F432); animation: wrlSpin 3s linear infinite; }
+.wr-launch-av img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 8%; border: 2px solid #0B1020; background: #DCE3F1; }
+.wr-launch-t { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; text-align: left; }
+.wr-launch-t b { font-size: 14.5px; }
+.wr-launch-t small { font-size: 12px; opacity: 0.75; }
+.wr-launch:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+.wr-launch-play { display: grid; place-items: center; width: 30px; height: 30px; margin-left: 4px; border-radius: 50%; background: #C6F432; color: #121212; }
+@keyframes wrlSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .wr-launch-av::before { animation: none; } }
