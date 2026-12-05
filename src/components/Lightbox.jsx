@@ -13,7 +13,7 @@ export default function Lightbox({ photos, index, setIndex }) {
   const n = photos.length, p = photos[index], x0 = useRef(null), thumbs = useRef(null);
   const [play, setPlay] = useState(false);
   const [copied, setCopied] = useState("");
-  const pal = usePalette(p.src);
+  const pal = usePalette(p.thumb);
   const { t, p: tp } = useT();
   const next = () => setIndex((index + 1) % n), prev = () => setIndex((index + n - 1) % n);
 
@@ -49,7 +49,7 @@ export default function Lightbox({ photos, index, setIndex }) {
     <div className="lb lb2" role="dialog" aria-modal="true" aria-label={title} onClick={() => setIndex(null)}
       onTouchStart={(e) => (x0.current = e.touches[0].clientX)}
       onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 50) (d < 0 ? next : prev)(); }}>
-      <div className="lb-amb" style={{ backgroundImage: `url(${p.src})` }} key={"a" + p.key} aria-hidden="true" />
+      <div className="lb-amb" style={{ backgroundImage: `url(${p.thumb})` }} key={"a" + p.key} aria-hidden="true" />
       <div className="lb-top" onClick={(e) => e.stopPropagation()}>
         <span className="lb-n">{String(index + 1).padStart(2, "0")} <small>/ {String(n).padStart(2, "0")}</small></span>
         <button className={"lb-play" + (play ? " on" : "")} onClick={() => setPlay(!play)} aria-label={play ? t("lb.pauseA") : t("lb.playA")}>
@@ -82,7 +82,7 @@ export default function Lightbox({ photos, index, setIndex }) {
 
       <div className="lb-thumbs" ref={thumbs} onClick={(e) => e.stopPropagation()}>
         {photos.map((ph, i) => (
-          <button key={ph.key} className={i === index ? "on" : ""} onClick={() => setIndex(i)} aria-label={tp(ph.title)}><img src={ph.src} alt="" loading="lazy" /></button>
+          <button key={ph.key} className={i === index ? "on" : ""} onClick={() => setIndex(i)} aria-label={tp(ph.title)}><img src={ph.thumb} alt="" loading="lazy" /></button>
         ))}
       </div>
     </div>

@@ -100,7 +100,7 @@ export default function PhotoWall({ photos, onOpen, renderExpo }) {
           <div className="pw-feat-grid">
             {fresh.slice(0, 5).map((ph, i) => (
               <button key={ph.key} className={"pw-f pw-f" + i} onClick={() => onOpen(photos, photos.indexOf(ph))} aria-label={t("perso.open", { x: p(ph.title) })}>
-                <img src={ph.src} alt="" loading={i ? "lazy" : "eager"} />
+                <img src={ph.md} alt="" loading={i ? "lazy" : "eager"} />
                 <span className="pw-cap"><b>{p(ph.title)}</b><small>{ph.tags.map((x) => p(TAG_LABELS[x])).join(" · ")}</small></span>
                 <span className="pw-new">{t("wall.new")}</span>
               </button>
@@ -142,7 +142,7 @@ export default function PhotoWall({ photos, onOpen, renderExpo }) {
                 {r.items.map((ph, i) => (
                   <button key={ph.key} className="pw-item" style={{ width: r.h * ph.ratio, "--d": `${(i % 6) * 0.05}s` }}
                     onClick={() => open(ph)} aria-label={t("perso.open", { x: p(ph.title) })}>
-                    <img src={ph.src} alt={p(ph.title)} loading="lazy" decoding="async" onLoad={(e) => e.currentTarget.parentElement.classList.add("ok")} />
+                    <img src={ph.md} alt={p(ph.title)} loading="lazy" decoding="async" onLoad={(e) => e.currentTarget.parentElement.classList.add("ok")} />
                     {ph.isNew && <span className="pw-new">{t("wall.new")}</span>}
                     <span className="pw-cap"><b>{p(ph.title)}</b><small>{ph.tags.map((x) => p(TAG_LABELS[x])).join(" · ")}</small></span>
                     <span className="pw-zoom" aria-hidden="true"><Icon name="expand" size={16} /></span>

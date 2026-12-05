@@ -4,7 +4,9 @@ import { PHOTO_TAGS } from "./schema.js";
 
 // Briques de l'espace admin : appel API, champs de formulaire, gestion des photos.
 const PHOTO_URLS = import.meta.glob("../../assets/photos/*.{jpg,jpeg,png,webp,avif}", { eager: true, query: "?url", import: "default" });
-export const localPhoto = (key) => Object.entries(PHOTO_URLS).find(([p]) => p.split("/").pop().replace(/\.[^.]+$/, "") === key)?.[1];
+const THUMB_URLS = import.meta.glob("../../assets/photos/thumbs/*.{jpg,jpeg,png,webp,avif}", { eager: true, query: "?url", import: "default" });
+const find = (urls, key) => Object.entries(urls).find(([p]) => p.split("/").pop().replace(/\.[^.]+$/, "") === key)?.[1];
+export const localPhoto = (key) => find(THUMB_URLS, key) || find(PHOTO_URLS, key); // version mini si elle existe
 
 export async function api(action, { method = "GET", body } = {}) {
   const r = await fetch(`/api/admin?action=${action}`, {
@@ -79,8 +81,18 @@ async function prepareImage(file) {
   const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
   const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
-  const b64 = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
-  return { b64, ratio: +(img.width / img.height).toFixed(3), preview: URL.createObjectURL(blob), kb: Math.round(blob.size / 1024) };
+  const toB64 = (b) => new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(b); });
+  // Versions allégées pour le site : « mini » (480 px) et « moyenne » (1080 px), en WebP si le navigateur sait le faire.
+  const small = async (max, q) => {
+    const k = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+    cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+    const x = cv.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, cv.width, cv.height);
+    let b = await new Promise((r) => cv.toBlob(r, "image/webp", q));
+    if (!b || b.type !== "image/webp") b = await new Promise((r) => cv.toBlob(r, "image/jpeg", q));
+    return toB64(b);
+  };
+  const [b64, thumb, md] = await Promise.all([toB64(blob), small(480, 0.72), small(1080, 0.78)]);
+  return { b64, thumb, md, ratio: +(img.width / img.height).toFixed(3), preview: URL.createObjectURL(blob), kb: Math.round(blob.size / 1024) };
 }
 
 export function Photos({ photos, setPhotos, files, flash, reload, onPublished }) {
@@ -89,7 +101,7 @@ export function Photos({ photos, setPhotos, files, flash, reload, onPublished })
   const upload = async () => {
     if (!draft.fr.trim()) return flash("Ajoute un titre.", true);
     setBusy("add");
-    const r = await api("photo-add", { method: "POST", body: { image: draft.b64, title: { fr: draft.fr, en: draft.en }, tags: draft.tags, ratio: draft.ratio } });
+    const r = await api("photo-add", { method: "POST", body: { image: draft.b64, thumb: draft.thumb, md: draft.md, title: { fr: draft.fr, en: draft.en }, tags: draft.tags, ratio: draft.ratio } });
     setBusy("");
     if (!r.ok) return flash(r.data.error === "too_large" ? "Image trop lourde." : "Échec de l’envoi.", true);
     setDraft(null); reload(); onPublished?.(r.data.commit);

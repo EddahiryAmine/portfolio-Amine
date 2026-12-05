@@ -70,7 +70,7 @@ export default function Photography({ onSwitch }) {
 
       <Marquee key={lang} className="pm" speed={0.6} text={t("perso.marquee")} />
       <Marquee className="film" speed={0.9} dir={-1}>
-        <span className="strip">{PHOTOS.map((ph) => <img key={ph.key} src={ph.src} alt="" loading="lazy" />)}</span>
+        <span className="strip">{PHOTOS.slice(0, 16).map((ph) => <img key={ph.key} src={ph.thumb} alt="" loading="lazy" />)}</span>
       </Marquee>
 
       <PhotoWall photos={PHOTOS} onOpen={(list, i) => setLb({ list, i })}

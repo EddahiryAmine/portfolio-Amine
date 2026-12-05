@@ -8,14 +8,14 @@ import { useT } from "../i18n/lang.jsx";
 function Frame({ ph, i, onOpen }) {
   const { t, p, lang } = useT();
   const [ref, seen] = useInView(0.2);
-  const pal = usePalette(ph.src, seen);
+  const pal = usePalette(ph.thumb, seen);
   const tags = ph.tags.map((x) => p(TAG_LABELS[x])).filter(Boolean);
   const title = p(ph.title);
   return (
     <article ref={ref} className={"ex-item" + (seen ? " lit" : "")} style={{ "--w": ph.ratio > 1 ? "min(68vw, 640px)" : "min(56vw, 380px)" }}>
       <span className="ex-spot" aria-hidden="true" />
       <button className="ex-frame" onClick={onOpen} aria-label={t("ex.zoom", { x: title })}>
-        <img src={ph.src} alt={title} loading="lazy" style={{ aspectRatio: ph.ratio }} />
+        <img src={ph.md} alt={title} loading="lazy" style={{ aspectRatio: ph.ratio }} />
       </button>
       <div className="ex-card">
         <small>{lang === "en" ? "No." : "N°"} {String(i + 1).padStart(2, "0")}</small>

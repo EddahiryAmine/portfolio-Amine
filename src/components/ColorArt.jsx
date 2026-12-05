@@ -13,7 +13,7 @@ export default function ColorArt({ photos, onOpen }) {
   useEffect(() => {
     if (!seen) return;
     let live = true;
-    photos.forEach((ph) => extractPalette(ph.src, 6).then((pal) => live && setPals((s) => ({ ...s, [ph.key]: pal }))));
+    photos.forEach((ph) => extractPalette(ph.thumb, 6).then((pal) => live && setPals((s) => ({ ...s, [ph.key]: pal }))));
     return () => { live = false; };
   }, [seen, photos]);
 
@@ -35,7 +35,7 @@ export default function ColorArt({ photos, onOpen }) {
             <button key={ph.key} className={"cart-col" + (hover === i ? " on" : "")} style={{ "--i": i }} onPointerEnter={() => setHover(i)} onFocus={() => setHover(i)}
               onClick={() => onOpen(i)} aria-label={t("cart.open", { x: title })}>
               {pal.length ? pal.map((c) => <i key={c.hex} style={{ background: c.hex, flexGrow: c.share / sum }} />) : <i className="ph" />}
-              <img src={ph.src} alt="" loading="lazy" />
+              <img src={ph.thumb} alt="" loading="lazy" />
               <span className="cart-lab">{String(i + 1).padStart(2, "0")} · {title}</span>
             </button>
           );

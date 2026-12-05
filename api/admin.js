@@ -148,7 +148,7 @@ export default async function handler(req, res, deps = {}) {
 
     // ----- Ajout d'une photo (image + infos dans un seul commit) -----
     if (action === "photo-add") {
-      const { image, title, tags, ratio } = req.body || {};
+      const { image, title, tags, ratio, thumb, md } = req.body || {};
       if (typeof image !== "string" || image.length > 5_600_000) return send(res, 413, { error: "too_large" });
       const buf = Buffer.from(image, "base64");
       const ext = imageType(buf);
@@ -162,7 +162,14 @@ export default async function handler(req, res, deps = {}) {
       };
       const photos = { ...cur.data, [key]: info };
       validatePhotos(photos);
-      const sha = await g.commit([{ path: `${PHOTO_DIR}/${key}.${ext}`, content: buf }, { path: DATA_PATHS.photos, content: toJson(photos) }], `admin: ajout de la photo ${key}`);
+      // Versions allégées (facultatives) : vérifiées comme l’original, sinon ignorées (le site retombe sur l’original).
+      const extra = [];
+      for (const [dir, b64, maxLen] of [["thumbs", thumb, 400_000], ["md", md, 1_600_000]]) {
+        if (typeof b64 !== "string" || !b64 || b64.length > maxLen) continue;
+        const b = Buffer.from(b64, "base64"), e = imageType(b);
+        if (e) extra.push({ path: `${PHOTO_DIR}/${dir}/${key}.${e}`, content: b });
+      }
+      const sha = await g.commit([{ path: `${PHOTO_DIR}/${key}.${ext}`, content: buf }, ...extra, { path: DATA_PATHS.photos, content: toJson(photos) }], `admin: ajout de la photo ${key}`);
       return send(res, 200, { ok: true, key, commit: sha, info });
     }
 
@@ -174,7 +181,12 @@ export default async function handler(req, res, deps = {}) {
       const file = files.find((f) => f.name.replace(/\.[^.]+$/, "") === key);
       if (!file) return send(res, 404, { error: "not_found" });
       const photos = { ...cur.data }; delete photos[key];
-      const sha = await g.commit([{ path: file.path, delete: true }, { path: DATA_PATHS.photos, content: toJson(photos) }], `admin: suppression de la photo ${key}`);
+      // Supprime aussi les versions allégées si elles existent (dossier absent = rien à faire).
+      const extra = [];
+      for (const dir of ["thumbs", "md"]) {
+        try { (await g.list(`${PHOTO_DIR}/${dir}`)).filter((f) => f.name.replace(/\.[^.]+$/, "") === key).forEach((f) => extra.push({ path: f.path, delete: true })); } catch { /* dossier absent */ }
+      }
+      const sha = await g.commit([{ path: file.path, delete: true }, ...extra, { path: DATA_PATHS.photos, content: toJson(photos) }], `admin: suppression de la photo ${key}`);
       return send(res, 200, { ok: true, commit: sha });
     }
 
