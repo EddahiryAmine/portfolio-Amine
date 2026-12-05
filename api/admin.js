@@ -8,7 +8,7 @@
 import {
   DATA_PATHS, PHOTO_DIR, checkSession, clearFailures, clientIp, github, imageType, makeSession, readCookie, recordFailure,
   sameOrigin, sessionCookie, slugify, toJson, tooManyAttempts, totp, validatePhotos, validateSite, verifyPassword, verifyTotp,
-  AUTH_PATH, hashPassword, openHash, sealHash,
+  AUTH_PATH, hashPassword, openHash, sealHash, sessionStart,
 } from "./_lib/admin.js";
 
 export const config = { api: { bodyParser: { sizeLimit: "4mb" } } };
@@ -78,7 +78,13 @@ export default async function handler(req, res, deps = {}) {
     return send(res, 200, { authenticated: checkSession(readCookie(req, "adm"), secret), needCode: !!env.ADMIN_TOTP_SECRET });
   }
 
-  // ----- Diagnostic de configuration : uniquement « format correct ou non », aucune valeur révélée -----
+  // ----- Toutes les autres actions exigent une session valide -----
+  const token = readCookie(req, "adm");
+  if (!checkSession(token, secret)) return send(res, 401, { error: "unauthenticated" });
+  // Session active : on repousse l’expiration de 30 min (sans dépasser la durée maximale).
+  if (action !== "logout") res.setHeader("Set-Cookie", sessionCookie(makeSession(secret, Date.now(), sessionStart(token))));
+
+  // ----- Diagnostic de configuration (connecté uniquement) : « format correct ou non », aucune valeur révélée -----
   if (action === "check") {
     // Test en lecture seule : le jeton GitHub peut-il lire les données du dépôt ?
     let githubAccess = false;
@@ -96,8 +102,7 @@ export default async function handler(req, res, deps = {}) {
     });
   }
 
-  // ----- Toutes les autres actions exigent une session valide -----
-  if (!checkSession(readCookie(req, "adm"), secret)) return send(res, 401, { error: "unauthenticated" });
+
 
   if (action === "logout") {
     if (req.method !== "POST" || !sameOrigin(req)) return send(res, 403, { error: "origin" });

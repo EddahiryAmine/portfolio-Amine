@@ -224,6 +224,24 @@ export default function Admin() {
   }
   const afterLogin = async () => { setNotice(""); const ok = await load(); if (ok) setState("welcome"); };
   const dirty = data && JSON.stringify([data.site, data.photos]) !== orig;
+
+  // Déconnexion automatique après 30 minutes sans activité (le serveur applique la même règle).
+  useEffect(() => {
+    if (state !== "ready") return;
+    let last = Date.now();
+    const touch = () => { last = Date.now(); };
+    const evs = ["pointerdown", "keydown", "scroll", "pointermove"];
+    evs.forEach((e) => addEventListener(e, touch, { passive: true }));
+    const id = setInterval(async () => {
+      if (Date.now() - last < 30 * 60e3) return;
+      clearInterval(id);
+      await api("logout", { method: "POST" });
+      setData(null); setTab("home");
+      setNotice("Session fermée après 30 minutes d’inactivité. Reconnecte-toi.");
+      setState("login");
+    }, 30e3);
+    return () => { clearInterval(id); evs.forEach((e) => removeEventListener(e, touch)); };
+  }, [state]);
   useEffect(() => {
     const warn = (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } };
     addEventListener("beforeunload", warn); return () => removeEventListener("beforeunload", warn);

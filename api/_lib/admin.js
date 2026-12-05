@@ -5,7 +5,9 @@ import crypto from "node:crypto";
 
 export const DATA_PATHS = { site: "src/data/site.json", photos: "src/data/photos.json" };
 export const PHOTO_DIR = "src/assets/photos";
-const SESSION_HOURS = 2;
+// Session : expire après 30 min d’inactivité (renouvelée à chaque action), 4 h maximum au total.
+const SESSION_IDLE_MIN = 30;
+const SESSION_MAX_HOURS = 4;
 const enc = (b) => Buffer.from(b).toString("base64url");
 
 // ---------- Mot de passe (format : scrypt$N$r$p$sel$hash) ----------
@@ -52,8 +54,8 @@ export function verifyTotp(secret, code, t = Date.now()) {
 
 // ---------- Session signée ----------
 function sign(data, secret) { return crypto.createHmac("sha256", secret).update(data).digest("base64url"); }
-export function makeSession(secret, now = Date.now()) {
-  const payload = enc(JSON.stringify({ exp: now + SESSION_HOURS * 3600e3, n: crypto.randomBytes(8).toString("hex") }));
+export function makeSession(secret, now = Date.now(), iat = now) {
+  const payload = enc(JSON.stringify({ exp: now + SESSION_IDLE_MIN * 60e3, iat, n: crypto.randomBytes(8).toString("hex") }));
   return `${payload}.${sign(payload, secret)}`;
 }
 export function checkSession(token, secret, now = Date.now()) {
@@ -62,11 +64,19 @@ export function checkSession(token, secret, now = Date.now()) {
   if (!payload || !sig) return false;
   const expected = sign(payload, secret);
   if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return false;
-  try { return JSON.parse(Buffer.from(payload, "base64url").toString()).exp > now; } catch { return false; }
+  try {
+    const s = JSON.parse(Buffer.from(payload, "base64url").toString());
+    return s.exp > now && typeof s.iat === "number" && now - s.iat < SESSION_MAX_HOURS * 3600e3;
+  } catch { return false; }
 }
 export const readCookie = (req, name) => (req.headers.cookie || "").split(/;\s*/).map((c) => c.split("=")).find(([k]) => k === name)?.[1];
-export const sessionCookie = (token, maxAge = SESSION_HOURS * 3600) =>
-  `adm=${token}; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=${maxAge}`;
+// Cookie « de session » : sans Max-Age, le navigateur l’efface à sa fermeture. maxAge = 0 pour le supprimer.
+export const sessionCookie = (token, maxAge) =>
+  `adm=${token}; HttpOnly; Secure; SameSite=Strict; Path=/api${maxAge === undefined ? "" : `; Max-Age=${maxAge}`}`;
+// Date de début d’une session valide (pour la renouveler sans dépasser la durée maximale).
+export function sessionStart(token) {
+  try { return JSON.parse(Buffer.from(String(token).split(".")[0], "base64url").toString()).iat; } catch { return undefined; }
+}
 
 // ---------- Limitation des tentatives (par instance ; complétée par le délai et le code TOTP) ----------
 const attempts = new Map();
