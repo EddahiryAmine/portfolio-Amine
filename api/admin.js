@@ -88,10 +88,11 @@ export default async function handler(req, res, deps = {}) {
   // ----- Diagnostic de configuration (connecté uniquement) : « format correct ou non », aucune valeur révélée -----
   if (action === "check") {
     // Test en lecture seule : le jeton GitHub peut-il lire les données du dépôt ?
-    let githubAccess = false;
-    try { githubAccess = !!(await gh().readJson(DATA_PATHS.site)).sha; } catch { githubAccess = false; }
+    let githubAccess = false, readStatus = null;
+    try { githubAccess = !!(await gh().readJson(DATA_PATHS.site)).sha; } catch (e) { githubAccess = false; readStatus = e.status || null; }
+    const w = githubAccess && gh().canWrite ? await gh().canWrite() : { ok: false, status: readStatus };
     return send(res, 200, {
-      githubAccess,
+      githubAccess, githubWrite: w.ok, githubWriteStatus: w.status,
       versionExposed: !!env.VERCEL_GIT_COMMIT_SHA,
       deployedCommit: (env.VERCEL_GIT_COMMIT_SHA || "").slice(0, 7) || null,
       passwordHash: !!env.ADMIN_PASSWORD_HASH,

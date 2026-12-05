@@ -170,6 +170,11 @@ export function github(env = process.env) {
       const items = await api(`/contents/${dir}?ref=${encodeURIComponent(branch)}`);
       return items.filter((x) => x.type === "file").map((x) => ({ name: x.name, path: x.path, sha: x.sha }));
     },
+    // Test d'écriture inoffensif : crée un objet « blob » qui n'est rattaché à aucun fichier ni aucune branche.
+    async canWrite() {
+      try { await api("/git/blobs", { method: "POST", body: JSON.stringify({ content: "test", encoding: "utf-8" }) }); return { ok: true }; }
+      catch (e) { return { ok: false, status: e.status || null }; }
+    },
     // Crée la branche de travail à partir d'une autre si elle n'existe pas encore (ex. branche « feedback »).
     async ensureBranch(from = "main") {
       try { await api(`/git/ref/heads/${encodeURIComponent(branch)}`); return; } catch (e) { if (e.status !== 404) throw e; }
@@ -195,6 +200,9 @@ export function github(env = process.env) {
     },
   };
 }
+// Variables d'environnement GitHub nettoyées (tolère « NOM = valeur », espaces, guillemets collés par erreur dans Vercel)
+export const lastToken = (v) => String(v || "").trim().replace(/^["']|["']$/g, "").split(/[\s=]+/).filter(Boolean).pop() || "";
+export const cleanGithubEnv = (raw) => ({ ...raw, GITHUB_TOKEN: lastToken(raw.GITHUB_TOKEN), GITHUB_REPO: lastToken(raw.GITHUB_REPO) });
 export const toJson = (o) => JSON.stringify(o, null, 2) + "\n";
 
 // ---------- Mot de passe modifié depuis /admin : haché puis chiffré (AES-256-GCM) avec ADMIN_SESSION_SECRET ----------

@@ -3,14 +3,14 @@
 //   POST /api/feedback : nouvel avis { name?, role?, relation, rating, message, website (piège), t (ms passées sur le formulaire) }
 // Stockage : branche GitHub « feedback » (voir api/_lib/feedback.js). Modération depuis /admin.
 // Variables : GITHUB_TOKEN, GITHUB_REPO (déjà utilisées par l'admin). Facultatif : RESEND_API_KEY pour être prévenu par email.
-import { clientIp, sameOrigin } from "./_lib/admin.js";
+import { cleanGithubEnv, clientIp, sameOrigin } from "./_lib/admin.js";
 import { checkSubmission, feedbackStore, publicView } from "./_lib/feedback.js";
 
 const hits = new Map(); // limite par visiteur (par instance)
 let recent = []; // limite globale (par instance)
 const TO = process.env.CONTACT_TO || "eddahiryamine@gmail.com";
 const FROM = process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>";
-const cleanEnv = (raw) => ({ ...raw, GITHUB_TOKEN: String(raw.GITHUB_TOKEN || "").trim().split(/[\s=]+/).pop(), GITHUB_REPO: String(raw.GITHUB_REPO || "").trim().split(/[\s=]+/).pop() });
+const cleanEnv = cleanGithubEnv;
 
 export default async function handler(req, res, deps = {}) {
   const env = cleanEnv(deps.env || process.env);
@@ -45,10 +45,14 @@ export default async function handler(req, res, deps = {}) {
 
   const r = checkSubmission(b);
   if (r.error) return res.status(400).json({ error: r.error });
-  hits.set(ip, [...mine, now]); recent.push(now);
-
   let saved;
-  try { saved = await store.add(r.entry); } catch { return res.status(502).json({ error: "upstream" }); }
+  try { saved = await store.add(r.entry); }
+  catch (e) {
+    // Journal privé (Vercel → Logs) : cause de l'échec, sans le contenu de l'avis
+    console.error(JSON.stringify({ event: "feedback_save_failed", status: e.status || null, message: String(e.message || e).slice(0, 120) }));
+    return res.status(502).json({ error: "upstream", code: e.status || null });
+  }
+  hits.set(ip, [...mine, now]); recent.push(now); // seuls les avis enregistrés comptent dans la limite
 
   // Prévenir Amine par email (facultatif, n'empêche jamais l'enregistrement)
   if (env.RESEND_API_KEY && !deps.noMail) {

@@ -101,6 +101,25 @@ function Tracker({ job, onClose }) {
   );
 }
 
+// ---------- État technique : lecture / écriture GitHub (publication et avis en dépendent) ----------
+function SiteHealth() {
+  const [d, setD] = useState(null);
+  useEffect(() => { api("check").then((r) => setD(r.ok ? r.data : { error: true })); }, []);
+  if (!d) return <section className="adm-card ax-health"><FA name="spinner" spin /> Vérification de la connexion à GitHub…</section>;
+  const rows = [
+    ["Lecture du contenu (GitHub)", d.githubAccess, d.githubAccess ? "OK" : "Jeton GitHub invalide ou dépôt introuvable"],
+    ["Écriture (publier, enregistrer les avis)", d.githubWrite, d.githubWrite ? "OK" : `Refusée${d.githubWriteStatus ? " (code " + d.githubWriteStatus + ")" : ""} : le jeton GitHub n’a pas le droit d’écrire`],
+  ];
+  const bad = d.error || !d.githubAccess || !d.githubWrite;
+  return (
+    <section className={"adm-card ax-health" + (bad ? " bad" : "")}>
+      <h3><FA name={bad ? "alert" : "ok"} /> {bad ? "Action requise" : "Tout fonctionne"}</h3>
+      {d.error ? <p>Diagnostic indisponible.</p> : <ul>{rows.map(([l, ok, t]) => <li key={l}><span className={ok ? "ok" : "ko"}><FA name={ok ? "ok" : "alert"} /></span><b>{l}</b><small>{t}</small></li>)}</ul>}
+      {!d.error && !d.githubWrite && <p className="ax-health-fix">Sur GitHub → Settings → Developer settings → Fine-grained tokens : le jeton doit avoir accès au dépôt <b>portfolio-Amine</b> avec <b>Contents : Read and write</b>. Puis colle le nouveau jeton dans Vercel (GITHUB_TOKEN) et redéploie.</p>}
+    </section>
+  );
+}
+
 // ---------- Accueil du tableau de bord ----------
 function Home({ data, go, lastPublish }) {
   const s = data.site;
@@ -129,6 +148,7 @@ function Home({ data, go, lastPublish }) {
           </button>
         ))}
       </div>
+      <SiteHealth />
       <section className="ax-how">
         <h3>Comment publier</h3>
         <ol>
