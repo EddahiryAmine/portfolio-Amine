@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Icon from "../components/Icons.jsx";
 import ColorArt from "../components/ColorArt.jsx";
 import Exhibition from "../components/Exhibition.jsx";
@@ -15,10 +15,15 @@ import me1 from "../assets/perso-1.webp";
 import me2 from "../assets/perso-2.webp";
 import me3 from "../assets/perso-3.webp";
 
+// Story « côté perso » (chargée au calme, ouverte au clic)
+const Wrapped = lazy(() => import("../components/Wrapped.jsx"));
+
 export default function Photography({ onSwitch }) {
   const { t, lang } = useT();
   const TITLE = lang === "en" ? "Photography" : "Photographie";
   const [lb, setLb] = useState(null); // { list, i }
+  const [story, setStory] = useState(false);
+  useEffect(() => { const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500)); idle(() => import("../components/Wrapped.jsx")); }, []);
   const root = useRef(null);
   const track = (e) => { root.current.style.setProperty("--mx", e.clientX + "px"); root.current.style.setProperty("--my", e.clientY + "px"); };
   const toSound = () => {
@@ -46,6 +51,11 @@ export default function Photography({ onSwitch }) {
         <h1 aria-label={TITLE} key={TITLE}>{[...TITLE].map((ch, i) => <span key={i} style={{ "--i": i }} aria-hidden="true">{ch}</span>)}</h1>
         <div className="phero-grid">
           <div>
+            <button className="wr-launch perso-launch" onClick={() => setStory(true)}>
+              <span className="wr-launch-av"><img src={me1} alt="" /></span>
+              <span className="wr-launch-t"><b>{lang === "en" ? "My photo story" : "Ma story photo"}</b><small>{lang === "en" ? "The city through my lens, in 1 minute" : "La ville à travers mon objectif, en 1 minute"}</small></span>
+              <span className="wr-launch-play"><Icon name="play" size={13} /></span>
+            </button>
             <p className="lede">{t("perso.lede")}</p>
             <div className="sound" id="bande-son">
               <small>{t("perso.sound")}</small>
@@ -83,6 +93,7 @@ export default function Photography({ onSwitch }) {
         <button onClick={onSwitch}>{t("perso.back")}</button>
       </footer>
 
+      {story && <Suspense fallback={null}><Wrapped mode="perso" onClose={() => setStory(false)} onSwitch={onSwitch} /></Suspense>}
       {lb && <Lightbox photos={lb.list} index={lb.i} setIndex={(v) => setLb((s) => {
         const i = typeof v === "function" ? v(s.i) : v;
         return i === null ? null : { ...s, i };

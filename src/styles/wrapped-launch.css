@@ -13,3 +13,6 @@
 .wr-launch-play { display: grid; place-items: center; width: 30px; height: 30px; margin-left: 4px; border-radius: 50%; background: #C6F432; color: #121212; }
 @keyframes wrlSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .wr-launch-av::before { animation: none; } }
+/* Le curseur personnalisé du site reste visible au-dessus de la story et des fenêtres plein écran */
+.cur-ring, .cur-dot { z-index: 10000 !important; }
+.perso-launch { color: var(--ink); margin: 4px 0 18px; } .perso-launch .wr-launch-play { background: var(--amber); }
