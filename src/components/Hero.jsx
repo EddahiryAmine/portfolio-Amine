@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Icon from "./Icons.jsx";
 import Marquee from "./Marquee.jsx";
 import Rise from "./Rise.jsx";
@@ -17,6 +17,12 @@ const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smoo
 export default function Hero({ ready, onSwitch }) {
   const { t, lang } = useT();
   const [story, setStory] = useState(false);
+  // Une fois la page chargée et au calme, on précharge la story pour qu’elle s’ouvre instantanément.
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
+    const id = idle(() => import("./Wrapped.jsx"));
+    return () => (window.cancelIdleCallback ? cancelIdleCallback(id) : clearTimeout(id));
+  }, []);
   const root = useRef(null);
   const move = (e) => {
     if (reducedMotion() || e.pointerType === "touch") return;
