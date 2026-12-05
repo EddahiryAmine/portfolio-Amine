@@ -13,7 +13,7 @@
 /* ---------- Postman ---------- */
 .pmx { border-radius: 18px; overflow: hidden; background: #1C1C1C; color: #E6E6E6; border: 1px solid #2E2E2E; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7); font-family: var(--ios-font); }
 .pmx-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #262626; border-bottom: 1px solid #333; font-size: 13.5px; }
-.pmx-logo { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 60% 40%, #FF8A5B, #FF6C37 60%); }
+.pmx-logo { width: 24px; height: 24px; fill: #FF6C37; flex: none; } /* logo officiel Postman */
 .pmx-ws { margin-left: auto; color: #9A9A9A; font-size: 12.5px; }
 .pmx-body { display: grid; grid-template-columns: 250px 1fr; min-height: 470px; }
 .pmx-side { border-right: 1px solid #2E2E2E; padding: 12px 8px; background: #1F1F1F; }
@@ -55,7 +55,7 @@
 /* ---------- Swagger UI ---------- */
 .swx { border-radius: 18px; overflow: hidden; background: #FAFAFA; color: #3B4151; border: 1px solid #E3E3E3; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.35); font-family: "Inter Tight", system-ui, sans-serif; }
 .swx-top { display: flex; align-items: center; gap: 10px; padding: 12px 20px; background: #1B1B1B; color: #fff; }
-.swx-logo { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #85EA2D; color: #173647; font: 800 12px var(--mono); }
+.swx-logo { width: 30px; height: 30px; fill: #85EA2D; flex: none; } /* logo officiel Swagger */
 .swx-top small { font-size: 9px; letter-spacing: 0.08em; color: #B5B5B5; }
 .swx-info { padding: 22px 22px 14px; }
 .swx-info h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; font: 700 28px "Inter Tight", sans-serif; color: #3B4151; }
@@ -109,3 +109,5 @@
   .swx-tag, .swx-info { padding-left: 14px; padding-right: 14px; }
   .swx-code { grid-template-columns: 1fr; }
 }
+
+.api-tab-logo { width: 15px; height: 15px; flex: none; }

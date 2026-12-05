@@ -78,6 +78,11 @@ export const STR = {
       photos: "Mes photos", images: "{n} images", view: "Mode d’affichage", grid: "Grille", expo: "Exposition", filter: "Filtrer les photos", all: "Tout",
       back: "← Retour au côté pro", open: "Ouvrir {x}", soundA: "Bande-son : {x}",
     },
+    wall: {
+      title: "Galerie photo", kicker: "Galerie · mise à jour régulièrement", photos: "photos", series: "séries", fresh: "nouvelles",
+      latest: "Dernière publication {x}", featured: "Dernières publications", new: "Nouveau", sort: "Trier", recent: "Récentes", random: "Au hasard",
+      more: "Voir plus de photos", shown: "{a} sur {n} photos",
+    },
     lb: { prev: "Précédente", next: "Suivante", play: "Diaporama", pause: "Pause", playA: "Lancer le diaporama", pauseA: "Mettre en pause", palette: "Palette de la photo", copyHex: "Copier {x}" },
     cart: {
       title: "Ma ville, en couleurs", txt: "Chaque bande est une de mes photos, réduite à ses couleurs dominantes par un petit algorithme. Ensemble, elles forment une seule toile.",
@@ -196,6 +201,11 @@ export const STR = {
       alt1: "Portrait of Amine in the warm light of a restaurant", alt2: "Amine focused on his phone", alt3: "Amine smiling at the table",
       photos: "My photos", images: "{n} images", view: "Display mode", grid: "Grid", expo: "Exhibition", filter: "Filter photos", all: "All",
       back: "← Back to the professional side", open: "Open {x}", soundA: "Soundtrack: {x}",
+    },
+    wall: {
+      title: "Photo gallery", kicker: "Gallery · updated regularly", photos: "photos", series: "series", fresh: "new",
+      latest: "Last upload {x}", featured: "Latest uploads", new: "New", sort: "Sort", recent: "Recent", random: "Shuffle",
+      more: "Show more photos", shown: "{a} of {n} photos",
     },
     lb: { prev: "Previous", next: "Next", play: "Slideshow", pause: "Pause", playA: "Start the slideshow", pauseA: "Pause", palette: "Photo palette", copyHex: "Copy {x}" },
     cart: {

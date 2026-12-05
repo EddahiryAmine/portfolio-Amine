@@ -7,8 +7,8 @@ import Lightbox from "../components/Lightbox.jsx";
 import Marquee from "../components/Marquee.jsx";
 import ModeSwitch from "../components/ModeSwitch.jsx";
 import SpotifyEmbed from "../components/SpotifyEmbed.jsx";
-import Tile from "../components/Tile.jsx";
-import { PHOTOS, TAG_LABELS } from "../data/photos.js";
+import PhotoWall from "../components/PhotoWall.jsx";
+import { PHOTOS } from "../data/photos.js";
 import { PROFILE, SPOTIFY } from "../data/content.js";
 import { useT } from "../i18n/lang.jsx";
 import me1 from "../assets/perso-1.webp";
@@ -16,14 +16,10 @@ import me2 from "../assets/perso-2.webp";
 import me3 from "../assets/perso-3.webp";
 
 export default function Photography({ onSwitch }) {
-  const { t, p, lang } = useT();
+  const { t, lang } = useT();
   const TITLE = lang === "en" ? "Photography" : "Photographie";
-  const FILTERS = [["all", t("perso.all")], ...Object.entries(TAG_LABELS)];
-  const [filter, setFilter] = useState("all");
-  const [view, setView] = useState("grid"); // "grid" | "expo"
   const [lb, setLb] = useState(null); // { list, i }
   const root = useRef(null);
-  const shown = filter === "all" ? PHOTOS : PHOTOS.filter((ph) => ph.tags.includes(filter));
   const track = (e) => { root.current.style.setProperty("--mx", e.clientX + "px"); root.current.style.setProperty("--my", e.clientY + "px"); };
   const toSound = () => {
     document.getElementById("bande-son")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -77,27 +73,8 @@ export default function Photography({ onSwitch }) {
         <span className="strip">{PHOTOS.map((ph) => <img key={ph.key} src={ph.src} alt="" loading="lazy" />)}</span>
       </Marquee>
 
-      <section className="wrap gal-sec">
-        <div className="gal-head">
-          <h2>{t("perso.photos")}</h2>
-          <div className="gal-r">
-            <span className="count">{t("perso.images", { n: shown.length })}</span>
-            <div className="viewsw" role="tablist" aria-label={t("perso.view")}>
-              <button role="tab" aria-selected={view === "grid"} className={view === "grid" ? "on" : ""} onClick={() => setView("grid")}><Icon name="grid" size={16} />{t("perso.grid")}</button>
-              <button role="tab" aria-selected={view === "expo"} className={view === "expo" ? "on" : ""} onClick={() => setView("expo")}><Icon name="frame" size={16} />{t("perso.expo")}</button>
-            </div>
-          </div>
-        </div>
-        <div className="chips" role="tablist" aria-label={t("perso.filter")}>
-          {FILTERS.map(([k, label]) => <button key={k} role="tab" aria-selected={filter === k} className={filter === k ? "on" : ""} onClick={() => setFilter(k)}>{p(label)}</button>)}
-        </div>
-        {view === "grid" ? (
-          <div className="gal" key={filter}>
-            {shown.map((ph, i) => <Tile key={ph.key} photo={ph} index={i} onOpen={() => setLb({ list: shown, i })} />)}
-          </div>
-        ) : null}
-      </section>
-      {view === "expo" && <Exhibition key={filter} photos={shown} onOpen={(i) => setLb({ list: shown, i })} />}
+      <PhotoWall photos={PHOTOS} onOpen={(list, i) => setLb({ list, i })}
+        renderExpo={(list) => <Exhibition key={list.length + (list[0]?.key || "")} photos={list} onOpen={(i) => setLb({ list, i })} />} />
 
       <ColorArt photos={PHOTOS} onOpen={(i) => setLb({ list: PHOTOS, i })} />
 

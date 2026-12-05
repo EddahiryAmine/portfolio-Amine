@@ -31,6 +31,9 @@ const P = {
   frame: <><rect x="3" y="4" width="18" height="16" rx="1" /><rect x="7" y="8" width="10" height="8" /></>,
   play: <path d="M7 4.5v15l12-7.5-12-7.5Z" />,
   pause: <path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" />,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  shuffle: <path d="M3 7h3.5c4 0 6 10 10 10H21m0 0-3-3m3 3-3 3M3 17h3.5c1.4 0 2.6-1.2 3.6-2.8M21 7h-4.5c-1.4 0-2.6 1.2-3.6 2.8M21 7l-3-3m3 3-3 3" />,
+  expand: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
 };
 
 export default function Icon({ name, size = 20 }) {

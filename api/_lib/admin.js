@@ -117,11 +117,13 @@ export function validateSite(site) {
 }
 export function validatePhotos(photos) {
   if (!photos || typeof photos !== "object" || Array.isArray(photos)) throw new Error("Données photos invalides");
-  for (const [k, v] of Object.entries(photos)) {
+  const entries = Object.entries(photos);
+  if (entries.length > 2000) throw new Error("Trop de photos (2000 maximum)");
+  for (const [k, v] of entries) {
     if (!/^[a-z0-9-]{1,60}$/.test(k)) throw new Error(`Nom de photo invalide : ${k}`);
     if (!v || typeof v.title !== "string") throw new Error(`Titre manquant : ${k}`);
+    validateData(v, k, 1); // chaque photo est contrôlée seule : la galerie peut dépasser 100 photos
   }
-  validateData(photos);
 }
 
 // ---------- Images : contrôle du contenu réel (signature du fichier) ----------

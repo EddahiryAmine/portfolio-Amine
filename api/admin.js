@@ -158,7 +158,7 @@ export default async function handler(req, res, deps = {}) {
       const info = {
         title: String(title?.fr || "").slice(0, 120), title_en: String(title?.en || title?.fr || "").slice(0, 120),
         tags: (Array.isArray(tags) ? tags : []).filter((t) => /^[a-z]{1,20}$/.test(t)).slice(0, 6),
-        ratio: Math.min(4, Math.max(0.25, Number(ratio) || 1)), exif: "",
+        ratio: Math.min(4, Math.max(0.25, Number(ratio) || 1)), exif: "", added: new Date().toISOString(),
       };
       const photos = { ...cur.data, [key]: info };
       validatePhotos(photos);

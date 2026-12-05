@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import Icon from "../../components/Icons.jsx";
+import FA from "./fa.jsx";
 import { PHOTO_TAGS } from "./schema.js";
 
 // Briques de l'espace admin : appel API, champs de formulaire, gestion des photos.
@@ -108,7 +108,7 @@ export function Photos({ photos, setPhotos, files, flash, reload, onPublished })
     <div>
       <div className={"adm-drop" + (draft ? " has" : "")} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); pick(e.dataTransfer.files[0]); }}>
         {!draft ? (
-          <button type="button" onClick={() => input.current.click()}><Icon name="download" size={22} /><b>Ajouter une photo</b><small>Glisse une image ici ou clique (elle sera optimisée automatiquement)</small></button>
+          <button type="button" onClick={() => input.current.click()}><FA name="upload" /><b>Ajouter une photo</b><small>Glisse une image ici ou clique (elle sera optimisée automatiquement)</small></button>
         ) : (
           <div className="adm-draft">
             <img src={draft.preview} alt="" />

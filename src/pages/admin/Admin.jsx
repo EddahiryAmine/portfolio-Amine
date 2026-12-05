@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import Icon from "../../components/Icons.jsx";
+import FA from "./fa.jsx";
+import Login from "./Login.jsx";
 import { SECTIONS } from "./schema.js";
 import { Field, Photos, api, label18 } from "./parts.jsx";
-import Buddy from "./Buddy.jsx";
 import portrait from "../../assets/amine.webp";
 
 // Espace admin (/admin). Toute la sécurité est côté serveur (api/admin.js) : cette page n'est qu'une interface.
@@ -37,75 +37,6 @@ function Avatar({ state, size = 132 }) {
           : state === "err" ? <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" /></svg>
           : <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path className="shackle" d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>}
       </span>
-    </div>
-  );
-}
-
-// ---------- Connexion (version ludique : personnage qui réagit) ----------
-const CONFETTI = Array.from({ length: 26 }, (_, k) => ({ x: (k * 37) % 100, d: (k % 6) * 0.06, c: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF", "#C77DFF"][k % 5], r: (k * 47) % 360 }));
-function Login({ needCode, onDone, notice }) {
-  const [pass, setPass] = useState(""), [code, setCode] = useState(""), [show, setShow] = useState(false);
-  const [state, setState] = useState("idle"), [err, setErr] = useState(notice || "");
-  const [focus, setFocus] = useState(""), [look, setLook] = useState({ x: 0, y: 0 });
-  const buddyRef = useRef(null);
-  const submit = async (e) => {
-    e.preventDefault(); if (state === "scan") return;
-    setErr(""); setState("scan");
-    const [r] = await Promise.all([api("login", { method: "POST", body: { password: pass, code } }), sleep(reduced() ? 0 : 1400)]);
-    if (r.ok) { setState("ok"); await sleep(reduced() ? 0 : 1500); setPass(""); return onDone(); }
-    setState("err"); setPass(""); setCode("");
-    setErr(r.status === 429 ? "Trop de tentatives. Réessaie dans 15 minutes." : r.status === 503 ? "Espace admin non configuré." : r.status === 502 ? "Service momentanément indisponible." : "Oups ! Mot de passe ou code incorrect.");
-    setTimeout(() => setState("idle"), 2200);
-  };
-  // Le regard suit la souris.
-  const track = (e) => {
-    const r = buddyRef.current?.getBoundingClientRect(); if (!r) return;
-    setLook({ x: (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), y: (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2) });
-  };
-  const mood = state === "ok" ? "happy" : state === "err" ? "sad" : state === "scan" ? "think"
-    : focus === "pass" ? (show ? "peek" : "cover") : focus === "code" ? "look" : "idle";
-  const bubble = { idle: "Salut Amine ! 👋", cover: "Promis, je ne regarde pas 🙈", peek: "Hmm… je vois tout ! 👀", look: "Le code de ton appli 📱", think: "Je vérifie…", happy: "C’est bien toi ! 🎉", sad: "Ce n’est pas le bon… 😢" }[mood];
-  const busy = state === "scan" || state === "ok";
-  return (
-    <div className="fx-stage" onPointerMove={track}>
-      <div className="fx-doodles" aria-hidden="true">
-        <svg className="dd d1" viewBox="0 0 60 20"><path d="M2 10 q7 -12 14 0 t14 0 t14 0 t14 0" /></svg>
-        <svg className="dd d2" viewBox="0 0 60 20"><path d="M2 10 q7 -12 14 0 t14 0 t14 0 t14 0" /></svg>
-        <i className="dc c1" /><i className="dc c2" /><i className="dc c3" /><i className="dc c4" /><i className="dc c5" />
-        <b className="fst fst1">✦</b><b className="fst fst2">✦</b><b className="fst fst3">+</b>
-      </div>
-      <div className={"fx-wrap" + (state === "err" ? " shake" : "") + (state === "ok" ? " win" : "")}>
-        <div className="fx-buddy" ref={buddyRef}>
-          <span className="fx-bubble" key={mood}>{bubble}</span>
-          <Buddy mood={mood} look={look} />
-        </div>
-        <form className="fx-card" onSubmit={submit} noValidate>
-          <h1>LOGIN</h1>
-          <p className="fx-sub"><img src={portrait} alt="" />Espace admin d’{NAME}</p>
-          <label className="fx-input">
-            <span>Mot de passe</span>
-            <span className="fx-row">
-              <input type={show ? "text" : "password"} value={pass} onChange={(e) => setPass(e.target.value)} onFocus={() => setFocus("pass")} onBlur={() => setFocus("")}
-                autoComplete="current-password" autoFocus required maxLength={200} disabled={busy} />
-              <button type="button" className="fx-eye" onMouseDown={(e) => e.preventDefault()} onClick={() => setShow(!show)} aria-label={show ? "Masquer" : "Afficher"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" />{show && <path d="M4 4l16 16" />}</svg></button>
-            </span>
-          </label>
-          {needCode && (
-            <label className="fx-input">
-              <span>Code à 6 chiffres</span>
-              <span className="fx-otp">
-                <input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  onFocus={() => setFocus("code")} onBlur={() => setFocus("")} aria-label="Code à 6 chiffres" disabled={busy} />
-                {Array.from({ length: 6 }, (_, k) => <i key={k} className={code.length === k && focus === "code" ? "cur" : code[k] ? "on" : ""}>{code[k] || ""}</i>)}
-              </span>
-            </label>
-          )}
-          <p className={"fx-err" + (err ? " show" : "")} role="alert">{err || " "}</p>
-          <button className="fx-go" disabled={busy || !pass || (needCode && code.length < 6)}>{state === "scan" ? "Vérification…" : state === "ok" ? "Bienvenue !" : "sign in"}</button>
-          <p className="fx-foot">🔒 Connexion chiffrée · double authentification</p>
-        </form>
-        {state === "ok" && <div className="fx-confetti" aria-hidden="true">{CONFETTI.map((p, i) => <i key={i} style={{ "--x": p.x + "%", "--d": p.d + "s", "--c": p.c, "--r": p.r + "deg" }} />)}</div>}
-      </div>
     </div>
   );
 }
@@ -164,7 +95,7 @@ function Tracker({ job, onClose }) {
       <div className="ax-track-h"><b>{job.error ? "Publication interrompue" : job.step >= 3 ? "Ton site est à jour" : "Publication en cours…"}</b><button onClick={onClose} aria-label="Fermer">×</button></div>
       <ol>{steps.map((s, i) => <li key={s} className={i < job.step ? "ok" : i === job.step ? "cur" : ""}><span>{i < job.step || job.step >= 3 ? "✓" : i + 1}</span>{s}</li>)}</ol>
       <p>{job.error || (job.step >= 3 ? "Les visiteurs voient déjà tes modifications." : job.slow ? "Ça prend un peu plus longtemps que d’habitude…" : "Environ 1 minute. Tu peux continuer à travailler.")}</p>
-      {job.step >= 3 && <a href="/" target="_blank" rel="noopener">Voir le site ↗</a>}
+      {job.step >= 3 && <a href="/" target="_blank" rel="noopener"><FA name="external" /> Voir le site</a>}
     </div>
   );
 }
@@ -184,16 +115,16 @@ function Home({ data, go, lastPublish }) {
         <img src={portrait} alt="" />
         <div>
           <small>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</small>
-          <h2>{hello}, {NAME} 👋</h2>
+          <h2>{hello}, {NAME} <FA name="hello" className="ax-wave" /></h2>
           <p>Ton portfolio en un coup d’œil. Modifie une section, puis appuie sur <b>Publier</b>.</p>
-          <div className="ax-pills"><span><i className="ax-dot" />Site en ligne</span><span>🔐 Session sécurisée</span>{lastPublish && <span>Dernière publication : {lastPublish}</span>}</div>
+          <div className="ax-pills"><span><i className="ax-dot" />Site en ligne</span><span><FA name="lock" /> Session sécurisée</span>{lastPublish && <span><FA name="clock" /> Dernière publication : {lastPublish}</span>}</div>
         </div>
       </section>
       <div className="ax-stats">
         {stats.map(([l, n, ic, id], i) => (
           <button key={id} className="ax-stat" style={{ "--i": i }} onClick={() => go(id)}>
-            <span className={"ax-ico anim-" + ic}><Icon name={ic} size={20} /></span>
-            <b>{n}</b><small>{l}</small><span className="ax-stat-go">Modifier →</span>
+            <span className="ax-ico"><FA name={ic} /></span>
+            <b>{n}</b><small>{l}</small><span className="ax-stat-go"><FA name="edit" /> Modifier</span>
           </button>
         ))}
       </div>
@@ -231,7 +162,7 @@ function Security({ needCode, flash, onTrack }) {
   return (
     <div className="ax-sec">
       <form className="adm-card ax-sec-card" onSubmit={submit}>
-        <div className="ax-sec-h"><span className="ax-ico anim-card big"><Icon name="card" size={22} /></span><div><h3>Changer le mot de passe</h3><p>Ton ancien mot de passe et le code à 6 chiffres sont demandés.</p></div></div>
+        <div className="ax-sec-h"><span className="ax-ico big"><FA name="key" /></span><div><h3>Changer le mot de passe</h3><p>Ton ancien mot de passe et le code à 6 chiffres sont demandés.</p></div></div>
         <label className="adm-field"><span>Mot de passe actuel</span><input type={show ? "text" : "password"} value={f.current} onChange={set("current")} autoComplete="current-password" required /></label>
         <label className="adm-field"><span>Nouveau mot de passe</span><input type={show ? "text" : "password"} value={f.next} onChange={set("next")} autoComplete="new-password" required minLength={12} /></label>
         <div className={"ax-meter s" + st}><i /><i /><i /><i /><small>{f.next ? labels[st] : "12 caractères minimum, mélange lettres, chiffres et symboles"}</small></div>
@@ -243,12 +174,12 @@ function Security({ needCode, flash, onTrack }) {
       <div className="adm-card ax-sec-card ax-sec-info">
         <h3>Protections actives</h3>
         <ul>
-          <li><span>🔑</span>Mot de passe haché (scrypt), jamais stocké en clair</li>
-          <li><span>📱</span>Double authentification par code à 6 chiffres</li>
-          <li><span>🍪</span>Session signée, cookie sécurisé, expiration 2 h</li>
-          <li><span>🛑</span>Blocage après 5 essais ratés</li>
-          <li><span>🧱</span>Requêtes externes refusées, données vérifiées</li>
-          <li><span>🙈</span>Page invisible pour Google</li>
+          <li><span><FA name="key" /></span>Mot de passe haché (scrypt), jamais stocké en clair</li>
+          <li><span><FA name="phone" /></span>Double authentification par code à 6 chiffres</li>
+          <li><span><FA name="cookie" /></span>Session signée, cookie sécurisé, expiration 2 h</li>
+          <li><span><FA name="ban" /></span>Blocage après 5 essais ratés</li>
+          <li><span><FA name="server" /></span>Requêtes externes refusées, données vérifiées</li>
+          <li><span><FA name="incognito" /></span>Page invisible pour Google</li>
         </ul>
       </div>
     </div>
@@ -343,17 +274,17 @@ export default function Admin() {
           <div className="adm-brand"><img src={portrait} alt="" /><span><b>{NAME}</b><small>Administrateur</small></span></div>
           <nav>{NAV.map((s, i) => (
             <button key={s.id} className={tab === s.id ? "on" : ""} onClick={() => go(s.id)} style={{ "--i": i }}>
-              <span className={"ax-ico anim-" + s.icon}><Icon name={s.icon} size={17} /></span>{s.label}
+              <span className="ax-ico"><FA name={s.icon} /></span>{s.label}
               {s.id !== "home" && s.id !== "security" && s.kind === "list" && <small>{site[s.id].length}</small>}
             </button>
           ))}</nav>
-          <div className="adm-side-foot"><a href="/" target="_blank" rel="noopener">Voir le site ↗</a><button onClick={logout}><Icon name="close" size={14} /> Se déconnecter</button></div>
+          <div className="adm-side-foot"><a href="/" target="_blank" rel="noopener"><FA name="external" /> Voir le site</a><button onClick={logout}><FA name="logout" /> Se déconnecter</button></div>
         </aside>
         <main className="adm-main" key={tab}>
           <header className="adm-top">
-            <h1><span className={"ax-ico anim-" + sec.icon}><Icon name={sec.icon} size={20} /></span>{sec.label}</h1>
-            <span className={"adm-status" + (dirty ? " dirty" : "")}>{dirty ? "● Non publié" : "✓ À jour"}</span>
-            <button className={"ios-btn adm-primary ax-publish" + (dirty ? " pulse" : "")} onClick={save} disabled={!dirty || saving}>{saving ? "Envoi…" : "Publier"}</button>
+            <h1><span className="ax-ico"><FA name={sec.icon} /></span>{sec.label}</h1>
+            <span className={"adm-status" + (dirty ? " dirty" : "")}>{dirty ? <><FA name="alert" /> Non publié</> : <><FA name="ok" /> À jour</>}</span>
+            <button className={"ios-btn adm-primary ax-publish" + (dirty ? " pulse" : "")} onClick={save} disabled={!dirty || saving}>{saving ? <><FA name="spinner" spin /> Envoi…</> : <><FA name="upload" /> Publier</>}</button>
           </header>
           {sec.note && <p className="adm-note">{sec.note}</p>}
 
@@ -375,21 +306,21 @@ export default function Admin() {
               {list.map((item, i) => (
                 <div key={i} className={"adm-card adm-item ax-in" + (open === i ? " open" : "")} style={{ "--i": i }}>
                   <button className="adm-item-h" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
-                    <span className="adm-n">{i + 1}</span><b>{label18(sec.title(item))}</b><span className="adm-chev">⌄</span>
+                    <span className="adm-n">{i + 1}</span><b>{label18(sec.title(item))}</b><span className="adm-chev"><FA name="chevron" /></span>
                   </button>
                   {open === i && (
                     <div className="adm-item-b">
                       <div className="adm-grid2">{sec.fields.map((def) => <Field key={def[0]} def={def} value={item[def[0]]} onChange={(v) => { const n = { ...item }; if (v === undefined) delete n[def[0]]; else n[def[0]] = v; setItem(i, n); }} />)}</div>
                       <div className="adm-row-btns">
-                        <button className="ios-btn adm-ghost" onClick={() => move(i, -1)} disabled={i === 0}>↑ Monter</button>
-                        <button className="ios-btn adm-ghost" onClick={() => move(i, 1)} disabled={i === list.length - 1}>↓ Descendre</button>
-                        <button className="ios-btn adm-danger" onClick={() => { setSite({ ...site, [sec.id]: list.filter((_, k) => k !== i) }); setOpen(-1); }}>Supprimer</button>
+                        <button className="ios-btn adm-ghost" onClick={() => move(i, -1)} disabled={i === 0}><FA name="up" /> Monter</button>
+                        <button className="ios-btn adm-ghost" onClick={() => move(i, 1)} disabled={i === list.length - 1}><FA name="down" /> Descendre</button>
+                        <button className="ios-btn adm-danger" onClick={() => { setSite({ ...site, [sec.id]: list.filter((_, k) => k !== i) }); setOpen(-1); }}><FA name="trash" /> Supprimer</button>
                       </div>
                     </div>
                   )}
                 </div>
               ))}
-              <button className="adm-add" onClick={() => { setSite({ ...site, [sec.id]: [...list, structuredClone(sec.blank)] }); setOpen(list.length); }}>+ Ajouter</button>
+              <button className="adm-add" onClick={() => { setSite({ ...site, [sec.id]: [...list, structuredClone(sec.blank)] }); setOpen(list.length); }}><FA name="plus" /> Ajouter</button>
             </>
           )}
 

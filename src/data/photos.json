@@ -1,4 +1,289 @@
 {
+  "marina-tour-hassan": {
+    "title": "La marina et la Tour Hassan",
+    "title_en": "The marina and Hassan Tower",
+    "tags": [
+      "marina",
+      "golden"
+    ],
+    "ratio": 2.078,
+    "exif": "",
+    "added": "2026-12-05T12:00:00.000Z"
+  },
+  "regard-sur-la-marina": {
+    "title": "Regard sur la marina",
+    "title_en": "Looking over the marina",
+    "tags": [
+      "marina"
+    ],
+    "ratio": 2.078,
+    "exif": "",
+    "added": "2026-12-05T11:59:59.000Z"
+  },
+  "reflets-roses": {
+    "title": "Reflets roses",
+    "title_en": "Pink reflections",
+    "tags": [
+      "marina"
+    ],
+    "ratio": 2.18,
+    "exif": "",
+    "added": "2026-12-05T11:59:58.000Z"
+  },
+  "avenue-des-palmiers": {
+    "title": "Avenue des palmiers",
+    "title_en": "Palm avenue",
+    "tags": [
+      "golden",
+      "street"
+    ],
+    "ratio": 2.083,
+    "exif": "",
+    "added": "2026-12-05T11:59:57.000Z"
+  },
+  "silhouettes-au-couchant": {
+    "title": "Silhouettes au couchant",
+    "title_en": "Sunset silhouettes",
+    "tags": [
+      "golden",
+      "street"
+    ],
+    "ratio": 2.151,
+    "exif": "",
+    "added": "2026-12-05T11:59:56.000Z"
+  },
+  "tour-au-crepuscule": {
+    "title": "La tour au crépuscule",
+    "title_en": "The tower at dusk",
+    "tags": [
+      "archi",
+      "marina"
+    ],
+    "ratio": 1.584,
+    "exif": "",
+    "added": "2026-12-05T11:59:55.000Z"
+  },
+  "le-tram-passe": {
+    "title": "Le tram passe",
+    "title_en": "The tram goes by",
+    "tags": [
+      "archi",
+      "street"
+    ],
+    "ratio": 2.128,
+    "exif": "",
+    "added": "2026-12-05T11:59:54.000Z"
+  },
+  "tour-hassan-orage": {
+    "title": "La Tour Hassan sous l’orage",
+    "title_en": "Hassan Tower under the storm",
+    "tags": [
+      "archi"
+    ],
+    "ratio": 1.695,
+    "exif": "",
+    "added": "2026-12-05T11:59:53.000Z"
+  },
+  "foret-de-mats": {
+    "title": "Forêt de mâts",
+    "title_en": "Forest of masts",
+    "tags": [
+      "marina",
+      "golden"
+    ],
+    "ratio": 1.19,
+    "exif": "",
+    "added": "2026-12-05T11:59:52.000Z"
+  },
+  "voiliers-au-crepuscule": {
+    "title": "Voiliers au crépuscule",
+    "title_en": "Sailboats at dusk",
+    "tags": [
+      "marina"
+    ],
+    "ratio": 1.524,
+    "exif": "",
+    "added": "2026-12-05T11:59:51.000Z"
+  },
+  "jardin-et-remparts": {
+    "title": "Jardin et remparts",
+    "title_en": "Garden and ramparts",
+    "tags": [
+      "archi"
+    ],
+    "ratio": 1.61,
+    "exif": "",
+    "added": "2026-12-05T11:59:50.000Z"
+  },
+  "barques-du-bouregreg": {
+    "title": "Barques du Bouregreg",
+    "title_en": "Bouregreg boats",
+    "tags": [
+      "marina"
+    ],
+    "ratio": 1.814,
+    "exif": "",
+    "added": "2026-12-05T11:59:49.000Z"
+  },
+  "le-fleuve-et-la-tour": {
+    "title": "Le fleuve et la tour",
+    "title_en": "The river and the tower",
+    "tags": [
+      "marina",
+      "archi"
+    ],
+    "ratio": 1.905,
+    "exif": "",
+    "added": "2026-12-05T11:59:48.000Z"
+  },
+  "allee-de-nuit": {
+    "title": "Allée de nuit",
+    "title_en": "Night path",
+    "tags": [
+      "nuit"
+    ],
+    "ratio": 1.751,
+    "exif": "",
+    "added": "2026-12-05T11:59:47.000Z"
+  },
+  "promenade-du-soir": {
+    "title": "Promenade du soir",
+    "title_en": "Evening walk",
+    "tags": [
+      "golden",
+      "street"
+    ],
+    "ratio": 2.078,
+    "exif": "",
+    "added": "2026-12-05T11:59:46.000Z"
+  },
+  "rails-vers-la-ville": {
+    "title": "Rails vers la ville",
+    "title_en": "Tracks to the city",
+    "tags": [
+      "street",
+      "archi"
+    ],
+    "ratio": 1.77,
+    "exif": "",
+    "added": "2026-12-05T11:59:45.000Z"
+  },
+  "courbe-des-rails": {
+    "title": "Courbe des rails",
+    "title_en": "Curve of the tracks",
+    "tags": [
+      "street"
+    ],
+    "ratio": 1.882,
+    "exif": "",
+    "added": "2026-12-05T11:59:44.000Z"
+  },
+  "saule-au-couchant": {
+    "title": "Saule au couchant",
+    "title_en": "Willow at sunset",
+    "tags": [
+      "golden"
+    ],
+    "ratio": 1.97,
+    "exif": "",
+    "added": "2026-12-05T11:59:43.000Z"
+  },
+  "mats-et-gratte-ciel": {
+    "title": "Mâts et gratte-ciel",
+    "title_en": "Masts and skyscraper",
+    "tags": [
+      "marina",
+      "golden"
+    ],
+    "ratio": 1.633,
+    "exif": "",
+    "added": "2026-12-05T11:59:42.000Z"
+  },
+  "tram-rouge": {
+    "title": "Le tram rouge",
+    "title_en": "The red tram",
+    "tags": [
+      "street",
+      "golden"
+    ],
+    "ratio": 2.721,
+    "exif": "",
+    "added": "2026-12-05T11:59:41.000Z"
+  },
+  "lampadaire": {
+    "title": "Lampadaire",
+    "title_en": "Street lamp",
+    "tags": [
+      "archi"
+    ],
+    "ratio": 2.03,
+    "exif": "",
+    "added": "2026-12-05T11:59:40.000Z"
+  },
+  "facades-vegetales": {
+    "title": "Façades végétales",
+    "title_en": "Green façades",
+    "tags": [
+      "archi"
+    ],
+    "ratio": 1.681,
+    "exif": "",
+    "added": "2026-12-05T11:59:39.000Z"
+  },
+  "tours-jumelles": {
+    "title": "Tours jumelles",
+    "title_en": "Twin towers",
+    "tags": [
+      "archi",
+      "golden"
+    ],
+    "ratio": 2.073,
+    "exif": "",
+    "added": "2026-12-05T11:59:38.000Z"
+  },
+  "station-de-tram": {
+    "title": "Station de tram",
+    "title_en": "Tram station",
+    "tags": [
+      "street",
+      "golden"
+    ],
+    "ratio": 2.036,
+    "exif": "",
+    "added": "2026-12-05T11:59:37.000Z"
+  },
+  "fin-de-journee": {
+    "title": "Fin de journée",
+    "title_en": "End of the day",
+    "tags": [
+      "street"
+    ],
+    "ratio": 1.843,
+    "exif": "",
+    "added": "2026-12-05T11:59:36.000Z"
+  },
+  "feu-rouge": {
+    "title": "Feu rouge",
+    "title_en": "Red light",
+    "tags": [
+      "street",
+      "golden"
+    ],
+    "ratio": 1.743,
+    "exif": "",
+    "added": "2026-12-05T11:59:35.000Z"
+  },
+  "facade-doree": {
+    "title": "Façade dorée",
+    "title_en": "Golden façade",
+    "tags": [
+      "archi",
+      "golden"
+    ],
+    "ratio": 2.062,
+    "exif": "",
+    "added": "2026-12-05T11:59:34.000Z"
+  },
   "pic01": {
     "title": "Lampe de table",
     "title_en": "Table lamp",

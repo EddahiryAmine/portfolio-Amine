@@ -3,7 +3,7 @@
 // Les champs non décrits ici sont conservés tels quels à l'enregistrement.
 const KINDS = [["stage", "Stage"], ["academique", "Académique"], ["perso", "Perso"]];
 const RELATIONS = [["colleague", "Collègue"], ["manager", "Manager"], ["mentor", "Encadrant"], ["client", "Client"], ["classmate", "Camarade de projet"], ["other", "Autre"]];
-export const PHOTO_TAGS = [["bw", "Noir et blanc"], ["golden", "Golden hour"], ["table", "Table"], ["street", "Street"], ["nuit", "Nuit"], ["archi", "Architecture"]];
+export const PHOTO_TAGS = [["bw", "Noir et blanc"], ["golden", "Golden hour"], ["table", "Table"], ["street", "Street"], ["nuit", "Nuit"], ["archi", "Architecture"], ["marina", "Marina"]];
 
 export const SECTIONS = [
   {

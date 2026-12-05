@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { siPostman, siSwagger } from "simple-icons";
 import Icon from "../components/Icons.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SplitTitle from "../components/SplitTitle.jsx";
@@ -81,7 +82,7 @@ function Postman({ list }) {
   const groups = [...new Set(list.map((e) => e.group))];
   return (
     <div className="pmx">
-      <div className="pmx-top"><span className="pmx-logo" aria-hidden="true" /><b>Postman</b><span className="pmx-ws">{t("api.workspace")}</span></div>
+      <div className="pmx-top"><svg className="pmx-logo" viewBox="0 0 24 24" aria-hidden="true"><path d={siPostman.path} /></svg><b>Postman</b><span className="pmx-ws">{t("api.workspace")}</span></div>
       <div className="pmx-body">
         <aside className="pmx-side" aria-label={t("api.collection")}>
           <small>{t("api.collections")}</small>
@@ -138,7 +139,7 @@ function Swagger({ list }) {
   const groups = [...new Set(list.map((e) => e.group))];
   return (
     <div className="swx">
-      <div className="swx-top"><span className="swx-logo" aria-hidden="true">{"{ }"}</span><b>Swagger</b><small>supported by SMARTBEAR</small></div>
+      <div className="swx-top"><svg className="swx-logo" viewBox="0 0 24 24" aria-hidden="true"><path d={siSwagger.path} /></svg><b>Swagger</b><small>supported by SMARTBEAR</small></div>
       <div className="swx-info">
         <h3>Amine API <span className="swx-ver">1.0.0</span><span className="swx-oas">OAS 3.0</span></h3>
         <p>{t("api.swDesc")}</p>
@@ -193,8 +194,8 @@ export default function ApiConsole() {
             <li><span>1</span>{t("api.s1")}</li><li><span>2</span>{t("api.s2")}</li><li><span>3</span>{t("api.s3")}</li>
           </ol>
           <div className="p-filter api-switch" role="tablist" aria-label={t("api.view")}>
-            <button role="tab" aria-selected={view === "postman"} className={view === "postman" ? "on" : ""} onClick={() => setView("postman")}><span className="dot pm" />Postman</button>
-            <button role="tab" aria-selected={view === "swagger"} className={view === "swagger" ? "on" : ""} onClick={() => setView("swagger")}><span className="dot sw" />Swagger</button>
+            <button role="tab" aria-selected={view === "postman"} className={view === "postman" ? "on" : ""} onClick={() => setView("postman")}><svg className="api-tab-logo" viewBox="0 0 24 24" fill="#FF6C37" aria-hidden="true"><path d={siPostman.path} /></svg>Postman</button>
+            <button role="tab" aria-selected={view === "swagger"} className={view === "swagger" ? "on" : ""} onClick={() => setView("swagger")}><svg className="api-tab-logo" viewBox="0 0 24 24" fill="#85EA2D" aria-hidden="true"><path d={siSwagger.path} /></svg>Swagger</button>
           </div>
         </Reveal>
         <Reveal delay={0.08} key={view}>{view === "postman" ? <Postman list={list} /> : <Swagger list={list} />}</Reveal>
