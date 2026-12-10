@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "autoPublish": true
+  },
+  "entries": [
+    {
+      "id": "mxhytxptojax4z",
+      "name": "Test technique",
+      "role": "",
+      "relation": "visitor",
+      "rating": 5,
+      "message": "Test de diagnostic, sera supprime tout de suite.",
+      "status": "published",
+      "date": "2026-12-10T19:44:15.857Z"
+    }
+  ]
+}
