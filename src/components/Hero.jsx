@@ -7,7 +7,7 @@ import { reducedMotion } from "../hooks/useReducedMotion.js";
 import { unlockAudio } from "../lib/audioUnlock.js";
 import portrait from "../assets/amine.webp";
 import capLogo from "../assets/logos/capgemini.png";
-import backdropImg from "../assets/photos/md/marina-tour-hassan.webp";
+import backdropImg from "../assets/bg/hero-backdrop.webp";
 
 // Story « Découvrir Amine » : chargée seulement au clic, elle n’alourdit pas la page d’accueil.
 const Wrapped = lazy(() => import("./Wrapped.jsx"));

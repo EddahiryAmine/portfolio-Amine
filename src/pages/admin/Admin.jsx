@@ -5,7 +5,7 @@ import VisitorReviews from "./VisitorReviews.jsx";
 import { SECTIONS } from "./schema.js";
 import { Field, Photos, api, label18 } from "./parts.jsx";
 import portrait from "../../assets/amine.webp";
-import cover from "../../assets/photos/md/marina-tour-hassan.webp";
+import cover from "../../assets/bg/admin-cover.webp";
 
 // Espace admin (/admin). Toute la sécurité est côté serveur (api/admin.js) : cette page n'est qu'une interface.
 const NAME = "Amine";
