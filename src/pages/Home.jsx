@@ -46,7 +46,7 @@ export default function Home({ ready, onSwitch, theme, onTheme, onPalette }) {
       <Lz h={640}><ArtInterlude /></Lz>
       <Certifications />
       <Education />
-      <Lz h={0}><Testimonials /></Lz>
+      <Lz id="recos" h={600}><Testimonials /></Lz>
       <Lz id="cv" h={700}><CvSection /></Lz>
       <Lz id="ask" h={800}><Ask /></Lz>
       <Contact />

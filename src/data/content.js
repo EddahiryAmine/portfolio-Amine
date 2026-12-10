@@ -35,6 +35,7 @@ export const NAV = [
   ["certifs", "award"],
   ["formation", "cap"],
   ["ask", "spark"],
+  ["recos", "chat"],
   ["contact", "mail"],
 ];
 

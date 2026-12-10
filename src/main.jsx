@@ -15,6 +15,7 @@ import "./styles/extra.css";
 import "./styles/wow.css";
 import "./styles/cases.css";
 import "./styles/ios.css";
+import "./styles/hero-viewfinder.css";
 import "./styles/api.css";
 import "./styles/pipeline.css";
 import "./styles/approach.css";

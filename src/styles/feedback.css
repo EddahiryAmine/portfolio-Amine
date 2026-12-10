@@ -93,3 +93,54 @@
 .rv-track.still { animation: none; width: auto; justify-content: center; flex-wrap: wrap; padding: 0 16px; }
 .rv-marquee:has(.rv-track.still) { -webkit-mask-image: none; mask-image: none; }
 .rv-card blockquote { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* ---------- Avis v2 : mur en bulles + « Laisse un mot » ---------- */
+.rv-sec { padding: clamp(80px, 10vw, 128px) 0; }
+.rv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.rv-head h2 { margin: 0; }
+.rv-avg { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; color: var(--mut); }
+.rv-layout { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.rv-wall { columns: 2 280px; column-gap: 16px; }
+.rv-wall > * { break-inside: avoid; margin-bottom: 16px; }
+.rv-empty { margin: 0; padding: 28px; border: 1.5px dashed var(--line); border-radius: 24px; color: var(--mut); font-size: 16px; line-height: 1.6; }
+.rv-all { display: inline-flex; align-items: center; gap: 8px; padding: 10px 4px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.rv-all:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Bulle : le message est une bulle de conversation, l'auteur en dessous */
+.rv-card.rv2 { padding: 0; gap: 14px; background: none; border: 0; border-radius: 0; }
+.rv2 blockquote { position: relative; padding: 18px 20px; border-radius: 22px 22px 22px 6px; background: var(--card); border: 1px solid var(--line); font: 400 18px/1.5 "Newsreader", Georgia, serif; color: var(--ink); }
+.rv2 blockquote::before { content: "“"; position: absolute; top: -18px; left: 14px; font: 400 54px/1 "Newsreader", Georgia, serif; color: hsl(var(--h) 60% 55%); }
+.rv2 figcaption { padding: 0 6px; gap: 10px; flex-wrap: nowrap; align-items: center; }
+.rv2 .rv-av { width: 36px; height: 36px; font-size: 13px; background: hsl(var(--h) 62% 52%); flex: none; }
+.rv2 .rv-who { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.rv2 .rv-who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv2 .rv-meta { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+.rv2 .rv-stars { font-size: 13px; letter-spacing: 1px; }
+
+/* « Laisse un mot » */
+.qn { position: sticky; top: 96px; display: grid; gap: 12px; padding: 24px; border-radius: 28px; background: var(--petrol); color: var(--sand);
+  box-shadow: 0 30px 60px -36px rgba(9, 12, 20, 0.7); font-family: "Inter Tight", system-ui, sans-serif; }
+.qn h3 { margin: 0; font: 400 30px/1.05 "Newsreader", Georgia, serif; letter-spacing: -0.02em; }
+.qn-sub { margin: 0; font-size: 14.5px; line-height: 1.5; color: color-mix(in srgb, var(--sand) 72%, transparent); }
+.qn-stars { display: flex; gap: 2px; }
+.qn-stars button { border: 0; background: none; padding: 0 2px; font-size: 26px; line-height: 1; color: rgba(236, 231, 223, 0.2); cursor: pointer; transition: transform 0.2s, color 0.2s; }
+.qn-stars button.on { color: #FFB020; } .qn-stars button:hover { transform: scale(1.15) rotate(-8deg); }
+.qn textarea, .qn input:not(.cf-trap) { width: 100%; border: 1px solid rgba(236, 231, 223, 0.14); border-radius: 16px; background: rgba(236, 231, 223, 0.06); color: var(--sand);
+  padding: 12px 14px; font: 400 16px/1.5 "Inter Tight", system-ui, sans-serif; resize: vertical; outline: none; transition: border-color 0.2s, background 0.2s; }
+.qn textarea:focus, .qn input:focus { border-color: #E3A04A; background: rgba(236, 231, 223, 0.09); }
+.qn ::placeholder { color: rgba(236, 231, 223, 0.45); }
+.qn-err { margin: 0; color: #FF8A80; font-size: 14px; }
+.qn-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.qn-more { color: color-mix(in srgb, var(--sand) 70%, transparent); font-size: 13.5px; }
+.qn-more:hover { color: var(--sand); }
+.qn .ios-btn.primary { background: #E3A04A; color: #1B1205; }
+.qn-privacy { margin: 0; font-size: 12px; line-height: 1.45; color: color-mix(in srgb, var(--sand) 55%, transparent); }
+.qn-done { justify-items: center; text-align: center; padding: 34px 24px; }
+.qn-done p { margin: 0; font-size: 17px; }
+.qn-done .cf-check svg { width: 56px; height: 56px; stroke: #34C759; }
+
+@media (max-width: 860px) {
+  .rv-layout { grid-template-columns: minmax(0, 1fr); }
+  .qn { position: static; }
+  .rv-wall { columns: 1; }
+}

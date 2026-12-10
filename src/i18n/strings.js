@@ -7,7 +7,7 @@ export const STR = {
       themeToLight: "Passer en mode clair", themeToDark: "Passer en mode sombre", toPerso: "Découvrir le côté perso", toPro: "Revenir au côté pro",
       mainNav: "Navigation principale", palette: "Ouvrir la palette de commandes", menu: "Menu", theme: "Thème", side: "Univers",
     },
-    nav: { about: "Moi", parcours: "Parcours", projets: "Projets", certifs: "Certifs", formation: "Études", ask: "Amine IA", contact: "Contact" },
+    nav: { about: "Moi", parcours: "Parcours", projets: "Projets", certifs: "Certifs", formation: "Études", ask: "Amine IA", recos: "Avis", contact: "Contact" },
     pal: {
       goto: "Aller à : {x}", theme: "Changer de thème (clair / sombre)", lang: "Switch to English", cv: "Télécharger le CV",
       github: "Ouvrir mon GitHub", linkedin: "Ouvrir mon LinkedIn", email: "Copier mon email", vcard: "Ajouter Amine à mes contacts",
@@ -131,7 +131,7 @@ export const STR = {
       themeToLight: "Switch to light mode", themeToDark: "Switch to dark mode", toPerso: "Discover the personal side", toPro: "Back to the professional side",
       mainNav: "Main navigation", palette: "Open the command palette", menu: "Menu", theme: "Theme", side: "World",
     },
-    nav: { about: "About", parcours: "Career", projets: "Projects", certifs: "Certs", formation: "Education", ask: "Amine AI", contact: "Contact" },
+    nav: { about: "About", parcours: "Career", projets: "Projects", certifs: "Certs", formation: "Education", ask: "Amine AI", recos: "Reviews", contact: "Contact" },
     pal: {
       goto: "Go to: {x}", theme: "Toggle theme (light / dark)", lang: "Passer en français", cv: "Download my resume",
       github: "Open my GitHub", linkedin: "Open my LinkedIn", email: "Copy my email", vcard: "Add Amine to my contacts",
