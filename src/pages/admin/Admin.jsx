@@ -5,6 +5,7 @@ import VisitorReviews from "./VisitorReviews.jsx";
 import { SECTIONS } from "./schema.js";
 import { Field, Photos, api, label18 } from "./parts.jsx";
 import portrait from "../../assets/amine.webp";
+import cover from "../../assets/photos/md/marina-tour-hassan.webp";
 
 // Espace admin (/admin). Toute la sécurité est côté serveur (api/admin.js) : cette page n'est qu'une interface.
 const NAME = "Amine";
@@ -121,42 +122,84 @@ function SiteHealth() {
 }
 
 // ---------- Accueil du tableau de bord ----------
+// Derniers avis des visiteurs (aperçu)
+function LatestReviews({ go }) {
+  const [list, setList] = useState(null);
+  useEffect(() => { api("feedback").then((r) => setList(r.ok ? r.data.inbox.entries.slice(0, 3) : [])); }, []);
+  const label = { published: "Publié", pending: "En attente", hidden: "Masqué" };
+  return (
+    <section className="adm-card ap-panel">
+      <header><h3><FA name="inbox" /> Derniers avis</h3><button className="ap-link" onClick={() => go("visitors")}>Tout voir</button></header>
+      {list === null ? <p className="ap-muted"><FA name="spinner" spin /> Chargement…</p>
+        : list.length === 0 ? <p className="ap-muted">Aucun avis pour l’instant. Ils apparaîtront ici dès qu’un visiteur en laissera un.</p>
+        : <ul className="ap-reviews">{list.map((e) => (
+          <li key={e.id}>
+            <span className="ap-av">{e.name ? e.name[0].toUpperCase() : "?"}</span>
+            <div><b>{e.name || "Visiteur"}</b><p>{e.message}</p></div>
+            <span className={"ap-badge " + e.status}>{label[e.status]}</span>
+          </li>
+        ))}</ul>}
+    </section>
+  );
+}
+
 function Home({ data, go, lastPublish }) {
   const s = data.site;
   const stats = [
-    ["Expériences", s.experience.length, "branch", "experience"], ["Projets", s.projects.length, "folder", "projects"],
-    ["Certifications", s.certifications.length, "award", "certifications"], ["Photos", Object.keys(data.photos).length, "frame", "photos"],
-    ["Langues", s.languages.length, "globe", "languages"], ["Avis", s.testimonials.length, "chat", "testimonials"],
+    ["Expériences", s.experience.length, "branch", "experience", "#3B82F6"], ["Projets", s.projects.length, "folder", "projects", "#F59E0B"],
+    ["Certifications", s.certifications.length, "award", "certifications", "#10B981"], ["Photos", Object.keys(data.photos).length, "frame", "photos", "#EC4899"],
+    ["Langues", s.languages.length, "globe", "languages", "#8B5CF6"], ["Témoignages", s.testimonials.length, "chat", "testimonials", "#06B6D4"],
   ];
-  const h = new Date().getHours(), hello = h < 5 ? "Bonsoir" : h < 18 ? "Bonjour" : "Bonsoir";
+  const actions = [["Ajouter une photo", "camera", "photos"], ["Modérer les avis", "inbox", "visitors"], ["Modifier le profil", "user", "profile"], ["Ajouter un projet", "plus", "projects"]];
+  const h = new Date().getHours(), hello = h >= 5 && h < 18 ? "Bonjour" : "Bonsoir";
   return (
-    <div className="ax-home">
-      <section className="ax-hero-card">
-        <img src={portrait} alt="" />
-        <div>
-          <small>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</small>
-          <h2>{hello}, {NAME} <FA name="hello" className="ax-wave" /></h2>
-          <p>Ton portfolio en un coup d’œil. Modifie une section, puis appuie sur <b>Publier</b>.</p>
-          <div className="ax-pills"><span><i className="ax-dot" />Site en ligne</span><span><FA name="lock" /> Session sécurisée</span>{lastPublish && <span><FA name="clock" /> Dernière publication : {lastPublish}</span>}</div>
+    <div className="ap-home">
+      <section className="ap-cover" style={{ backgroundImage: `url(${cover})` }}>
+        <div className="ap-cover-in">
+          <img src={portrait} alt="" />
+          <div>
+            <small>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</small>
+            <h2>{hello}, {NAME}</h2>
+            <p>Voici l’état de ton portfolio. Modifie une section puis appuie sur <b>Publier</b> : le site se met à jour en une minute.</p>
+          </div>
+        </div>
+        <div className="ap-cover-pills">
+          <span><i className="ap-dot" />Site en ligne</span>
+          <span><FA name="lock" /> Session sécurisée</span>
+          {lastPublish && <span><FA name="clock" /> Publié à {lastPublish}</span>}
+          <a href="/" target="_blank" rel="noopener"><FA name="external" /> Voir le site</a>
         </div>
       </section>
-      <div className="ax-stats">
-        {stats.map(([l, n, ic, id], i) => (
-          <button key={id} className="ax-stat" style={{ "--i": i }} onClick={() => go(id)}>
-            <span className="ax-ico"><FA name={ic} /></span>
-            <b>{n}</b><small>{l}</small><span className="ax-stat-go"><FA name="edit" /> Modifier</span>
+
+      <div className="ap-kpis">
+        {stats.map(([l, n, ic, id, col], i) => (
+          <button key={id} className="ap-kpi" style={{ "--c": col, "--i": i }} onClick={() => go(id)}>
+            <span className="ap-kpi-ico"><FA name={ic} /></span>
+            <span className="ap-kpi-n">{n}</span>
+            <span className="ap-kpi-l">{l}</span>
+            <span className="ap-kpi-go"><FA name="edit" /></span>
           </button>
         ))}
       </div>
-      <SiteHealth />
-      <section className="ax-how">
-        <h3>Comment publier</h3>
-        <ol>
-          <li><span>1</span>Modifie une section (le badge passe à « Non publié »).</li>
-          <li><span>2</span>Appuie sur <b>Publier</b> en haut à droite.</li>
-          <li><span>3</span>Suis la progression : le site est à jour en ≈ 1 minute.</li>
-        </ol>
-      </section>
+
+      <div className="ap-actions">
+        {actions.map(([l, ic, id]) => <button key={l} onClick={() => go(id)}><span><FA name={ic} /></span>{l}</button>)}
+      </div>
+
+      <div className="ap-grid">
+        <LatestReviews go={go} />
+        <div className="ap-col">
+          <SiteHealth />
+          <section className="adm-card ap-panel">
+            <header><h3><FA name="rocket" /> Publier en 3 étapes</h3></header>
+            <ol className="ap-steps">
+              <li><span>1</span><p>Modifie une section : le badge passe à « Non publié ».</p></li>
+              <li><span>2</span><p>Appuie sur <b>Publier</b> en haut à droite.</p></li>
+              <li><span>3</span><p>Le site est à jour en environ une minute.</p></li>
+            </ol>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }
@@ -209,6 +252,13 @@ function Security({ needCode, flash, onTrack }) {
 
 // ---------- Tableau de bord ----------
 const NAV = [{ id: "home", label: "Accueil", icon: "grid" }, { id: "visitors", label: "Avis visiteurs", icon: "inbox", note: "Avis laissés par les visiteurs sur la page « Avis ». Modifie, masque ou supprime-les, puis appuie sur Enregistrer." }, ...SECTIONS, { id: "security", label: "Sécurité", icon: "card" }];
+
+const GROUPS = [
+  ["Pilotage", ["home"]],
+  ["Contenu du site", ["profile", "experience", "projects", "certifications", "education", "languages", "photos"]],
+  ["Communauté", ["visitors", "testimonials"]],
+  ["Compte", ["security"]],
+];
 
 export default function Admin() {
   const [state, setState] = useState("loading"); // loading | login | welcome | ready | goodbye | error
@@ -310,18 +360,29 @@ export default function Admin() {
     <>
       <div className={"adm ax-dash" + (state === "welcome" ? " behind" : "")}>
         <aside className="adm-side">
-          <div className="adm-brand"><img src={portrait} alt="" /><span><b>{NAME}</b><small>Administrateur</small></span></div>
-          <nav>{NAV.map((s, i) => (
-            <button key={s.id} className={tab === s.id ? "on" : ""} onClick={() => go(s.id)} style={{ "--i": i }}>
-              <span className="ax-ico"><FA name={s.icon} /></span>{s.label}
-              {s.id !== "home" && s.id !== "security" && s.kind === "list" && <small>{site[s.id].length}</small>}
-            </button>
+          <div className="ap-brand"><span className="ap-logo">A</span><span><b>Portfolio</b><small>Administration</small></span></div>
+          <nav className="ap-nav">{GROUPS.map(([g, ids]) => (
+            <div key={g} className="ap-group">
+              <p className="ap-group-t">{g}</p>
+              {ids.map((id) => NAV.find((x) => x.id === id)).filter(Boolean).map((s) => (
+                <button key={s.id} className={tab === s.id ? "on" : ""} onClick={() => go(s.id)} aria-current={tab === s.id ? "page" : undefined}>
+                  <span className="ax-ico"><FA name={s.icon} /></span><span className="ap-nav-l">{s.label}</span>
+                  {s.kind === "list" && <small>{site[s.id].length}</small>}
+                  {s.kind === "photos" && <small>{Object.keys(data.photos).length}</small>}
+                </button>
+              ))}
+            </div>
           ))}</nav>
-          <div className="adm-side-foot"><a href="/" target="_blank" rel="noopener"><FA name="external" /> Voir le site</a><button onClick={logout}><FA name="logout" /> Se déconnecter</button></div>
+          <div className="ap-user">
+            <img src={portrait} alt="" />
+            <span><b>{NAME}</b><small><i className="ap-dot" />Session active</small></span>
+            <a href="/" target="_blank" rel="noopener" aria-label="Voir le site" title="Voir le site"><FA name="external" /></a>
+            <button onClick={logout} aria-label="Se déconnecter" title="Se déconnecter"><FA name="logout" /></button>
+          </div>
         </aside>
         <main className="adm-main" key={tab}>
           <header className="adm-top">
-            <h1><span className="ax-ico"><FA name={sec.icon} /></span>{sec.label}</h1>
+            <div className="ap-title"><small>Administration <FA name="chevron" className="ap-crumb" /> {GROUPS.find(([, ids]) => ids.includes(sec.id))?.[0] || "Pilotage"}</small><h1><span className="ax-ico"><FA name={sec.icon} /></span>{sec.label}</h1></div>
             {tab !== "visitors" && <>
               <span className={"adm-status" + (dirty ? " dirty" : "")}>{dirty ? <><FA name="alert" /> Non publié</> : <><FA name="ok" /> À jour</>}</span>
               <button className={"ios-btn adm-primary ax-publish" + (dirty ? " pulse" : "")} onClick={save} disabled={!dirty || saving}>{saving ? <><FA name="spinner" spin /> Envoi…</> : <><FA name="upload" /> Publier</>}</button>

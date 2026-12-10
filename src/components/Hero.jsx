@@ -20,18 +20,17 @@ const COPY = {
     role: `${ROLE} chez ${COMPANY}, à Casablanca`,
     text: "Je conçois des API .NET fiables chez Capgemini. Le reste du temps, je photographie ma ville : les marinas, les rues, la lumière du soir.",
     story: "Découvrir Amine", storySub: "Mon parcours en 1 minute", projects: "Voir mes projets", contact: "Me contacter",
-    f1: "API REST en .NET (C#)", f2: "Oracle Certified Professional, Java SE 17", f3: "3 études de cas détaillées", vf: "Photo de profil d’Amine dans un viseur d’appareil photo",
+    f1: "API REST en .NET (C#)", f2: "Oracle Certified Professional, Java SE 17", f3: "3 études de cas détaillées", vf: "Photo de profil d’Amine",
   },
   en: {
     role: `${ROLE} at ${COMPANY}, in Casablanca`,
     text: "I build reliable .NET APIs at Capgemini. The rest of the time, I photograph my city: marinas, streets, evening light.",
     story: "Discover Amine", storySub: "My story in 1 minute", projects: "See my projects", contact: "Contact me",
-    f1: ".NET (C#) REST APIs", f2: "Oracle Certified Professional, Java SE 17", f3: "3 detailed case studies", vf: "Amine’s portrait inside a camera viewfinder",
+    f1: ".NET (C#) REST APIs", f2: "Oracle Certified Professional, Java SE 17", f3: "3 detailed case studies", vf: "Amine’s profile photo",
   },
 };
 
-// Hero : nom en grand, une phrase simple, et le portrait vu à travers un viseur d'appareil photo
-// qui fait la mise au point à l'arrivée (le seul moment animé de la page d'accueil).
+// Hero : nom en grand, une phrase simple, et le portrait sur fond de ma propre photo floutée (mode portrait).
 export default function Hero({ ready, onSwitch }) {
   const { lang } = useT();
   const c = COPY[lang] || COPY.fr;
@@ -86,14 +85,7 @@ export default function Hero({ ready, onSwitch }) {
           {BACKDROP && <span className="hv-bokeh" style={{ backgroundImage: `url(${BACKDROP})` }} aria-hidden="true" />}
           <img className="hv-me" src={portrait} alt="" fetchpriority="high" />
         </div>
-        <div className="hv-ui" aria-hidden="true">
-          <i className="hv-c tl" /><i className="hv-c tr" /><i className="hv-c bl" /><i className="hv-c br" />
-          <span className="hv-grid" />
-          <span className="hv-af" />
-          <span className="hv-top"><b className="hv-rec" />AF-S<span className="hv-bat"><i /></span></span>
-          <span className="hv-bottom"><span>f/1.8</span><span>1/125</span><span>ISO 200</span><span className="hv-ok">●</span></span>
-        </div>
-        <span className="hv-flash" aria-hidden="true" />
+        <span className="hv-place"><Icon name="globe" size={14} />Casablanca, {lang === "en" ? "Morocco" : "Maroc"}</span>
       </figure>
 
       <button className="h2-scroll" onClick={() => go("about")} aria-label={lang === "en" ? "Scroll down" : "Défiler vers le bas"}><span /></button>

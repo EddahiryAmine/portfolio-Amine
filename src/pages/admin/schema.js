@@ -50,7 +50,7 @@ export const SECTIONS = [
     fields: [["name", "Langue", "i18n"], ["code", "Code (ex. fr)", "text"], ["native", "Nom dans la langue", "text"], ["level", "Niveau (0 à 100)", "number"], ["label", "Niveau en mots", "i18n"]],
   },
   {
-    id: "testimonials", label: "Avis", icon: "chat", kind: "list", title: (x) => x.name,
+    id: "testimonials", label: "Témoignages", icon: "chat", kind: "list", title: (x) => x.name,
     blank: { quote: { fr: "", en: "" }, name: "", role: { fr: "", en: "" }, relation: "colleague", rating: 5 },
     note: "N’ajoute que des avis réels, avec l’accord de la personne.",
     fields: [["name", "Nom", "text"], ["role", "Poste et entreprise", "i18n"], ["relation", "Relation", "select", RELATIONS], ["rating", "Note (1 à 5)", "number"], ["quote", "Avis", "i18nArea"], ["linkedin", "LinkedIn", "url"]],
