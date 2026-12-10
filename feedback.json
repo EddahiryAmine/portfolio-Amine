@@ -2,26 +2,5 @@
   "settings": {
     "autoPublish": true
   },
-  "entries": [
-    {
-      "id": "mxhzfuuqpsbtc9",
-      "name": "",
-      "role": "",
-      "relation": "visitor",
-      "rating": 5,
-      "message": "Bon developpeur",
-      "status": "published",
-      "date": "2026-12-10T20:01:18.578Z"
-    },
-    {
-      "id": "mxhz6wic1pbmdn",
-      "name": "",
-      "role": "",
-      "relation": "visitor",
-      "rating": 5,
-      "message": "testtesttesttesttesttesttes",
-      "status": "published",
-      "date": "2026-12-10T19:54:20.820Z"
-    }
-  ]
+  "entries": []
 }
