@@ -19,26 +19,12 @@ const Skills = lazy(loaders.Skills), Testimonials = lazy(loaders.Testimonials), 
 // Emplacement réservé (garde l'ancre de navigation) le temps que la section arrive.
 const Lz = ({ id, h = 600, children }) => <Suspense fallback={<section id={id} style={{ minHeight: h }} aria-hidden="true" />}>{children}</Suspense>;
 
-// Commit et date du déploiement (injectés par vite.config.js).
-const BUILD = typeof __BUILD__ !== "undefined" ? __BUILD__ : null;
-
 function Footer({ onSwitch }) {
   const { t, lang } = useT();
-  const en = lang === "en";
-  const day = BUILD && new Intl.DateTimeFormat(en ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(BUILD.at));
   return (
     <footer className="fx">
       <div className="wrap fx-in">
-        <span className="fx-c">
-          <span>© {new Date().getFullYear()} {PROFILE.name}</span>
-          {BUILD?.sha && (
-            <span className="fx-build">
-              <i aria-hidden="true" />
-              {en ? "Deployed on" : "Mis en ligne le"} {day}, commit{" "}
-              {BUILD.url ? <a href={BUILD.url} target="_blank" rel="noopener noreferrer">{BUILD.sha}</a> : <code>{BUILD.sha}</code>}
-            </span>
-          )}
-        </span>
+        <span className="fx-c">© {new Date().getFullYear()} {PROFILE.name}</span>
         <nav className="fx-links" aria-label={lang === "en" ? "Profiles" : "Profils"}>
           <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={16} />LinkedIn</a>
           <a href={PROFILE.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} />GitHub</a>

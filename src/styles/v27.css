@@ -435,11 +435,6 @@ html.v27[data-theme="light"] .cr-feat em { color: #15803D; background: rgba(21, 
 .v27 .pro > footer.fx { display: block; max-width: none; margin: 0; }
 .v27 .fx { padding: 26px 0 calc(26px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); text-align: left; font-size: 13.5px; color: var(--mut); background: var(--bg); }
 .v27 .fx-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.v27 .fx-c { display: flex; flex-direction: column; gap: 4px; }
-.v27 .fx-build { display: inline-flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: var(--dim); }
-.v27 .fx-build i { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15); }
-.v27 .fx-build :is(a, code) { font: inherit; color: var(--glow); text-decoration: none; }
-.v27 .fx-build a:hover { text-decoration: underline; }
 .v27 .fx-links { display: flex; flex-wrap: wrap; gap: 20px; }
 .v27 .fx-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--mut); text-decoration: none; transition: color 0.2s; }
 .v27 .fx-links a:hover { color: var(--ink); }
@@ -464,7 +459,6 @@ html.v27[data-theme="light"] .cr-feat em { color: #15803D; background: rgba(21, 
   .v27 .links button { padding: 8px 8px; min-width: 44px; font-size: 10px; }
   .v27 .fx { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
   .v27 .fx-in { justify-content: center; text-align: center; }
-  .v27 .fx-c { align-items: center; }
 
   .hx { display: flex; flex-direction: column; height: auto; min-height: 100svh; max-height: none; padding: calc(78px + env(safe-area-inset-top, 0px)) 0 36px; }
   .hx-ui { display: contents; }
