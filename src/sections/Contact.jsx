@@ -154,7 +154,7 @@ export default function Contact() {
       <div className="aur" aria-hidden="true"><i /><i /><i /></div>
       <div className="wrap">
         <Reveal>
-          <span className="status"><i />{t("contact.status")} · <Clock /> {t("contact.at")} {PROFILE.city}</span>
+          <span className="status"><i />{t("contact.status")}<span className="st-t"><Clock /> {t("contact.at")} {PROFILE.city}</span></span>
           <h2>{t("contact.h1")}<br /><em>{t("contact.h2")}</em></h2>
           <div className="mail-row">
             <a className="big" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>

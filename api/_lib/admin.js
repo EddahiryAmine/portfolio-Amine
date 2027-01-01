@@ -118,10 +118,11 @@ export function validateData(value, path = "", depth = 0) {
   throw new Error(`Type non autorisé : ${path}`);
 }
 const REQUIRED_SITE = ["profile", "role", "company", "certTotal", "languages", "experience", "projects", "certifications", "education", "testimonials"];
+const OPTIONAL_SITE = ["headline", "summary"];
 export function validateSite(site) {
   if (!site || typeof site !== "object" || Array.isArray(site)) throw new Error("Données du site invalides");
   for (const k of REQUIRED_SITE) if (!(k in site)) throw new Error(`Champ manquant : ${k}`);
-  for (const k of Object.keys(site)) if (!REQUIRED_SITE.includes(k)) throw new Error(`Champ inconnu : ${k}`);
+  for (const k of Object.keys(site)) if (!REQUIRED_SITE.includes(k) && !OPTIONAL_SITE.includes(k)) throw new Error(`Champ inconnu : ${k}`);
   for (const k of ["languages", "experience", "projects", "certifications", "education", "testimonials"]) if (!Array.isArray(site[k])) throw new Error(`${k} doit être une liste`);
   validateData(site);
 }
@@ -141,6 +142,20 @@ export function imageType(buf) {
   if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "jpg";
   if (buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
   if (buf.length > 12 && buf.subarray(0, 4).toString() === "RIFF" && buf.subarray(8, 12).toString() === "WEBP") return "webp";
+  return null;
+}
+// ---------- CV (PDF) : un fichier par langue, servi tel quel depuis public/cv ----------
+export const CV_DIR = "public/cv";
+export const CV_MANIFEST = "src/data/cv.json";
+export const CV_LANGS = ["fr", "en"];
+export const cvPdfName = (lang) => `CV_Amine_Eddahiry_${lang.toUpperCase()}.pdf`;
+// Vérifie le contenu réel : en-tête %PDF-, fin %%EOF, taille raisonnable, pas d'action active (script, lancement de programme).
+export function pdfProblem(buf) {
+  if (!buf || buf.length < 1024) return "too_small";
+  if (buf.length > 2_000_000) return "too_large";
+  if (buf.subarray(0, 5).toString("latin1") !== "%PDF-") return "not_pdf";
+  if (!buf.subarray(Math.max(0, buf.length - 2048)).toString("latin1").includes("%%EOF")) return "not_pdf";
+  if (/\/(JavaScript|Launch)\b/.test(buf.toString("latin1"))) return "active_content";
   return null;
 }
 export const slugify = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "photo";
@@ -168,7 +183,7 @@ export function github(env = process.env) {
     },
     async list(dir) {
       const items = await api(`/contents/${dir}?ref=${encodeURIComponent(branch)}`);
-      return items.filter((x) => x.type === "file").map((x) => ({ name: x.name, path: x.path, sha: x.sha }));
+      return items.filter((x) => x.type === "file").map((x) => ({ name: x.name, path: x.path, sha: x.sha, size: x.size }));
     },
     // Test d'écriture inoffensif : crée un objet « blob » qui n'est rattaché à aucun fichier ni aucune branche.
     async canWrite() {

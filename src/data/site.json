@@ -14,6 +14,14 @@
   },
   "role": "Software Engineer",
   "company": "Capgemini",
+  "headline": {
+    "fr": "Ingénieur logiciel .NET, développeur full stack",
+    "en": ".NET Software Engineer, Full Stack Developer"
+  },
+  "summary": {
+    "fr": "Ingénieur logiciel avec une expérience en développement backend et full stack autour de .NET et Java Spring Boot. Je conçois des API REST, des architectures applicatives modernes et des solutions adaptées aux environnements d’entreprise.",
+    "en": "Software engineer with backend and full stack experience in .NET and Java Spring Boot. I design REST APIs, modern application architectures and solutions built for enterprise environments."
+  },
   "certTotal": 21,
   "languages": [
     {
@@ -58,22 +66,24 @@
   ],
   "experience": [
     {
-      "title": "Software Engineer",
+      "title": {
+        "fr": "Ingénieur informatique",
+        "en": "Software Engineer"
+      },
       "company": "Capgemini",
       "logo": "capgemini",
       "where": {
-        "fr": "Casablanca · temps plein",
-        "en": "Casablanca · Full-time"
+        "fr": "Casablanca, temps plein",
+        "en": "Casablanca, full-time"
       },
-      "place": "Capgemini, Casablanca",
       "date": {
         "fr": "Depuis sept. 2026",
         "en": "Since Sep. 2026"
       },
       "current": true,
       "text": {
-        "fr": "Développement et maintenance d’API REST en .NET, conception de fonctionnalités backend, documentation Swagger et tests Postman.",
-        "en": "Building and maintaining .NET REST APIs, designing backend features, Swagger documentation and Postman testing."
+        "fr": "Développement et maintenance d’API REST et d’applications backend en .NET. Conception et implémentation de fonctionnalités backend, documentation des API avec Swagger et tests des endpoints avec Postman.",
+        "en": "Developing and maintaining REST APIs and backend applications in .NET. Designing and implementing backend features, documenting APIs with Swagger and testing endpoints with Postman."
       },
       "tags": [
         "C#",
@@ -86,68 +96,68 @@
       ]
     },
     {
-      "title": "Software Engineer Intern (PFE)",
+      "title": {
+        "fr": "Développeur full stack (stage PFE)",
+        "en": "Full Stack Developer (final internship)"
+      },
       "company": "Capgemini",
       "logo": "capgemini",
+      "client": "Randstad France",
       "where": {
-        "fr": "Casablanca · stage",
-        "en": "Casablanca · internship"
-      },
-      "place": {
-        "fr": "Capgemini, Casablanca",
-        "en": "Capgemini, Casablanca"
+        "fr": "Casablanca, stage",
+        "en": "Casablanca, internship"
       },
       "date": {
         "fr": "Mars à août 2026",
         "en": "Mar. to Aug. 2026"
       },
       "text": {
-        "fr": "Applications web en TMA, backend et frontend en .NET, Oracle Database, en Agile via Azure DevOps. Projet de fin d’études soutenu avec succès.",
-        "en": "Web application maintenance (TMA), .NET backend and frontend, Oracle Database, Agile with Azure DevOps. Final-year project successfully defended."
+        "fr": "Développement et maintenance d’applications web .NET (backend et frontend) en environnement TMA. Oracle Database au quotidien, méthode Agile via Azure DevOps.",
+        "en": "Developed and maintained .NET web applications (backend and frontend) in an application maintenance team. Oracle Database every day, Agile practices with Azure DevOps."
       },
       "tags": [
-        ".NET",
         "C#",
+        ".NET",
         "VB.NET",
         "Oracle",
-        "Agile/Scrum"
+        "SQL Tools",
+        "Azure DevOps",
+        "Scrum"
       ]
     },
     {
       "title": {
-        "fr": "Stagiaire développeur mobile",
-        "en": "Mobile Developer Intern"
+        "fr": "Développeur mobile (stage)",
+        "en": "Mobile Developer (internship)"
       },
       "company": "EQDOM",
       "logo": "eqdom",
       "where": {
-        "fr": "Casablanca · sur site",
-        "en": "Casablanca · on-site"
-      },
-      "place": {
-        "fr": "EQDOM, Casablanca · sur site",
-        "en": "EQDOM, Casablanca · on-site"
+        "fr": "Casablanca, sur site",
+        "en": "Casablanca, on-site"
       },
       "date": {
-        "fr": "Juil. à août 2025",
-        "en": "Jul. to Aug. 2025"
+        "fr": "Juil. à sept. 2025",
+        "en": "Jul. to Sep. 2025"
       },
       "text": {
-        "fr": "Application mobile de détection des CNIE frauduleuses : intégration du SDK Mon eID via un bridge Kotlin pour authentifier les clients par leur CNIE, accès gérés par Keycloak.",
-        "en": "Mobile app detecting fraudulent national ID cards (CNIE): integrated the Mon eID SDK through a Kotlin bridge to authenticate customers by their ID, with access managed by Keycloak."
+        "fr": "Application mobile en Java Spring Boot et React Native. Intégration du SDK Mon eID via un bridge Kotlin pour authentifier les clients avec leur CNIE, accès gérés par Keycloak et données stockées dans PostgreSQL.",
+        "en": "Mobile app built with Java Spring Boot and React Native. Integrated the Mon eID SDK through a Kotlin bridge to authenticate customers with their national ID card, with access managed by Keycloak and data stored in PostgreSQL."
       },
       "tags": [
         "Spring Boot",
         "React Native",
         "Kotlin",
         "Keycloak",
-        "PostgreSQL"
+        "API REST",
+        "PostgreSQL",
+        "Postman"
       ]
     },
     {
       "title": {
-        "fr": "Stagiaire développeur backend",
-        "en": "Backend Developer Intern"
+        "fr": "Développeur backend (stage)",
+        "en": "Backend Developer (internship)"
       },
       "company": "BS-Link",
       "mono": {
@@ -156,20 +166,16 @@
         "fg": "#fff"
       },
       "where": {
-        "fr": "à distance",
-        "en": "remote"
-      },
-      "place": {
-        "fr": "BS-Link · à distance",
-        "en": "BS-Link · remote"
+        "fr": "Casablanca",
+        "en": "Casablanca"
       },
       "date": {
-        "fr": "Juil. à août 2024",
-        "en": "Jul. to Aug. 2024"
+        "fr": "Juil. à sept. 2024",
+        "en": "Jul. to Sep. 2024"
       },
       "text": {
-        "fr": "Application web .NET de suivi des demandes d’achat dans un contexte ERP, inspirée d’une fonctionnalité de Dynamics.",
-        "en": ".NET web application to track purchase requests in an ERP context, inspired by a Dynamics feature."
+        "fr": "Application web .NET de suivi des demandes d’achat dans un contexte ERP (Dynamics 365 Business Central).",
+        "en": ".NET web application to track purchase requests in an ERP context (Dynamics 365 Business Central)."
       },
       "tags": [
         ".NET",
@@ -180,14 +186,57 @@
   ],
   "projects": [
     {
+      "slug": "dar-vision",
+      "title": "Dar Vision",
+      "status": {
+        "fr": "Projet académique",
+        "en": "Academic project"
+      },
+      "kind": "academique",
+      "text": {
+        "fr": "Design intérieur assisté par IA : un modèle de deep learning reconnaît le type de pièce sur la photo, puis Stable Diffusion (img2img) génère un nouveau design dans le style choisi. Backend en microservices.",
+        "en": "AI-assisted interior design: a deep learning model recognises the room type in the photo, then Stable Diffusion (img2img) generates a new design in the chosen style. Microservices backend."
+      },
+      "tags": [
+        "Spring Boot",
+        "Python",
+        "Deep Learning",
+        "Google Colab",
+        "Stable Diffusion",
+        "MongoDB"
+      ]
+    },
+    {
+      "slug": "smartfun-2030",
+      "title": "SmartFun 2030",
+      "status": {
+        "fr": "Projet académique",
+        "en": "Academic project"
+      },
+      "kind": "academique",
+      "text": {
+        "fr": "Gestion d’événements sportifs : API REST sécurisées avec Spring Security et JWT, envoi automatique des billets électroniques par e-mail et gestion des accès utilisateurs. Front Angular, données MongoDB.",
+        "en": "Sports event management: REST APIs secured with Spring Security and JWT, automatic e-ticket delivery by email and user access management. Angular front end, MongoDB data."
+      },
+      "tags": [
+        "Spring Boot",
+        "Angular",
+        "Spring Security",
+        "JWT",
+        "RabbitMQ",
+        "n8n",
+        "MongoDB"
+      ]
+    },
+    {
       "slug": "cnie-check",
       "title": {
         "fr": "Détection des CNIE frauduleuses",
         "en": "Fraudulent ID Card Detection"
       },
       "status": {
-        "fr": "Stage · EQDOM · 2025",
-        "en": "Internship · EQDOM · 2025"
+        "fr": "Stage EQDOM, 2025",
+        "en": "EQDOM internship, 2025"
       },
       "kind": "stage",
       "text": {
@@ -209,8 +258,8 @@
         "en": "Purchase Request Tracking"
       },
       "status": {
-        "fr": "Stage · BS-Link · 2024",
-        "en": "Internship · BS-Link · 2024"
+        "fr": "Stage BS-Link, 2024",
+        "en": "BS-Link internship, 2024"
       },
       "kind": "stage",
       "text": {
@@ -222,51 +271,6 @@
         "C#",
         "SQL Server",
         "Dynamics 365 BC"
-      ]
-    },
-    {
-      "slug": "dar-vision",
-      "title": "Dar Vision",
-      "status": {
-        "fr": "Projet de fin d’année (PFA) · IA",
-        "en": "End-of-year project · AI"
-      },
-      "kind": "academique",
-      "text": {
-        "fr": "Application mobile de design intérieur par IA : un modèle EfficientNet-B0 entraîné from scratch détecte le type de pièce (78 % de précision), puis un modèle image-to-image génère un nouveau design selon le style et la palette choisis. Microservices Spring Boot + FastAPI.",
-        "en": "AI interior design mobile app: an EfficientNet-B0 model trained from scratch detects the room type (78% accuracy), then an image-to-image model generates a new design from the chosen style and palette. Spring Boot + FastAPI microservices."
-      },
-      "tags": [
-        "Deep Learning",
-        "EfficientNet-B0",
-        "FastAPI",
-        "Spring Boot",
-        "Flutter",
-        "MongoDB",
-        "n8n"
-      ]
-    },
-    {
-      "slug": "smartfun-2030",
-      "title": "SmartFun 2030",
-      "status": {
-        "fr": "Projet académique · microservices",
-        "en": "Academic project · microservices"
-      },
-      "kind": "academique",
-      "text": {
-        "fr": "Plateforme de billetterie d’événements sportifs en microservices : API Gateway, Eureka, OpenFeign, Spring Security + JWT, RabbitMQ pour les emails et l’envoi des tickets, une base MongoDB par service, front Angular.",
-        "en": "Sports event ticketing platform built on microservices: API Gateway, Eureka, OpenFeign, Spring Security + JWT, RabbitMQ for emails and ticket delivery, one MongoDB database per service, Angular front-end."
-      },
-      "tags": [
-        "Spring Cloud Gateway",
-        "Eureka",
-        "OpenFeign",
-        "Spring Security",
-        "JWT",
-        "RabbitMQ",
-        "MongoDB",
-        "Angular"
       ]
     },
     {
@@ -309,28 +313,6 @@
         "MySQL",
         "Postman"
       ]
-    },
-    {
-      "slug": "portfolio",
-      "title": {
-        "fr": "Ce portfolio",
-        "en": "This portfolio"
-      },
-      "status": {
-        "fr": "Projet perso",
-        "en": "Personal project"
-      },
-      "kind": "perso",
-      "text": {
-        "fr": "Le site que tu regardes : deux univers (pro et perso), assistant Amine IA, deux langues, palette de commandes Ctrl+K, thème clair/sombre et en-têtes de sécurité stricts.",
-        "en": "The site you’re looking at: two worlds (pro and personal), the Amine AI assistant, two languages, a Ctrl+K command palette, light/dark theme and strict security headers."
-      },
-      "tags": [
-        "React",
-        "Vite",
-        "CSS",
-        "Vercel"
-      ]
     }
   ],
   "certifications": [
@@ -350,37 +332,8 @@
       "featured": true
     },
     {
-      "title": {
-        "fr": "Apprentissage automatique avec Python",
-        "en": "Machine Learning with Python"
-      },
-      "issuer": "IBM",
-      "year": {
-        "fr": "Déc. 2025",
-        "en": "Dec. 2025"
-      },
-      "mono": "IBM",
-      "color": "#0F62FE",
-      "kind": {
-        "fr": "Certificat",
-        "en": "Certificate"
-      },
-      "id": "04JT1A94JN4G"
-    },
-    {
-      "title": "Advanced React",
-      "issuer": "Meta · Coursera",
-      "year": "2025",
-      "mono": "Meta",
-      "color": "#0866FF",
-      "kind": {
-        "fr": "Certificat",
-        "en": "Certificate"
-      }
-    },
-    {
       "title": "Introduction to Java and Object-Oriented Programming",
-      "issuer": "University of Pennsylvania",
+      "issuer": "University of Pennsylvania, Coursera",
       "year": "2025",
       "mono": "Penn",
       "color": "#011F5B",
@@ -390,8 +343,19 @@
       }
     },
     {
-      "title": "Containers with Docker, Kubernetes & OpenShift",
-      "issuer": "IBM · Coursera",
+      "title": "Advanced React",
+      "issuer": "Meta, Coursera",
+      "year": "2025",
+      "mono": "Meta",
+      "color": "#0866FF",
+      "kind": {
+        "fr": "Certificat",
+        "en": "Certificate"
+      }
+    },
+    {
+      "title": "Introduction to Containers with Docker, Kubernetes & OpenShift",
+      "issuer": "IBM, Coursera",
       "year": "2024",
       "mono": "IBM",
       "color": "#0F62FE",
@@ -401,22 +365,15 @@
       }
     },
     {
-      "title": {
-        "fr": "Villes africaines : environnement et développement durable",
-        "en": "African Cities: Environment and Sustainable Development"
-      },
-      "issuer": "EPFL",
-      "year": {
-        "fr": "Mai 2024",
-        "en": "May 2024"
-      },
-      "mono": "EPFL",
-      "color": "#E2001A",
+      "title": "C++ for C Programmers",
+      "issuer": "",
+      "year": "",
+      "mono": "C++",
+      "color": "#00599C",
       "kind": {
         "fr": "Certificat",
         "en": "Certificate"
-      },
-      "id": "LKSF9M682BAR"
+      }
     }
   ],
   "education": [
@@ -424,36 +381,36 @@
       "years": "2023—26",
       "title": {
         "fr": "Cycle ingénieur MIAGE",
-        "en": "Engineering degree, MIAGE"
+        "en": "MIAGE Engineering Program"
       },
       "place": "EMSI, Casablanca",
       "text": {
-        "fr": "Ingénierie informatique et réseaux. PFE chez Capgemini, soutenu avec succès.",
+        "fr": "Ingénierie informatique et réseaux. Projet de fin d’études chez Capgemini, soutenu avec succès.",
         "en": "Computer and network engineering. Final-year project at Capgemini, successfully defended."
       }
     },
     {
       "years": "2021—23",
       "title": {
-        "fr": "Technicien spécialisé",
-        "en": "Specialized Technician diploma"
+        "fr": "Technicien spécialisé en développement digital",
+        "en": "Specialized Technician in Digital Development"
       },
       "place": "ISFO, Casablanca",
       "text": {
-        "fr": "Développement digital, option Web Full Stack.",
-        "en": "Digital development, Full Stack Web track."
+        "fr": "Option Web Full Stack.",
+        "en": "Full Stack Web track."
       }
     },
     {
       "years": "2021",
       "title": {
-        "fr": "Baccalauréat",
-        "en": "Baccalaureate"
+        "fr": "Baccalauréat sciences physiques",
+        "en": "Baccalaureate in Physical Sciences"
       },
       "place": "Lycée Ibn Al Khatib, Casablanca",
       "text": {
-        "fr": "Sciences physiques, option française.",
-        "en": "Physical sciences, French track."
+        "fr": "Option française.",
+        "en": "French track."
       }
     }
   ],

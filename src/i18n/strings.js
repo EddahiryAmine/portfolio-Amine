@@ -7,7 +7,7 @@ export const STR = {
       themeToLight: "Passer en mode clair", themeToDark: "Passer en mode sombre", toPerso: "Découvrir le côté perso", toPro: "Revenir au côté pro",
       mainNav: "Navigation principale", palette: "Ouvrir la palette de commandes", menu: "Menu", theme: "Thème", side: "Univers",
     },
-    nav: { about: "Moi", parcours: "Parcours", projets: "Projets", certifs: "Certifs", formation: "Études", ask: "Amine IA", recos: "Avis", contact: "Contact" },
+    nav: { about: "Moi", parcours: "Parcours", projets: "Projets", competences: "Compétences", formation: "Formation", certifs: "Certifs", ask: "Amine IA", recos: "Avis", contact: "Contact" },
     pal: {
       goto: "Aller à : {x}", theme: "Changer de thème (clair / sombre)", lang: "Switch to English", cv: "Télécharger le CV",
       github: "Ouvrir mon GitHub", linkedin: "Ouvrir mon LinkedIn", email: "Copier mon email", vcard: "Ajouter Amine à mes contacts",
@@ -19,16 +19,17 @@ export const STR = {
     },
     hero: { title1: "Je conçois des API .NET fiables,", title2: "avec rigueur et une touche d’art.", ctaProjects: "Voir mes projets", ctaContact: "Me contacter", n1t: "Software Engineer", n1: "API REST en .NET (C#) chez Capgemini, Casablanca.", n2: "Oracle Certified Professional, Java SE 17 Developer.", n3t: "3 études de cas", n3: "Dar Vision, SmartFun 2030, CNIE : architecture et choix techniques.", now: "maintenant", new: "nouveau", notesLabel: "Dernières nouvelles", scroll: "Défiler vers le bas", casesK: "À découvrir", cases: "3 études de cas", at: "Chez", city: "Casablanca", certified: "Certifié", loop: "En boucle", portrait: "Portrait de {name}", perso: "Côté perso", soundtrack: "Ma bande-son", spotify: "Mon profil Spotify ↗" },
     about: {
+      title: "En bref",
       lead: "Je conçois des API REST fiables et des applications d’entreprise en C# et .NET.", leadEm: "Du code propre, pensé pour durer, et livré avec soin.",
       photoAlt: "Amine en costume, souriant", photoCap: "Software Engineer · Capgemini", exp: "expériences en entreprise", certPro: "Oracle Certified Professional",
       live: "en direct", presAlt: "Amine présentant son projet de fin d’études", pres: "Soutenance PFE", certs: "certifications et licences",
       music: "Ma bande-son", musicTxt: "Deep, élégant, un peu mélancolique : la musique avec laquelle je code.",
       langs: "Langues", langsSub: "Je travaille au quotidien en français et en anglais.",
     },
-    exp: { title: "Parcours", client: "Client :" },
-    proj: { title: "Projets", filter: "Filtrer les projets", code: "Code", codeOf: "Code de {x} sur GitHub", all: "Tous mes dépôts sur GitHub" },
+    exp: { title: "Parcours", client: "Client :", now: "En poste", lead: "Quatre expériences en entreprise, du premier stage à mon poste d’ingénieur chez Capgemini." },
+    proj: { title: "Projets", lead: "Trois études de cas détaillées : le problème, l’architecture, les choix techniques. Puis mes autres projets.", others: "Autres projets", filter: "Filtrer les projets", code: "Code", codeOf: "Code de {x} sur GitHub", all: "Tous mes dépôts sur GitHub" },
     skills: {
-      title: "Compétences", lead: "{n} technologies, de l’API au déploiement. Touche une planète pour en savoir plus.",
+      title: "Compétences", lead: "Les technologies que j’utilise en production et en projet, regroupées comme sur mon CV.",
       orbit: "Orbite de mes technologies principales", coreLabel: "technologies", filter: "Filtrer les compétences",
     },
     art: {
@@ -37,10 +38,11 @@ export const STR = {
       hint1: "Passe la souris", hint2: "pour disperser", hint3: "clique", hint4: "pour faire exploser", hint5: "elles reviennent toujours.",
     },
     certs: { title: "Certifications", verified: "✓ Vérifiée", proof: "Voir la preuve", all: "Voir toutes mes certifications sur LinkedIn" },
-    edu: { title: "Formation" },
+    edu: { title: "Diplômes" },
+    cred: { title: "Formation", lead: "Un cycle ingénieur MIAGE, et des certifications pour aller plus loin." },
     cv: {
-      title: "Mon CV", lead: "Tout mon parcours sur une page. Survole la carte, puis télécharge-la ou ouvre-la en grand.",
-      stats: ["expériences", "certifications", "projets", "technologies"], download: "Télécharger le CV", preview: "Aperçu plein écran", pdf: "PDF",
+      title: "CV", lead: "Tout mon parcours sur une page, en français et en anglais.", other: "English version", updated: "Mis à jour le {d}",
+      stats: ["expériences", "certifications", "projets", "technologies"], download: "Télécharger le CV", preview: "Agrandir", pdf: "PDF",
       zoom: "Agrandir le CV", alt: "Aperçu du CV d’Amine Eddahiry", dl: "Télécharger", open: "Ouvrir le PDF", note: "",
     },
     ai: {
@@ -131,7 +133,7 @@ export const STR = {
       themeToLight: "Switch to light mode", themeToDark: "Switch to dark mode", toPerso: "Discover the personal side", toPro: "Back to the professional side",
       mainNav: "Main navigation", palette: "Open the command palette", menu: "Menu", theme: "Theme", side: "World",
     },
-    nav: { about: "About", parcours: "Career", projets: "Projects", certifs: "Certs", formation: "Education", ask: "Amine AI", recos: "Reviews", contact: "Contact" },
+    nav: { about: "About", parcours: "Career", projets: "Projects", competences: "Skills", formation: "Education", certifs: "Certs", ask: "Amine AI", recos: "Reviews", contact: "Contact" },
     pal: {
       goto: "Go to: {x}", theme: "Toggle theme (light / dark)", lang: "Passer en français", cv: "Download my resume",
       github: "Open my GitHub", linkedin: "Open my LinkedIn", email: "Copy my email", vcard: "Add Amine to my contacts",
@@ -143,16 +145,17 @@ export const STR = {
     },
     hero: { title1: "I build reliable .NET APIs,", title2: "with rigor and a touch of art.", ctaProjects: "See my projects", ctaContact: "Contact me", n1t: "Software Engineer", n1: ".NET (C#) REST APIs at Capgemini, Casablanca.", n2: "Oracle Certified Professional, Java SE 17 Developer.", n3t: "3 case studies", n3: "Dar Vision, SmartFun 2030, ID check: architecture and technical choices.", now: "now", new: "new", notesLabel: "Latest news", scroll: "Scroll down", casesK: "Explore", cases: "3 case studies", at: "At", city: "Casablanca", certified: "Certified", loop: "On repeat", portrait: "Portrait of {name}", perso: "Personal side", soundtrack: "My soundtrack", spotify: "My Spotify profile ↗" },
     about: {
+      title: "In short",
       lead: "I build reliable REST APIs and enterprise applications with C# and .NET.", leadEm: "Clean code, built to last, delivered with care.",
       photoAlt: "Amine in a suit, smiling", photoCap: "Software Engineer · Capgemini", exp: "professional experiences", certPro: "Oracle Certified Professional",
       live: "live", presAlt: "Amine presenting his final-year project", pres: "Final-year project defense", certs: "certifications & licenses",
       music: "My soundtrack", musicTxt: "Deep, elegant, a little melancholic: the music I code to.",
       langs: "Languages", langsSub: "I work in French and English every day.",
     },
-    exp: { title: "Career", client: "Client:" },
-    proj: { title: "Projects", filter: "Filter projects", code: "Code", codeOf: "{x} source code on GitHub", all: "All my repositories on GitHub" },
+    exp: { title: "Career", client: "Client:", now: "Current", lead: "Four professional experiences, from my first internship to my software engineer role at Capgemini." },
+    proj: { title: "Projects", lead: "Three detailed case studies: the problem, the architecture, the technical choices. Then my other projects.", others: "Other projects", filter: "Filter projects", code: "Code", codeOf: "{x} source code on GitHub", all: "All my repositories on GitHub" },
     skills: {
-      title: "Skills", lead: "{n} technologies, from API to deployment. Tap a planet to learn more.",
+      title: "Skills", lead: "The technologies I use in production and on projects, grouped as on my resume.",
       orbit: "Orbit of my main technologies", coreLabel: "technologies", filter: "Filter skills",
     },
     art: {
@@ -161,11 +164,12 @@ export const STR = {
       hint1: "Move your mouse", hint2: "to scatter", hint3: "click", hint4: "to make them explode", hint5: "they always come back.",
     },
     certs: { title: "Certifications", verified: "✓ Verified", proof: "See proof", all: "See all my certifications on LinkedIn" },
-    edu: { title: "Education" },
+    edu: { title: "Degrees" },
+    cred: { title: "Education", lead: "A MIAGE engineering degree, and certifications to go further." },
     cv: {
-      title: "My resume", lead: "My whole journey on one page. Hover the card, then download it or open it full screen.",
-      stats: ["experiences", "certifications", "projects", "technologies"], download: "Download resume", preview: "Full-screen preview", pdf: "PDF",
-      zoom: "Enlarge the resume", alt: "Preview of Amine Eddahiry’s resume", dl: "Download", open: "Open the PDF", note: "The resume is currently in French.",
+      title: "Resume", lead: "My whole journey on one page, in English and French.", other: "Version française", updated: "Updated {d}",
+      stats: ["experiences", "certifications", "projects", "technologies"], download: "Download resume", preview: "Enlarge", pdf: "PDF",
+      zoom: "Enlarge the resume", alt: "Preview of Amine Eddahiry’s resume", dl: "Download", open: "Open the PDF", note: "",
     },
     ai: {
       lead: "My digital twin. It knows my background by heart and answers in a second, in writing or out loud.",

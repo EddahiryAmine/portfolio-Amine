@@ -8,14 +8,14 @@ import { PROFILE } from "../data/content.js";
 import { useT } from "../i18n/lang.jsx";
 import { reducedMotion } from "../hooks/useReducedMotion.js";
 import portrait from "../assets/amine.webp";
-import cvPdf from "../assets/CV_Amine_Eddahiry.pdf";
+import { downloadCv } from "../lib/cv.js";
 
 const scrollTo = (id) => () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 const openUrl = (u) => () => window.open(u, "_blank", "noopener");
 
 // Boutons proposés sous les réponses (les clés sont utilisées dans knowledge.js, champ act). Libellés : ai.act.* dans strings.js.
 const ACTIONS = {
-  cv: { icon: "download", run: () => { const a = document.createElement("a"); a.href = cvPdf; a.download = "CV_Amine_Eddahiry.pdf"; a.click(); } },
+  cv: { icon: "download", run: () => downloadCv(document.documentElement.lang) },
   email: { icon: "mail", run: () => { location.href = `mailto:${PROFILE.email}`; } },
   whatsapp: { icon: "chat", run: openUrl(PROFILE.whatsapp) },
   linkedin: { icon: "linkedin", run: openUrl(PROFILE.linkedin) },

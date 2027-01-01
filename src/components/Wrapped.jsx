@@ -8,7 +8,7 @@ import { useT } from "../i18n/lang.jsx";
 import portrait from "../assets/amine.webp";
 import capgemini from "../assets/logos/capgemini.png";
 import eqdom from "../assets/logos/eqdom.png";
-import cvPdf from "../assets/CV_Amine_Eddahiry.pdf";
+import { cvName, cvOf } from "../lib/cv.js";
 import { createStoryAudio } from "../lib/storyAudio.js";
 import CAPTIONS from "../assets/story/captions.json";
 import "../styles/wrapped.css";
@@ -200,7 +200,7 @@ export default function Wrapped({ onClose, onSwitch, mode = "pro" }) {
         <h2 className="wr-huge">{s.end}</h2>
         <div className="wr-ctas">
           <button onClick={() => goto("projets")}><Icon name="folder" size={16} />{s.projectsBtn}</button>
-          <a href={cvPdf} download="CV_Amine_Eddahiry.pdf"><Icon name="download" size={16} />{s.cv}</a>
+          <a href={cvOf(document.documentElement.lang).pdf} download={cvName(document.documentElement.lang)}><Icon name="download" size={16} />{s.cv}</a>
           <button onClick={() => { onClose(); location.hash = "avis"; }}><Icon name="chat" size={16} />{s.review}</button>
           <button onClick={() => { onClose(); onSwitch?.(); }}><Icon name="frame" size={16} />{s.perso}</button>
           <button onClick={() => goto("contact")}><Icon name="mail" size={16} />{s.contact}</button>

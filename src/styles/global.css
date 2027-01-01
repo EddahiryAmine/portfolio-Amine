@@ -24,7 +24,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font: 400 16px/1.6 "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  font: 400 16px/1.6 var(--text, "Inter Tight", system-ui, sans-serif); -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
@@ -33,12 +33,12 @@ img { max-width: 100%; }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 section { padding: 112px 0; }
-h2 { font: 300 clamp(40px, 6vw, 76px) / 1.02 "Newsreader", Georgia, serif; letter-spacing: -0.02em; margin: 0 0 56px; }
+h2 { font: 300 clamp(40px, 6vw, 76px) / 1.02 var(--display, "Newsreader", Georgia, serif); letter-spacing: -0.02em; margin: 0 0 56px; }
 
 /* Lignes éditoriales */
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px 28px; }
-.cols h3 { font: 500 14px / 1 "Inter Tight", sans-serif; margin: 0 0 12px; color: var(--mut); }
-.cols p { margin: 0; font: 400 21px / 1.35 "Newsreader", Georgia, serif; }
+.cols h3 { font: 500 14px / 1 var(--text, "Inter Tight", system-ui, sans-serif); margin: 0 0 12px; color: var(--mut); }
+.cols p { margin: 0; font: 400 21px / 1.35 var(--display, "Newsreader", Georgia, serif); }
 
 footer { padding: 28px; text-align: center; font-size: 13px; color: var(--mut); }
 

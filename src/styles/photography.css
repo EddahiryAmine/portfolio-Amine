@@ -107,3 +107,8 @@
   .phero h1 span { animation: none; opacity: 1; transform: none; }
   .tile-in, .s2, .s3 { transition: none; } .tile .art img { filter: none; transform: none; transition: none; }
 }
+
+/* Bandeau défilant (composant Marquee), repris de l'ancien hero.css. */
+.mq { position: absolute; left: 0; white-space: nowrap; }
+.mqt { display: inline-block; will-change: transform; }
+.mqt span { display: inline-block; padding-right: 0.25em; }

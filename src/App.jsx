@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import CommandPalette from "./components/CommandPalette.jsx";
 import Cursor from "./components/Cursor.jsx";
 import Intro from "./components/Intro.jsx";
@@ -8,7 +8,7 @@ import { useHashRoute } from "./hooks/useHashRoute.js";
 import { useTheme } from "./hooks/useTheme.js";
 import { NAV, PROFILE, PROJECTS } from "./data/content.js";
 import { CASES } from "./data/cases.js";
-import cvPdf from "./assets/CV_Amine_Eddahiry.pdf";
+import { downloadCv } from "./lib/cv.js";
 import { useT } from "./i18n/lang.jsx";
 import { downloadVCard } from "./sections/Contact.jsx";
 
@@ -36,6 +36,9 @@ export default function App() {
   const [trans, setTrans] = useState(null); // { to: "perso" | "pro", x, y }
   const [palette, setPalette] = useState(false);
   const [hire, setHire] = useState(false);
+
+  // Design 2027 (police Geist, noir d'encre) sur tout le côté pro ; le côté perso garde son propre style.
+  useLayoutEffect(() => { document.documentElement.classList.toggle("v27", !isPerso); }, [isPerso]);
 
   useEffect(() => {
     document.body.style.overflow = (phase < 2 && !isPerso && !caseSlug && !isFeedback) || trans || hire ? "hidden" : "";
@@ -73,7 +76,7 @@ export default function App() {
       { label: t("pal.lang"), icon: "globe", hint: lang === "fr" ? "EN" : "FR", run: () => setLang(lang === "fr" ? "en" : "fr") },
       { label: t("pal.theme"), icon: theme === "dark" ? "sun" : "moon", run: () => toggle() },
       { label: isPerso ? t("ui.toPro") : t("ui.toPerso"), icon: "swap", run: () => switchMode() },
-      { label: t("pal.cv"), icon: "download", run: () => { const a = document.createElement("a"); a.href = cvPdf; a.download = "CV_Amine_Eddahiry.pdf"; a.click(); } },
+      { label: t("pal.cv"), icon: "download", run: () => downloadCv(lang) },
       { label: t("pal.github"), icon: "github", hint: PROFILE.githubHandle, run: () => window.open(PROFILE.github, "_blank", "noopener") },
       { label: t("pal.linkedin"), icon: "linkedin", run: () => window.open(PROFILE.linkedin, "_blank", "noopener") },
       { label: t("pal.email"), icon: "copy", hint: PROFILE.email, run: () => navigator.clipboard?.writeText(PROFILE.email).catch(() => {}) },
@@ -91,7 +94,7 @@ export default function App() {
 
   return (
     <>
-      <Cursor />
+      {isPerso && <Cursor />}
       <Suspense fallback={<div className="page-load" aria-hidden="true" />}>{page}</Suspense>
       {!isPerso && !caseSlug && !isFeedback && <Intro phase={phase} setPhase={setPhase} />}
       {trans && <Transition {...trans} onMid={onMid} onDone={() => setTrans(null)} />}

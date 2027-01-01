@@ -8,7 +8,7 @@
 import {
   DATA_PATHS, PHOTO_DIR, checkSession, clearFailures, clientIp, github, imageType, makeSession, readCookie, recordFailure,
   sameOrigin, sessionCookie, slugify, toJson, tooManyAttempts, totp, validatePhotos, validateSite, verifyPassword, verifyTotp,
-  AUTH_PATH, hashPassword, openHash, sealHash, sessionStart,
+  AUTH_PATH, hashPassword, openHash, sealHash, sessionStart, CV_DIR, CV_LANGS, CV_MANIFEST, cvPdfName, pdfProblem,
 } from "./_lib/admin.js";
 import { feedbackStore, validateInbox } from "./_lib/feedback.js";
 
@@ -150,8 +150,11 @@ export default async function handler(req, res, deps = {}) {
     // ----- Lecture des données actuelles (depuis GitHub, la source de vérité) -----
     if (action === "data" && req.method === "GET") {
       const g = gh();
-      const [site, photos, files] = await Promise.all([g.readJson(DATA_PATHS.site), g.readJson(DATA_PATHS.photos), g.list(PHOTO_DIR)]);
-      return send(res, 200, { site: site.data, photos: photos.data, siteSha: site.sha, photosSha: photos.sha, files: files.map((f) => f.name) });
+      const [site, photos, files, cv, cvFiles] = await Promise.all([g.readJson(DATA_PATHS.site), g.readJson(DATA_PATHS.photos), g.list(PHOTO_DIR),
+        g.readJsonOptional(CV_MANIFEST), g.list(CV_DIR).catch(() => [])]);
+      const sizes = Object.fromEntries(cvFiles.map((f) => [f.name, f.size]));
+      const cvInfo = Object.fromEntries(CV_LANGS.map((l) => [l, { ...(cv?.data?.[l] || {}), size: sizes[cvPdfName(l)] ?? null }]));
+      return send(res, 200, { site: site.data, photos: photos.data, siteSha: site.sha, photosSha: photos.sha, files: files.map((f) => f.name), cv: cvInfo });
     }
 
     if (req.method !== "POST" || !sameOrigin(req)) return send(res, 403, { error: "origin" });
@@ -193,6 +196,34 @@ export default async function handler(req, res, deps = {}) {
       }
       const sha = await g.commit([{ path: `${PHOTO_DIR}/${key}.${ext}`, content: buf }, ...extra, { path: DATA_PATHS.photos, content: toJson(photos) }], `admin: ajout de la photo ${key}`);
       return send(res, 200, { ok: true, key, commit: sha, info });
+    }
+
+    // ----- Nouveau CV (PDF + aperçu de la première page, dans un seul commit) -----
+    if (action === "cv-upload") {
+      const { lang, pdf, preview } = req.body || {};
+      if (!CV_LANGS.includes(lang)) return send(res, 400, { error: "input" });
+      // Vercel refuse les requêtes de plus de 4,5 Mo : PDF de 2 Mo maximum (≈ 2,7 Mo en base64) + aperçu.
+      if (typeof pdf !== "string" || pdf.length > 2_700_000) return send(res, 413, { error: "too_large" });
+      const buf = Buffer.from(pdf, "base64");
+      const problem = pdfProblem(buf);
+      if (problem) return send(res, 400, { error: problem });
+      const files = [{ path: `${CV_DIR}/${cvPdfName(lang)}`, content: buf }];
+      let previewName = null;
+      if (typeof preview === "string" && preview && preview.length <= 1_200_000) {
+        const img = Buffer.from(preview, "base64"), ext = imageType(img);
+        if (ext) { previewName = `cv-${lang}.${ext}`; files.push({ path: `${CV_DIR}/${previewName}`, content: img }); }
+      }
+      const cur = await g.readJsonOptional(CV_MANIFEST);
+      const manifest = { ...(cur?.data || {}) };
+      const v = Date.now().toString(36);
+      manifest[lang] = {
+        pdf: `/cv/${cvPdfName(lang)}?v=${v}`,
+        preview: previewName ? `/cv/${previewName}?v=${v}` : manifest[lang]?.preview || null,
+        updated: new Date().toISOString().slice(0, 10),
+      };
+      files.push({ path: CV_MANIFEST, content: toJson(manifest) });
+      const sha = await g.commit(files, `admin: nouveau CV (${lang.toUpperCase()})`);
+      return send(res, 200, { ok: true, commit: sha, cv: manifest[lang] });
     }
 
     // ----- Suppression d'une photo -----

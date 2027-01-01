@@ -12,9 +12,9 @@
 /* Hero */
 .cs-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 36px; }
 .cs-kick { font: 13px var(--mono); color: var(--acc); margin: 0 0 12px; }
-.cs-hero h1 { font: 300 clamp(42px, 7vw, 92px) / 0.98 "Newsreader", Georgia, serif; letter-spacing: -0.02em; margin: 0 0 22px; animation: csIn 0.9s cubic-bezier(0.2, 0.75, 0.1, 1); }
+.cs-hero h1 { font: 300 clamp(42px, 7vw, 92px) / 0.98 var(--display, "Newsreader", Georgia, serif); letter-spacing: -0.02em; margin: 0 0 22px; animation: csIn 0.9s cubic-bezier(0.2, 0.75, 0.1, 1); }
 @keyframes csIn { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } }
-.cs-sum { max-width: 56ch; font: 300 clamp(19px, 2.1vw, 24px) / 1.42 "Newsreader", Georgia, serif; color: var(--mut); margin: 0 0 26px; }
+.cs-sum { max-width: 56ch; font: 300 clamp(19px, 2.1vw, 24px) / 1.42 var(--display, "Newsreader", Georgia, serif); color: var(--mut); margin: 0 0 26px; }
 .cs-meta { display: flex; flex-wrap: wrap; gap: 12px 34px; margin: 0 0 18px; padding: 16px 0; border-block: 1px solid var(--line); }
 .cs-meta dt { font: 11.5px var(--mono); color: var(--mut); text-transform: uppercase; letter-spacing: 0.06em; }
 .cs-meta dd { margin: 4px 0 0; font-weight: 500; font-size: 15px; } .cs-meta a { text-decoration: none; color: var(--acc); }
@@ -39,7 +39,7 @@
 /* Chiffres clés */
 .cs-hl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .cs-hl div { padding: 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--acc); animation: cardIn 0.7s cubic-bezier(0.2, 0.75, 0.1, 1) var(--d) backwards; }
-.cs-hl b { display: block; font: 300 clamp(30px, 3.6vw, 46px) / 1.05 "Newsreader", Georgia, serif; color: var(--acc); }
+.cs-hl b { display: block; font: 300 clamp(30px, 3.6vw, 46px) / 1.05 var(--display, "Newsreader", Georgia, serif); color: var(--acc); }
 .cs-hl small { color: var(--mut); font-size: 14px; }
 
 /* Onglets collants */
@@ -54,11 +54,11 @@
 /* Corps */
 .cs-body { display: grid; gap: 64px; padding-top: 48px; }
 .cs-sec { scroll-margin-top: 130px; }
-.cs-h { display: flex; align-items: baseline; gap: 12px; font: 400 clamp(26px, 3vw, 38px) / 1.1 "Newsreader", Georgia, serif; margin: 0 0 20px; }
+.cs-h { display: flex; align-items: baseline; gap: 12px; font: 400 clamp(26px, 3vw, 38px) / 1.1 var(--display, "Newsreader", Georgia, serif); margin: 0 0 20px; }
 .cs-h span { font: 13px var(--mono); color: var(--acc); }
 .cs-split { display: grid; grid-template-columns: 0.32fr 0.68fr; gap: 24px; align-items: start; }
 .cs-split .cs-h { margin: 6px 0 0; flex-direction: column; gap: 4px; }
-.cs-big { margin: 0; max-width: 64ch; font: 300 clamp(19px, 2.1vw, 25px) / 1.5 "Newsreader", Georgia, serif; }
+.cs-big { margin: 0; max-width: 64ch; font: 300 clamp(19px, 2.1vw, 25px) / 1.5 var(--display, "Newsreader", Georgia, serif); }
 .cs-feat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; }
 .cs-feat li { display: flex; gap: 12px; align-items: center; padding: 15px 17px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-size: 15.5px; }
 .cs-feat li span { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--acc) 18%, transparent); color: var(--acc); font-size: 13px; font-weight: 700; }
@@ -93,7 +93,7 @@
 .arch svg { display: block; width: 100%; height: auto; }
 .arch-node { cursor: pointer; outline: none; }
 .arch-node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; transition: fill 0.35s, stroke 0.35s, stroke-width 0.35s; }
-.arch-node text { font: 600 12.5px "Inter Tight", system-ui, sans-serif; fill: var(--ink); pointer-events: none; }
+.arch-node text { font: 600 12.5px var(--text, "Inter Tight", system-ui, sans-serif); fill: var(--ink); pointer-events: none; }
 .arch-node.k-client rect { stroke: #5B8DEF; fill: color-mix(in srgb, #5B8DEF 12%, var(--bg)); }
 .arch-node.k-service rect { stroke: var(--amber); fill: color-mix(in srgb, var(--amber) 12%, var(--bg)); }
 .arch-node.k-data rect { stroke: #3FB950; fill: color-mix(in srgb, #3FB950 12%, var(--bg)); }
@@ -123,7 +123,7 @@
 .archm-row { display: flex; flex-direction: column; align-items: center; }
 .archm-arrow { color: var(--mut); font-size: 18px; line-height: 1; margin: 6px 0; }
 .archm-nodes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.archm-node { padding: 10px 14px; border-radius: 12px; font: 600 13px "Inter Tight", sans-serif; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); transition: transform 0.25s, opacity 0.3s, background 0.3s, border-color 0.3s; }
+.archm-node { padding: 10px 14px; border-radius: 12px; font: 600 13px var(--text, "Inter Tight", system-ui, sans-serif); border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); transition: transform 0.25s, opacity 0.3s, background 0.3s, border-color 0.3s; }
 .archm-node.k-client { border-color: #5B8DEF; } .archm-node.k-service { border-color: var(--amber); } .archm-node.k-data { border-color: #3FB950; } .archm-node.k-ext { border-color: #D6457F; border-style: dashed; }
 .archm-node.dim { opacity: 0.35; } .archm-node.seen { opacity: 0.75; }
 .archm-node.on { transform: scale(1.06); border-color: var(--acc); border-width: 2.5px; background: color-mix(in srgb, var(--acc) 22%, var(--bg)); }
@@ -135,11 +135,11 @@
 .cs-dec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .cs-card { padding: 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); transition: transform 0.35s, border-color 0.35s; }
 .cs-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--acc) 45%, transparent); }
-.cs-card b { font: 400 32px "Newsreader", Georgia, serif; color: var(--acc); }
-.cs-card h3 { font: 600 17px "Inter Tight", sans-serif; margin: 8px 0 8px; } .cs-card p { margin: 0; color: var(--mut); }
+.cs-card b { font: 400 32px var(--display, "Newsreader", Georgia, serif); color: var(--acc); }
+.cs-card h3 { font: 600 17px var(--text, "Inter Tight", system-ui, sans-serif); margin: 8px 0 8px; } .cs-card p { margin: 0; color: var(--mut); }
 .cs-chal { display: grid; gap: 10px; }
 .cs-chal-i { display: grid; grid-template-columns: 0.35fr 0.65fr; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--acc); }
-.cs-chal-q { font: 400 21px / 1.2 "Newsreader", Georgia, serif; }
+.cs-chal-q { font: 400 21px / 1.2 var(--display, "Newsreader", Georgia, serif); }
 .cs-chal-a { color: var(--mut); }
 
 /* Étude suivante */
@@ -150,7 +150,7 @@
 .cs-next a img { width: 92px; height: 64px; object-fit: cover; object-position: top; border-radius: 12px; }
 .cs-next a img.phone { width: 52px; height: 72px; }
 .cs-next a span { display: flex; flex-direction: column; } .cs-next small { color: var(--mut); font-size: 13px; }
-.cs-next b { font: 400 clamp(22px, 2.6vw, 32px) "Newsreader", Georgia, serif; } .cs-next a:hover b { color: var(--acc); }
+.cs-next b { font: 400 clamp(22px, 2.6vw, 32px) var(--display, "Newsreader", Georgia, serif); } .cs-next a:hover b { color: var(--acc); }
 .cs-missing { display: grid; place-items: center; align-content: center; gap: 20px; }
 
 /* Téléphone */

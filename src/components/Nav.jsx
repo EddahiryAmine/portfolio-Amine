@@ -45,7 +45,7 @@ export default function Nav({ theme, onTheme, onSwitch, onPalette }) {
   return (
     <header className={"nav" + (scrolled ? " sc" : "")}>
       <div className="nav-in">
-        <button className="lg" onClick={() => scrollTo({ top: 0, behavior: "smooth" })} aria-label={t("ui.backTop")}>Amine<i /></button>
+        <button className="lg" onClick={() => scrollTo({ top: 0, behavior: "smooth" })} aria-label={t("ui.backTop")}><span className="lg-m">AE</span><span className="lg-t">Amine Eddahiry</span></button>
         <nav className="links" ref={links} aria-label={t("ui.mainNav")}>
           <span className="ind" ref={ind} />
           {NAV.map(([id, icon]) => (

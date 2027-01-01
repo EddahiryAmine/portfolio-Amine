@@ -47,7 +47,7 @@
   background: radial-gradient(circle, #0A0A0C 0 7%, #8A9BBF 8% 24%, #111 25% 28%, transparent 29%), repeating-radial-gradient(#111 0 2px, #1d1c22 3px 4px); }
 .sp-facade.compact .vinyl { width: 46px; height: 46px; }
 .sp-t { flex: 1; display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-.sp-t b { font: 400 20px "Newsreader", Georgia, serif; }
+.sp-t b { font: 400 20px var(--display, "Newsreader", Georgia, serif); }
 .sp-t small { opacity: 0.7; font-size: 13px; }
 .sp-t em { font-style: normal; font-size: 11.5px; opacity: 0.55; margin-top: 2px; }
 .sp-play { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #1ED760; color: #000; flex: none; transition: transform 0.25s; }
@@ -61,10 +61,10 @@
 .cert::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--c) 22%, transparent), transparent 70%); }
 .cert:hover::after { opacity: 1; }
 .ct code { font: 12px var(--mono); opacity: 0.7; }
-.verified { position: absolute; top: 18px; right: 20px; font: 600 12px "Inter Tight"; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, #3FB950 18%, transparent); color: #3FB950; }
+.verified { position: absolute; top: 18px; right: 20px; font: 600 12px var(--text, "Inter Tight", system-ui, sans-serif); padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, #3FB950 18%, transparent); color: #3FB950; }
 .cert.more { height: 100%; text-decoration: none; justify-content: space-between; background: transparent; border-style: dashed; }
-.cert.more b { font: 300 64px / 1 "Newsreader", Georgia, serif; color: var(--amber); }
-.cert.more span { flex: 1; font: 400 20px / 1.2 "Newsreader", Georgia, serif; }
+.cert.more b { font: 300 64px / 1 var(--display, "Newsreader", Georgia, serif); color: var(--amber); }
+.cert.more span { flex: 1; font: 400 20px / 1.2 var(--display, "Newsreader", Georgia, serif); }
 .cert.more:hover { border-style: solid; }
 
 /* Formation : frise */
@@ -79,10 +79,10 @@
 .edu-dot { position: absolute; top: -40px; left: 26px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--amber); transform: scale(0); transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.5s + var(--i) * 0.45s); }
 .edu.in .edu-dot { transform: none; }
 .edu-card:first-of-type .edu-dot { background: var(--amber); box-shadow: 0 0 0 6px color-mix(in srgb, var(--amber) 20%, transparent); }
-.edu-y { display: block; margin-bottom: 18px; font: 400 clamp(46px, 5.4vw, 74px) / 1 "Newsreader", Georgia, serif; letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 1px var(--mut);
+.edu-y { display: block; margin-bottom: 18px; font: 400 clamp(46px, 5.4vw, 74px) / 1 var(--display, "Newsreader", Georgia, serif); letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 1px var(--mut);
   background: linear-gradient(var(--amber), var(--amber)) left / 0% 100% no-repeat; -webkit-background-clip: text; background-clip: text; transition: background-size 0.9s cubic-bezier(0.7, 0, 0.2, 1); }
 .edu-card:hover .edu-y { background-size: 100% 100%; -webkit-text-stroke-color: transparent; }
-.edu-card h3 { font: 400 clamp(24px, 2.4vw, 30px) / 1.15 "Newsreader", Georgia, serif; margin: 0 0 4px; }
+.edu-card h3 { font: 400 clamp(24px, 2.4vw, 30px) / 1.15 var(--display, "Newsreader", Georgia, serif); margin: 0 0 4px; }
 .edu-card small { color: var(--amber); font-size: 13.5px; }
 .edu-card p { color: var(--mut); margin: 12px 0 0; }
 @media (max-width: 860px) {

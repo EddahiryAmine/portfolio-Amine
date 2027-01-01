@@ -22,20 +22,15 @@ export const SPOTIFY = {
   profile: "https://open.spotify.com/user/31n2btoywtjissfh57bpsshsspda",
 };
 
-export const HELLO = [
-  ["Hello", "en"], ["Hola", "es"], ["مرحبا", "ar"], ["你好", "zh"], ["こんにちは", "ja"], ["Hallo", "de"], ["Ciao", "it"],
-  ["Olá", "pt"], ["Привет", "ru"], ["안녕하세요", "ko"], ["नमस्ते", "hi"], ["Merhaba", "tr"], ["Bonjour", "fr"],
-];
-
 // [id de section, icône]. Les libellés sont dans src/i18n/strings.js (nav.*).
 export const NAV = [
   ["about", "user"],
   ["parcours", "branch"],
   ["projets", "folder"],
-  ["certifs", "award"],
+  ["competences", "grid"],
   ["formation", "cap"],
-  ["ask", "spark"],
   ["recos", "chat"],
+  ["ask", "spark"],
   ["contact", "mail"],
 ];
 

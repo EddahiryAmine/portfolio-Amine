@@ -10,6 +10,7 @@ export const SECTIONS = [
     id: "profile", label: "Profil", icon: "user", kind: "object",
     fields: [
       ["$role", "Poste", "text"], ["$company", "Entreprise", "text"], ["$certTotal", "Nombre total de certifications", "number"],
+      ["$headline", "Titre du profil (comme sur le CV)", "i18n"], ["$summary", "Résumé du profil (section « Moi »)", "i18nArea"],
       ["name", "Nom complet", "text"], ["email", "Email", "text"], ["phone", "Téléphone", "text"], ["city", "Ville", "text"],
       ["linkedin", "LinkedIn", "url"], ["linkedinCerts", "Page LinkedIn des certifications", "url"], ["github", "GitHub", "url"], ["githubHandle", "Pseudo GitHub", "text"],
       ["instagram", "Instagram", "url"], ["handle", "Pseudo Instagram", "text"], ["whatsapp", "Lien WhatsApp", "url"],
@@ -19,7 +20,7 @@ export const SECTIONS = [
     id: "experience", label: "Parcours", icon: "branch", kind: "list", title: (x) => x.title,
     blank: { title: { fr: "", en: "" }, company: "", where: { fr: "", en: "" }, date: { fr: "", en: "" }, current: false, text: { fr: "", en: "" }, tags: [] },
     fields: [
-      ["title", "Poste", "i18n"], ["company", "Entreprise", "text"], ["logo", "Logo", "select", [["", "Aucun (initiales)"], ["capgemini", "Capgemini"], ["eqdom", "EQDOM"]]],
+      ["title", "Poste", "i18n"], ["company", "Entreprise", "text"], ["client", "Client (facultatif)", "text"], ["logo", "Logo", "select", [["", "Aucun (initiales)"], ["capgemini", "Capgemini"], ["eqdom", "EQDOM"]]],
       ["where", "Lieu / type", "i18n"], ["date", "Dates", "i18n"], ["current", "Poste actuel", "bool"], ["text", "Description", "i18nArea"], ["tags", "Technologies", "tags"],
     ],
   },
@@ -56,4 +57,5 @@ export const SECTIONS = [
     fields: [["name", "Nom", "text"], ["role", "Poste et entreprise", "i18n"], ["relation", "Relation", "select", RELATIONS], ["rating", "Note (1 à 5)", "number"], ["quote", "Avis", "i18nArea"], ["linkedin", "LinkedIn", "url"]],
   },
   { id: "photos", label: "Photos", icon: "frame", kind: "photos" },
+  { id: "cv", label: "CV", icon: "file", kind: "cv", note: "Chaque envoi est publié tout de suite : pas besoin du bouton « Publier »." },
 ];

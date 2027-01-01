@@ -35,7 +35,7 @@
   background: color-mix(in srgb, var(--c) 12%, var(--bg)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); animation: logoIn 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
 @keyframes logoIn { from { transform: scale(0.4) rotate(-25deg); opacity: 0; } }
 .fc-cat { font: 12px var(--mono); color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; }
-.focus-card h3 { font: 400 clamp(36px, 4.4vw, 54px) / 1 "Newsreader", Georgia, serif; margin: 6px 0 14px; }
+.focus-card h3 { font: 400 clamp(36px, 4.4vw, 54px) / 1 var(--display, "Newsreader", Georgia, serif); margin: 6px 0 14px; }
 .fc-lvl { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .fc-lvl b { font-size: 14px; font-weight: 600; }
 .focus-card p { color: var(--mut); margin: 0 0 20px; font-size: 16.5px; }
@@ -76,7 +76,7 @@
 .cv2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .cv-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 30px; max-width: 520px; }
 .cv-stats div { padding: 16px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
-.cv-stats b { display: block; font: 400 clamp(30px, 3.4vw, 42px) / 1 "Newsreader", Georgia, serif; color: var(--amber); }
+.cv-stats b { display: block; font: 400 clamp(30px, 3.4vw, 42px) / 1 var(--display, "Newsreader", Georgia, serif); color: var(--amber); }
 .cv-stats small { color: var(--mut); font-size: 12.5px; }
 .cv2 .cv-btns .btn.ghost { color: var(--ink); }
 .holo-wrap { justify-self: center; width: 100%; max-width: 400px; }
@@ -97,7 +97,7 @@
   background: radial-gradient(circle at 35% 30%, #F1D27A, #C7962F 55%, #8A6417); color: #3B2A06; box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.6), inset 0 0 0 4px rgba(255, 255, 255, 0.25); }
 .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: orbSpin 18s linear infinite; }
 .seal text { font: 600 9.5px var(--mono); letter-spacing: 0.1em; fill: #3B2A06; }
-.seal b { font: 700 19px "Newsreader", Georgia, serif; }
+.seal b { font: 700 19px var(--display, "Newsreader", Georgia, serif); }
 .floater { position: absolute; padding: 8px 14px; border-radius: 99px; font: 500 13px var(--mono); white-space: nowrap; color: #EEF2FA; pointer-events: none;
   background: rgba(15, 20, 32, 0.72); border: 1px solid rgba(183, 197, 227, 0.35); backdrop-filter: blur(8px); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7); }
 .floater.f1 { left: -34px; top: 18%; transform: translateZ(90px); }
@@ -153,7 +153,7 @@
 .ai-mini img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 6%; background: #C9D3E8; animation: orbSpin 6s linear infinite reverse; }
 .ai-mini.think { animation-duration: 1.4s; } .ai-mini.think img { animation-duration: 1.4s; }
 .ai-who { display: flex; flex-direction: column; line-height: 1.2; }
-.ai-who b { font: 600 15px "Inter Tight", sans-serif; }
+.ai-who b { font: 600 15px var(--text, "Inter Tight", system-ui, sans-serif); }
 .ai-who small { color: #3FB950; font-size: 12.5px; }
 .chat-h .ai-who small { margin-left: 0; }
 .wave { display: flex; gap: 3px; align-items: center; height: 18px; margin-left: 6px; }
@@ -186,7 +186,7 @@
 .cf::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; background: conic-gradient(from var(--a), transparent 0 60%, var(--amber), transparent 85%); animation: rot 6s linear infinite;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .cf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-.cf-head b { font: 400 28px / 1.1 "Newsreader", Georgia, serif; }
+.cf-head b { font: 400 28px / 1.1 var(--display, "Newsreader", Georgia, serif); }
 .cf-head small { color: rgba(241, 233, 219, 0.6); font-size: 13px; }
 .cf-subj { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .cf-subj button { padding: 7px 14px; border-radius: 99px; font-size: 13.5px; border: 1px solid rgba(255, 255, 255, 0.2); transition: background 0.3s, color 0.3s; }
@@ -208,7 +208,7 @@
 .cf-btn.wa { background: #25D366; color: #062B14; }
 .cf-btn.wa:hover { box-shadow: 0 16px 30px -14px rgba(37, 211, 102, 0.7); }
 .cf-done { text-align: center; padding: 44px 28px; }
-.cf-done h3 { font: 400 36px "Newsreader", Georgia, serif; margin: 14px 0 8px; }
+.cf-done h3 { font: 400 36px var(--display, "Newsreader", Georgia, serif); margin: 14px 0 8px; }
 .cf-done p { color: rgba(241, 233, 219, 0.75); max-width: 42ch; margin: 0 auto 22px; }
 .cf-check svg { width: 72px; height: 72px; fill: none; stroke: var(--amber); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .cf-check circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw 0.8s ease-out forwards; }
@@ -270,7 +270,7 @@
 .lb-amb { position: absolute; inset: -10%; z-index: 0; background-size: cover; background-position: center; filter: blur(70px) saturate(1.6) brightness(0.55); opacity: 0.85; transform: scale(1.1); animation: fadeIn 0.8s; pointer-events: none; }
 .lb2 > *:not(.lb-amb) { position: relative; z-index: 1; }
 .lb-top { position: absolute !important; top: calc(16px + env(safe-area-inset-top, 0px)); left: 20px; right: 20px; display: flex; align-items: center; gap: 12px; }
-.lb-n { font: 400 26px "Newsreader", Georgia, serif; } .lb-n small { font-size: 15px; opacity: 0.6; }
+.lb-n { font: 400 26px var(--display, "Newsreader", Georgia, serif); } .lb-n small { font-size: 15px; opacity: 0.6; }
 .lb-play { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 99px; font-size: 13.5px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(10px); }
 .lb-play.on { background: var(--amber); color: #1a1208; border-color: var(--amber); }
 .lb-x { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); }
@@ -280,7 +280,7 @@
 .lb-fig img { display: block; max-height: calc(100svh - 300px); max-width: min(90vw, 1100px); width: auto; height: auto; border-radius: 4px; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9); animation: lbIn 0.6s cubic-bezier(0.2, 0.75, 0.1, 1); }
 @keyframes lbIn { from { opacity: 0; transform: scale(0.97); filter: blur(8px); } }
 .lb-fig figcaption { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; width: min(90vw, 760px); }
-.lb-fig h3 { font: 400 28px / 1.1 "Newsreader", Georgia, serif; margin: 0 0 4px; }
+.lb-fig h3 { font: 400 28px / 1.1 var(--display, "Newsreader", Georgia, serif); margin: 0 0 4px; }
 .lb-fig figcaption small { opacity: 0.65; font-size: 13px; }
 .lb-pal { display: flex; flex: 1 1 280px; max-width: 420px; height: 46px; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7); }
 .lb-pal button { flex: 1 1 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; font: 500 10.5px var(--mono); transition: flex-grow 0.4s; animation: palIn 0.7s backwards; transform-origin: left; }
@@ -307,10 +307,10 @@
 .ex-wall::-webkit-scrollbar { display: none; }
 .ex-intro, .ex-end { flex: none; width: min(70vw, 300px); }
 .ex-intro small, .ex-end small { font: 12px var(--mono); color: var(--amber); text-transform: uppercase; letter-spacing: 0.1em; }
-.ex-intro h3 { font: 300 clamp(44px, 6vw, 74px) / 0.98 "Newsreader", Georgia, serif; margin: 10px 0 16px; }
+.ex-intro h3 { font: 300 clamp(44px, 6vw, 74px) / 0.98 var(--display, "Newsreader", Georgia, serif); margin: 10px 0 16px; }
 .ex-intro h3 em { color: var(--amber); }
 .ex-intro p { color: var(--mut); margin: 0; }
-.ex-end b { display: block; font: 300 34px "Newsreader", Georgia, serif; margin-top: 8px; }
+.ex-end b { display: block; font: 300 34px var(--display, "Newsreader", Georgia, serif); margin-top: 8px; }
 .ex-item { position: relative; flex: none; width: var(--w); scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; }
 .ex-spot { position: absolute; left: 50%; top: -70px; width: 140%; height: 130%; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity 1.4s;
   background: radial-gradient(50% 45% at 50% 30%, rgba(255, 226, 180, 0.16), transparent 70%); }
@@ -322,7 +322,7 @@
 .ex-frame img { display: block; width: 100%; height: auto; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
 .ex-card { align-self: flex-start; margin-top: 30px; padding: 12px 16px; background: #F3EEE6; color: #1E1A16; border-radius: 2px; display: flex; flex-direction: column; gap: 2px; min-width: 190px; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.9); }
 .ex-card small { font: 11px var(--mono); opacity: 0.6; }
-.ex-card b { font: 400 19px / 1.15 "Newsreader", Georgia, serif; }
+.ex-card b { font: 400 19px / 1.15 var(--display, "Newsreader", Georgia, serif); }
 .ex-card span { font-size: 12.5px; opacity: 0.7; }
 .ex-dots { display: flex; gap: 4px; margin-top: 6px; opacity: 1 !important; }
 .ex-dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
@@ -347,7 +347,7 @@
 .cart-col img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 0.6s, transform 0.9s cubic-bezier(0.2, 0.75, 0.1, 1); }
 .cart-col.on { flex-grow: 5; }
 .cart-col.on img { opacity: 1; transform: none; }
-.cart-lab { position: absolute; left: 12px; bottom: 12px; right: 12px; z-index: 1; font: 400 18px / 1.1 "Newsreader", Georgia, serif; color: #fff; text-align: left; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8); opacity: 0; transform: translateY(8px); transition: opacity 0.4s 0.2s, transform 0.4s 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-lab { position: absolute; left: 12px; bottom: 12px; right: 12px; z-index: 1; font: 400 18px / 1.1 var(--display, "Newsreader", Georgia, serif); color: #fff; text-align: left; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8); opacity: 0; transform: translateY(8px); transition: opacity 0.4s 0.2s, transform 0.4s 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cart-col.on .cart-lab { opacity: 1; transform: none; }
 @media (max-width: 760px) {
   .cart-head { grid-template-columns: 1fr; }
@@ -397,9 +397,9 @@ html.lang-swap::view-transition-new(root) { animation: langIn 0.45s cubic-bezier
 .b .ring-g b { font: 600 13px var(--mono); }
 .lang-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .lang-t strong { font-weight: 600; font-size: 15px; }
-.lang-t em { font: italic 400 15px "Newsreader", Georgia, serif; color: var(--mut); }
+.lang-t em { font: italic 400 15px var(--display, "Newsreader", Georgia, serif); color: var(--mut); }
 .lang-t small { font-size: 12.5px !important; color: var(--amber) !important; }
-.lang-sub { margin: auto 0 0; color: var(--mut); font: italic 300 17px / 1.35 "Newsreader", Georgia, serif; }
+.lang-sub { margin: auto 0 0; color: var(--mut); font: italic 300 17px / 1.35 var(--display, "Newsreader", Georgia, serif); }
 .cv-note { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 13.5px; color: var(--mut); }
 @media (max-width: 860px) { .b-lang { grid-column: span 2; } }
 @media (max-width: 520px) { .langs { grid-template-columns: 1fr; } }
@@ -413,7 +413,7 @@ html.lang-swap::view-transition-new(root) { animation: langIn 0.45s cubic-bezier
 .gh-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
 .gh-id { display: inline-flex; align-items: center; gap: 10px; font: 500 15px var(--mono); }
 .gh-stats { display: flex; gap: 18px; color: var(--mut); font-size: 14px; }
-.gh-stats b { color: var(--ink); font: 400 24px "Newsreader", Georgia, serif; margin-right: 4px; }
+.gh-stats b { color: var(--ink); font: 400 24px var(--display, "Newsreader", Georgia, serif); margin-right: 4px; }
 .gh-langs small { display: block; color: var(--mut); font-size: 13px; margin-bottom: 8px; }
 .gh-bar { display: flex; gap: 3px; height: 10px; border-radius: 6px; overflow: hidden; }
 .gh-bar i { min-width: 6px; transform-origin: left; animation: palIn 1.1s cubic-bezier(0.2, 0.75, 0.1, 1) backwards; }
@@ -471,9 +471,9 @@ html.lang-swap::view-transition-new(root) { animation: langIn 0.45s cubic-bezier
 
 /* ---------- Recommandations ---------- */
 .reco { position: relative; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
-.reco-q { position: absolute; top: -40px; left: 20px; font: 300 220px/1 "Newsreader", Georgia, serif; color: var(--amber); opacity: 0.15; pointer-events: none; }
+.reco-q { position: absolute; top: -40px; left: 20px; font: 300 220px/1 var(--display, "Newsreader", Georgia, serif); color: var(--amber); opacity: 0.15; pointer-events: none; }
 .reco blockquote { position: relative; margin: 0; animation: fadeIn 0.6s; }
-.reco p { margin: 0 0 26px; font: 300 clamp(22px, 2.8vw, 34px) / 1.3 "Newsreader", Georgia, serif; }
+.reco p { margin: 0 0 26px; font: 300 clamp(22px, 2.8vw, 34px) / 1.3 var(--display, "Newsreader", Georgia, serif); }
 .reco footer { display: flex; align-items: center; gap: 14px; }
 .reco footer > span:nth-child(2) { display: flex; flex-direction: column; } .reco footer small { color: var(--mut); }
 .reco footer a { margin-left: auto; color: var(--mut); }
@@ -525,9 +525,9 @@ html.lang-swap::view-transition-new(root) { animation: langIn 0.45s cubic-bezier
 .ct-card:hover::after { transform: scaleX(1); }
 .ct-card > * { position: relative; }
 .ct-n { font: 12px var(--mono); color: #8B97A8; }
-.ct-big { margin-top: 18px; font: 300 clamp(40px, 4.6vw, 60px) / 1 "Newsreader", Georgia, serif; color: var(--acc); }
+.ct-big { margin-top: 18px; font: 300 clamp(40px, 4.6vw, 60px) / 1 var(--display, "Newsreader", Georgia, serif); color: var(--acc); }
 .ct-hl { color: #9DABBE; font-size: 13px; margin-top: 4px; }
-.ct-card h3 { font: 400 clamp(26px, 2.6vw, 32px) / 1.1 "Newsreader", Georgia, serif; margin: 22px 0 8px; }
+.ct-card h3 { font: 400 clamp(26px, 2.6vw, 32px) / 1.1 var(--display, "Newsreader", Georgia, serif); margin: 22px 0 8px; }
 .ct-card p { margin: 0 0 18px; color: #B6C4BF; font-size: 15px; flex: 1; }
 .ct-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .ct-tags i { font: normal 11.5px var(--mono); padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.16); color: #D7E2DD; }

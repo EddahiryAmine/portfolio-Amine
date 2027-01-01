@@ -4,7 +4,7 @@ import { reducedMotion } from "./useReducedMotion.js";
 const initial = () => {
   let t = document.documentElement.dataset.theme;
   if (!t) { try { t = localStorage.getItem("theme"); } catch { /* stockage indisponible */ } }
-  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (t !== "light" && t !== "dark") t = "dark"; // sombre par défaut (le bouton permet de passer en clair)
   document.documentElement.dataset.theme = t;
   return t;
 };

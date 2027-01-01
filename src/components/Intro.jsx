@@ -1,45 +1,64 @@
-import { useEffect, useState } from "react";
-import { HELLO, PROFILE } from "../data/content.js";
+import { useEffect, useRef, useState } from "react";
+import SITE from "../data/site.json";
 import { reducedMotion } from "../hooks/useReducedMotion.js";
 import { useT } from "../i18n/lang.jsx";
 
-// Écran d'arrivée : « bonjour » dans plusieurs langues, en fondu doux, puis le rideau se lève vers le haut.
-// Rejoué une seule fois par visite.
-const SEEN = "intro-hello";
-const STEP = 230; // durée de chaque langue (ms)
+// Intro « la ligne » : le nom se compose lettre par lettre au-dessus d’une ligne qui se trace (compteur 0 → 100),
+// puis l’écran s’ouvre en deux le long de cette ligne et dévoile l’accueil. Une fois par visite, passable d’un clic.
+const SEEN = "intro-v27";
+const DRAW = 1500; // durée du tracé (ms)
 
 export default function Intro({ phase, setPhase }) {
-  const { t, lang } = useT();
-  const words = [...HELLO.filter(([, l]) => l !== "fr" && l !== "en"), lang === "en" ? ["Hello", "en"] : ["Bonjour", "fr"]];
-  const last = words.length - 1;
-  const [i, setI] = useState(0);
+  const { t, p } = useT();
+  const [n, setN] = useState(0);
+  const line = useRef(null);
 
   useEffect(() => {
     if (phase) return;
     let seen = false;
-    try { seen = sessionStorage.getItem(SEEN) === "1"; } catch { /* navigation privée */ }
+    try { seen = sessionStorage.getItem(SEEN) === "1"; } catch { /* stockage indisponible */ }
     if (seen || reducedMotion()) { setPhase(2); return; }
-    if (i < last) { const a = setTimeout(() => setI(i + 1), i === 0 ? 520 : STEP); return () => clearTimeout(a); }
-    const b = setTimeout(() => setPhase(1), 1000); // le dernier mot reste un instant
-    return () => clearTimeout(b);
-  }, [i, phase]);
+    let raf, start, done;
+    const ease = (x) => 1 - Math.pow(1 - x, 3);
+    const tick = (now) => {
+      start ??= now + 350; // laisse le nom apparaître avant de tracer
+      const k = Math.min(1, Math.max(0, (now - start) / DRAW)), v = ease(k);
+      if (line.current) line.current.style.transform = `scaleX(${v})`;
+      setN(Math.round(v * 100));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else done = setTimeout(() => setPhase(1), 260);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); clearTimeout(done); };
+  }, [phase]);
+
   useEffect(() => {
     if (phase !== 1) return;
-    try { sessionStorage.setItem(SEEN, "1"); } catch { /* navigation privée */ }
-    const c = setTimeout(() => setPhase(2), 950);
-    return () => clearTimeout(c);
+    try { sessionStorage.setItem(SEEN, "1"); } catch { /* stockage indisponible */ }
+    const id = setTimeout(() => setPhase(2), 1150);
+    return () => clearTimeout(id);
   }, [phase]);
 
   if (phase === 2) return null;
-  const [word, code] = words[i];
-  const final = i === last;
+  const name = SITE.profile.name;
+  let i = 0;
   return (
-    <div className={"hello" + (phase ? " out" : "")} role="status" aria-label={t("intro.welcome")} onClick={() => setPhase(1)}>
-      <div className="hello-glow" aria-hidden="true" />
-      <p className={"hello-word" + (final ? " final" : "")} key={i} lang={code}><span className="hello-dot" aria-hidden="true" />{word}</p>
-      {final && <p className="hello-name">{PROFILE.name}</p>}
-      <div className="hello-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(i + 1) / words.length})` }} /></div>
-      <button className="hello-skip" onClick={(e) => { e.stopPropagation(); setPhase(1); }}>{t("intro.skip")}</button>
+    <div className={"ix" + (phase ? " out" : "")} role="status" aria-label={t("intro.welcome")} onClick={() => setPhase(1)}>
+      <div className="ix-half ix-top">
+        <p className="ix-name" aria-hidden="true">
+          {name.split(" ").map((w, wi) => (
+            <span className="ix-w" key={wi}>{[...w].map((c) => <span key={i} style={{ "--i": i++ }}>{c}</span>)}</span>
+          ))}
+        </p>
+      </div>
+      <div className="ix-line" aria-hidden="true"><i ref={line} /></div>
+      <div className="ix-half ix-bot">
+        <div className="ix-meta" aria-hidden="true">
+          <span>{p(SITE.headline) || SITE.role}</span>
+          <span className="ix-n">{String(n).padStart(3, "0")}</span>
+        </div>
+      </div>
+      <button className="ix-skip" onClick={(e) => { e.stopPropagation(); setPhase(1); }}>{t("intro.skip")}</button>
     </div>
   );
 }

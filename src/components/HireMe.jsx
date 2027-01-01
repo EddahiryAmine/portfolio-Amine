@@ -3,7 +3,7 @@ import Icon from "./Icons.jsx";
 import { PROFILE } from "../data/content.js";
 import { useT } from "../i18n/lang.jsx";
 import { reducedMotion } from "../hooks/useReducedMotion.js";
-import cvPdf from "../assets/CV_Amine_Eddahiry.pdf";
+import { cvName, cvOf } from "../lib/cv.js";
 
 // Easter egg : "sudo hire amine" (palette Ctrl+K) ou le code Konami. Terminal qui "recrute" Amine, puis confettis.
 export default function HireMe({ onClose }) {
@@ -60,7 +60,7 @@ export default function HireMe({ onClose }) {
         {done && (
           <div className="egg-cta">
             <a className="btn solid" href={`mailto:${PROFILE.email}?subject=${encodeURIComponent("sudo hire amine")}`}><Icon name="mail" size={17} />{t("egg.mail")}</a>
-            <a className="btn ghost" href={cvPdf} download="CV_Amine_Eddahiry.pdf"><Icon name="download" size={17} />{t("pal.cv")}</a>
+            <a className="btn ghost" href={cvOf(document.documentElement.lang).pdf} download={cvName(document.documentElement.lang)}><Icon name="download" size={17} />{t("pal.cv")}</a>
             <button className="egg-x" onClick={onClose}>{t("ui.close")}</button>
           </div>
         )}

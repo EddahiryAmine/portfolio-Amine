@@ -116,3 +116,14 @@ export const isDark = (hex) => {
   const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
   return 0.2126 * r + 0.7152 * g + 0.0722 * b < 60;
 };
+
+// Compétences telles que sur le CV (catégories et ordre). Les noms renvoient aux logos de TECH quand ils existent.
+export const STACK = [
+  [{ fr: "Langages", en: "Languages" }, ["C#", "Java", "SQL", "JavaScript", "TypeScript", "Python", "VB.NET", "Kotlin"]],
+  ["Backend", [".NET", "API REST", "Spring Boot", "Spring Security", "Microservices"]],
+  [{ fr: "Frontend et mobile", en: "Frontend & mobile" }, ["React", "Angular", "React Native", "HTML", "CSS"]],
+  [{ fr: "Bases de données", en: "Databases" }, ["Oracle", "SQL Server", "PostgreSQL", "MySQL", "MongoDB", "SQL Tuning"]],
+  [{ fr: "DevOps et outils", en: "DevOps & tools" }, ["Azure DevOps", "Git", "GitLab CI/CD", "Docker", "SonarQube", "Swagger", "Postman", "RabbitMQ", "Kafka"]],
+  [{ fr: "Sécurité", en: "Security" }, ["Keycloak", "OpenID", "JWT"]],
+  [{ fr: "Méthodes", en: "Methods" }, ["Agile/Scrum", "Jira", "UML", "Merise"]],
+];

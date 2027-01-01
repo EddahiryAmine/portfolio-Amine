@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import FA from "./fa.jsx";
 import Login from "./Login.jsx";
 import VisitorReviews from "./VisitorReviews.jsx";
+import CvManager from "./CvManager.jsx";
 import { SECTIONS } from "./schema.js";
 import { Field, Photos, api, label18 } from "./parts.jsx";
 import portrait from "../../assets/amine.webp";
@@ -125,7 +126,7 @@ function SiteHealth() {
 // Derniers avis des visiteurs (aperçu)
 function LatestReviews({ go }) {
   const [list, setList] = useState(null);
-  useEffect(() => { api("feedback").then((r) => setList(r.ok ? r.data.inbox.entries.slice(0, 3) : [])); }, []);
+  useEffect(() => { api("feedback").then((r) => setList(r.ok ? (r.data?.inbox?.entries || []).slice(0, 3) : [])); }, []);
   const label = { published: "Publié", pending: "En attente", hidden: "Masqué" };
   return (
     <section className="adm-card ap-panel">
@@ -150,7 +151,7 @@ function Home({ data, go, lastPublish }) {
     ["Certifications", s.certifications.length, "award", "certifications", "#10B981"], ["Photos", Object.keys(data.photos).length, "frame", "photos", "#EC4899"],
     ["Langues", s.languages.length, "globe", "languages", "#8B5CF6"], ["Témoignages", s.testimonials.length, "chat", "testimonials", "#06B6D4"],
   ];
-  const actions = [["Ajouter une photo", "camera", "photos"], ["Modérer les avis", "inbox", "visitors"], ["Modifier le profil", "user", "profile"], ["Ajouter un projet", "plus", "projects"]];
+  const actions = [["Mettre à jour le CV", "file", "cv"], ["Ajouter une photo", "camera", "photos"], ["Modérer les avis", "inbox", "visitors"], ["Modifier le profil", "user", "profile"]];
   const h = new Date().getHours(), hello = h >= 5 && h < 18 ? "Bonjour" : "Bonsoir";
   return (
     <div className="ap-home">
@@ -255,7 +256,7 @@ const NAV = [{ id: "home", label: "Accueil", icon: "grid" }, { id: "visitors", l
 
 const GROUPS = [
   ["Pilotage", ["home"]],
-  ["Contenu du site", ["profile", "experience", "projects", "certifications", "education", "languages", "photos"]],
+  ["Contenu du site", ["profile", "cv", "experience", "projects", "certifications", "education", "languages", "photos"]],
   ["Communauté", ["visitors", "testimonials"]],
   ["Compte", ["security"]],
 ];
@@ -383,7 +384,7 @@ export default function Admin() {
         <main className="adm-main" key={tab}>
           <header className="adm-top">
             <div className="ap-title"><small>Administration <FA name="chevron" className="ap-crumb" /> {GROUPS.find(([, ids]) => ids.includes(sec.id))?.[0] || "Pilotage"}</small><h1><span className="ax-ico"><FA name={sec.icon} /></span>{sec.label}</h1></div>
-            {tab !== "visitors" && <>
+            {tab !== "visitors" && tab !== "cv" && <>
               <span className={"adm-status" + (dirty ? " dirty" : "")}>{dirty ? <><FA name="alert" /> Non publié</> : <><FA name="ok" /> À jour</>}</span>
               <button className={"ios-btn adm-primary ax-publish" + (dirty ? " pulse" : "")} onClick={save} disabled={!dirty || saving}>{saving ? <><FA name="spinner" spin /> Envoi…</> : <><FA name="upload" /> Publier</>}</button>
             </>}
@@ -427,6 +428,7 @@ export default function Admin() {
             </>
           )}
 
+          {sec.kind === "cv" && <CvManager cv={data.cv} flash={flash} onPublished={track} reload={load} />}
           {sec.kind === "photos" && <Photos photos={data.photos} setPhotos={(p) => setData({ ...data, photos: p })} files={data.files} flash={flash} reload={async () => { await load(); }} onPublished={track} />}
         </main>
         {msg && <div className={"adm-toast" + (msg.err ? " err" : "")} role="status">{msg.text}</div>}
