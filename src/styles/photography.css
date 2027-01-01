@@ -1,9 +1,7 @@
-/* Univers "perso" : nuit, ambre, un peu de rose, grain de pellicule. */
-.perso { --amber: #E3A04A; --on-acc: #1a1208; --bg: #0C0B0F; --ink: #F2ECE4; --mut: #A39B91; --line: rgba(242, 236, 228, 0.16); --pink: #D6457F;
-  position: relative; min-height: 100svh; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+/* Univers « perso » : base commune (barre, île bande-son, Instagram, galerie). Le voyage est dans journey.css. */
+.perso { --amber: #FF8A6B; --on-acc: #1F0C06; --bg: #0C0B0F; --ink: #F2ECE4; --mut: #A39B91; --line: rgba(242, 236, 228, 0.16); --pink: #D6457F;
+  position: relative; min-height: 100svh; background: var(--bg); color: var(--ink); overflow-x: clip; }
 .perso > * { position: relative; z-index: 1; }
-.perso .spot { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 20%), rgba(232, 163, 61, 0.16), transparent 60%), radial-gradient(760px circle at 8% 92%, rgba(214, 69, 127, 0.14), transparent 60%); }
 @keyframes beat { 50% { opacity: 0.6; transform: scale(1.08); } }
 .perso .grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
@@ -21,27 +19,6 @@
 .ieq i { flex: 1; height: 100%; background: var(--amber); border-radius: 2px; transform-origin: bottom; animation: bar 0.8s ease-in-out infinite alternate; }
 .ieq i:nth-child(2) { animation-delay: -0.25s; } .ieq i:nth-child(3) { animation-delay: -0.5s; } .ieq i:nth-child(4) { animation-delay: -0.12s; }
 
-.phero { padding-top: 56px; padding-bottom: 64px; }
-.code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--amber); margin: 0 0 8px; }
-.phero h1 { font: 300 clamp(48px, 12.5vw, 190px) / 0.95 "Newsreader", Georgia, serif; letter-spacing: -0.04em; margin: 0 0 40px; text-shadow: 0 0 60px rgba(232, 163, 61, 0.25); }
-.phero h1 span { display: inline-block; opacity: 0; transform: translateY(60%) rotate(5deg); animation: letter 0.9s cubic-bezier(0.2, 0.75, 0.1, 1) forwards; animation-delay: calc(var(--i) * 0.05s + 0.45s); }
-@keyframes letter { to { opacity: 1; transform: none; } }
-.phero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.lede { font: 300 clamp(22px, 2.6vw, 32px) / 1.25 "Newsreader", Georgia, serif; margin: 0 0 32px; max-width: 24em; }
-.stack { position: relative; height: clamp(400px, 46vw, 580px); animation: float 7s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-10px); } }
-.s1 { position: absolute; left: 14%; top: 0; width: 60%; aspect-ratio: 3 / 4; border-radius: 4px; overflow: hidden; box-shadow: 0 0 90px rgba(232, 163, 61, 0.3), 0 30px 60px -20px #000; }
-.s1 img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.s1::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(232, 163, 61, 0.28), transparent 40%, rgba(214, 69, 127, 0.22)); mix-blend-mode: screen; }
-/* Viseur : le cadre de mise au point se verrouille */
-.focus { position: absolute; z-index: 2; left: 42%; top: 22%; width: 70px; height: 70px; border: 2px solid var(--amber); border-radius: 4px; opacity: 0; animation: lock 3.6s 1.2s ease-in-out infinite; }
-@keyframes lock { 0% { opacity: 0; transform: scale(2.4); } 25% { opacity: 1; transform: scale(1); } 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.9); } }
-.hud { position: absolute; z-index: 2; left: 12px; bottom: 10px; font: 11px ui-monospace, Menlo, monospace; color: var(--amber); letter-spacing: 0.04em; }
-.s2, .s3 { position: absolute; object-fit: cover; border-radius: 3px; background: #F2ECE4; padding: 7px 7px 26px; width: 36%; aspect-ratio: 3 / 4; transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.1, 1); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
-.s2 { right: 0; top: 8%; transform: rotate(7deg); }
-.s3 { left: 0; bottom: 0; transform: rotate(-6deg); }
-.s2:hover, .s3:hover { transform: rotate(0) scale(1.06); z-index: 5; }
-@media (max-width: 800px) { .phero-grid { grid-template-columns: 1fr; } .stack { order: -1; } }
 
 /* Bande-son */
 .sound { max-width: 520px; padding: 16px; border-radius: 22px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(8px); }
@@ -60,16 +37,6 @@
 .insta small { color: var(--mut); font-size: 13px; }
 .ring { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #fff; background: conic-gradient(from 200deg, #F9CE34, #EE2A7B, #6228D7, #F9CE34); animation: spin 6s linear infinite; }
 .ring svg { animation: spin 6s linear infinite reverse; }
-
-/* Bandeaux */
-.pm, .film { position: relative !important; overflow: hidden; white-space: nowrap; }
-.pm { padding: 20px 0 8px; height: clamp(110px, 17vw, 240px); }
-.pm .mqt span { font: 300 italic clamp(70px, 12vw, 180px) / 1.2 "Newsreader", Georgia, serif; color: transparent; -webkit-text-stroke: 1px rgba(242, 236, 228, 0.5); }
-.film { background: #070608; padding: 18px 0; margin: 24px 0; border-block: 1px solid var(--line); }
-.film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; z-index: 2; background: repeating-linear-gradient(90deg, #1b1a1e 0 14px, transparent 14px 28px); }
-.film::before { top: 5px; } .film::after { bottom: 5px; }
-.strip { display: inline-flex; gap: 10px; padding-right: 10px; }
-.strip img { height: clamp(110px, 16vw, 190px); width: auto; border-radius: 2px; filter: sepia(0.25) contrast(1.05); }
 
 /* Galerie */
 .gal-sec { padding-top: 40px; padding-bottom: 80px; }
@@ -103,12 +70,7 @@
 .pv { left: 12px; } .nx { right: 12px; }
 .lb p { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; font-size: 14px; opacity: 0.8; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .stack, .iv, .ring, .ring svg, .eq i, .ieq i, .focus { animation: none !important; }
-  .phero h1 span { animation: none; opacity: 1; transform: none; }
-  .tile-in, .s2, .s3 { transition: none; } .tile .art img { filter: none; transform: none; transition: none; }
+  .iv, .ring, .ring svg, .eq i, .ieq i { animation: none !important; }
+  .tile-in { transition: none; } .tile .art img { filter: none; transform: none; transition: none; }
 }
 
-/* Bandeau défilant (composant Marquee), repris de l'ancien hero.css. */
-.mq { position: absolute; left: 0; white-space: nowrap; }
-.mqt { display: inline-block; will-change: transform; }
-.mqt span { display: inline-block; padding-right: 0.25em; }

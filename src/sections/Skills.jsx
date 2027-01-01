@@ -25,20 +25,38 @@ function Logo({ name }) {
   return <span className="sk-ico mono" aria-hidden="true">{x.mono}</span>;
 }
 
-// Compétences groupées comme sur le CV, avec les logos officiels.
+// Groupes du CV, remis dans l'ordre d'une architecture : de l'interface jusqu'aux données, puis l'outillage.
+const en = (label) => (typeof label === "string" ? label : label.en);
+const group = (name) => STACK.find(([label]) => en(label) === name) || [name, []];
+const LAYERS = [
+  ["Frontend & mobile", "ui/"], ["Backend", "api/"], ["Security", "auth/"], ["Databases", "data/"], ["DevOps & tools", "ops/"], ["Methods", "team/"],
+].map(([name, path]) => [...group(name), path]);
+
+// Compétences : les langages en bandeau, puis la stack couche par couche, reliée par un bus
+// où circulent des requêtes (de l'interface aux données) et leurs réponses.
 export default function Skills() {
   const { t, p } = useT();
+  const [langLabel, langs] = group("Languages");
   return (
     <section id="competences" className="sx">
       <div className="wrap sx-split">
         <div className="sx-side"><SectionHead title={t("skills.title")} lead={t("skills.lead")} /></div>
-        <div className="sk">
-          {STACK.map(([cat, items], i) => (
-            <Reveal key={i} delay={i * 0.04} className="sk-row">
-              <h3>{p(cat)}</h3>
-              <ul>{items.map((name) => <li key={name} style={{ "--c": colorOf(name) }}><Logo name={name} /><span>{name}</span></li>)}</ul>
-            </Reveal>
-          ))}
+        <div className="stk">
+          <Reveal className="stk-langs">
+            <span className="stk-k"><code>src/</code>{p(langLabel)}</span>
+            <ul>{langs.map((name) => <li key={name} style={{ "--c": colorOf(name) }}><Logo name={name} /><span>{name}</span></li>)}</ul>
+          </Reveal>
+          <div className="stk-body">
+          <span className="stk-bus" aria-hidden="true"><i /><i /><i /></span>
+          <ol className="stk-layers">
+            {LAYERS.map(([label, items, path], i) => (
+              <Reveal as="li" key={path} delay={i * 0.05} className="stk-l" style={{ "--i": i }}>
+                <span className="stk-k"><code>{path}</code>{p(label)}</span>
+                <ul>{items.map((name) => <li key={name} style={{ "--c": colorOf(name) }}><Logo name={name} /><span>{name}</span></li>)}</ul>
+              </Reveal>
+            ))}
+          </ol>
+          </div>
         </div>
       </div>
     </section>

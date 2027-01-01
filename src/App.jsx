@@ -9,6 +9,7 @@ import { useTheme } from "./hooks/useTheme.js";
 import { NAV, PROFILE, PROJECTS } from "./data/content.js";
 import { CASES } from "./data/cases.js";
 import { downloadCv } from "./lib/cv.js";
+import { jumpTop, startSmooth } from "./lib/smooth.js";
 import { useT } from "./i18n/lang.jsx";
 import { downloadVCard } from "./sections/Contact.jsx";
 
@@ -36,6 +37,9 @@ export default function App() {
   const [trans, setTrans] = useState(null); // { to: "perso" | "pro", x, y }
   const [palette, setPalette] = useState(false);
   const [hire, setHire] = useState(false);
+
+  // Défilement fluide (souris et pavé tactile seulement).
+  useEffect(() => { startSmooth(); }, []);
 
   // Design 2027 (police Geist, noir d'encre) sur tout le côté pro ; le côté perso garde son propre style.
   useLayoutEffect(() => { document.documentElement.classList.toggle("v27", !isPerso); }, [isPerso]);
@@ -65,7 +69,7 @@ export default function App() {
     const r = e?.currentTarget?.getBoundingClientRect?.();
     setTrans({ to: isPerso ? "pro" : "perso", x: r ? r.left + r.width / 2 : innerWidth / 2, y: r ? r.top + r.height / 2 : 40 });
   };
-  const onMid = () => { location.hash = trans.to === "perso" ? "photographie" : ""; scrollTo(0, 0); };
+  const onMid = () => { location.hash = trans.to === "perso" ? "photographie" : ""; jumpTop(); };
 
   const actions = useMemo(() => {
     const away = isPerso || caseSlug || isFeedback;

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import Clock from "./Clock.jsx";
+import Circuit from "./Circuit.jsx";
+import CodeCard from "./CodeCard.jsx";
 import Icon from "./Icons.jsx";
 import SITE from "../data/site.json";
 import { useT } from "../i18n/lang.jsx";
@@ -7,7 +8,6 @@ import { reducedMotion } from "../hooks/useReducedMotion.js";
 import { unlockAudio } from "../lib/audioUnlock.js";
 import { downloadCv } from "../lib/cv.js";
 import portrait from "../assets/amine.webp";
-import backdrop from "../assets/bg/hero-backdrop.webp";
 
 // Story « Découvrir Amine » : chargée seulement au clic (préchargée quand le navigateur est libre).
 const Wrapped = lazy(() => import("./Wrapped.jsx"));
@@ -18,17 +18,18 @@ const COPY = {
     status: `${SITE.role} chez ${SITE.company}`,
     text: "Je conçois des API .NET fiables chez Capgemini. Le reste du temps, je photographie Casablanca et sa lumière du soir.",
     story: "Découvrir Amine", storySub: "Mon parcours en 1 minute", projects: "Voir mes projets", cv: "Mon CV",
-    f1: "Ingénieur informatique depuis 2026", f2: "Oracle Certified Professional", f3: "Heure locale", alt: "Portrait d’Amine Eddahiry en costume",
+    alt: "Portrait d’Amine Eddahiry en costume",
   },
   en: {
     status: `${SITE.role} at ${SITE.company}`,
     text: "I build reliable .NET APIs at Capgemini. The rest of the time, I photograph Casablanca and its evening light.",
     story: "Discover Amine", storySub: "My story in 1 minute", projects: "See my projects", cv: "My resume",
-    f1: "Software Engineer since 2026", f2: "Oracle Certified Professional", f3: "Local time", alt: "Portrait of Amine Eddahiry in a suit",
+    alt: "Portrait of Amine Eddahiry in a suit",
   },
 };
 
-// Hero « couverture » : le nom en très grand, le portrait détouré posé devant, une lumière chaude derrière.
+// Hero « couverture » : le nom en très grand, le portrait détouré posé devant, une grille de circuit vivante
+// derrière, et le profil écrit en C# dans une fenêtre d’éditeur.
 export default function Hero({ ready, onSwitch }) {
   const { lang, p } = useT();
   const c = COPY[lang] || COPY.fr;
@@ -73,7 +74,7 @@ export default function Hero({ ready, onSwitch }) {
   return (
     <header className={"hx" + (ready ? " go" : "")} ref={root} onPointerMove={move} onPointerLeave={reset}>
       <div className="hx-bg" aria-hidden="true">
-        <span className="hx-photo" style={{ backgroundImage: `url(${backdrop})` }} />
+        <Circuit />
         <span className="hx-spot" />
         <span className="hx-grain" />
       </div>
@@ -102,11 +103,7 @@ export default function Hero({ ready, onSwitch }) {
             </div>
           </div>
 
-          <ul className="hx-facts">
-            <li><b>{SITE.company}</b><span>{c.f1}</span></li>
-            <li><b>Java SE 17</b><span>{c.f2}</span></li>
-            <li><b>Casablanca <Clock /></b><span>{c.f3}</span></li>
-          </ul>
+          <CodeCard start={ready} lang={lang} />
         </div>
       </div>
 

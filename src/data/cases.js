@@ -23,7 +23,7 @@ export const CASES = {
   "dar-vision": {
     type: L("App mobile · IA", "Mobile app · AI"), teaser: L("Photo de ta pièce → nouveau design par IA, selon ton style et ta palette.", "Photo of your room → a new AI design in your style and palette."),
     year: "2025–2026", role: L("Projet de fin d’année (PFA) · EMSI", "End-of-year project · EMSI"), duration: L("Application mobile + backend + IA", "Mobile app + backend + AI"),
-    accent: "#E3A04A",
+    accent: "#8B5CF6",
     highlights: [
       { v: "78 %", l: L("de précision du modèle entraîné", "accuracy of the trained model") },
       { v: "2", l: L("modèles d’IA complémentaires", "complementary AI models") },

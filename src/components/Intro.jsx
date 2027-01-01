@@ -3,15 +3,27 @@ import SITE from "../data/site.json";
 import { reducedMotion } from "../hooks/useReducedMotion.js";
 import { useT } from "../i18n/lang.jsx";
 
-// Intro « la ligne » : le nom se compose lettre par lettre au-dessus d’une ligne qui se trace (compteur 0 → 100),
-// puis l’écran s’ouvre en deux le long de cette ligne et dévoile l’accueil. Une fois par visite, passable d’un clic.
+// Intro « la ligne » : le nom se déchiffre lettre par lettre (des symboles de code qui se figent en lettres)
+// au-dessus d’une ligne qui se trace (compteur 0 → 100), puis l’écran s’ouvre en deux le long de cette ligne
+// et dévoile l’accueil. Une fois par visite, passable d’un clic.
 const SEEN = "intro-v27";
 const DRAW = 1500; // durée du tracé (ms)
+const GLYPHS = "{}<>/\\=+*#%&$[]01ABCDEFXYZ";
+const STEP = 55; // une lettre se fige toutes les 55 ms
+const glyph = (i, tick) => GLYPHS[(i * 7 + tick * 13) % GLYPHS.length];
 
 export default function Intro({ phase, setPhase }) {
   const { t, p } = useT();
   const [n, setN] = useState(0);
+  const [tick, setTick] = useState(0);
   const line = useRef(null);
+
+  // Déchiffrage : un symbole différent toutes les 40 ms jusqu’à ce que chaque lettre soit figée.
+  useEffect(() => {
+    if (phase) return;
+    const id = setInterval(() => setTick((k) => k + 1), 40);
+    return () => clearInterval(id);
+  }, [phase]);
 
   useEffect(() => {
     if (phase) return;
@@ -41,20 +53,26 @@ export default function Intro({ phase, setPhase }) {
 
   if (phase === 2) return null;
   const name = SITE.profile.name;
+  const elapsed = tick * 40;
+  const headline = p(SITE.headline) || SITE.role;
+  const solvedHead = Math.max(0, Math.floor((elapsed - 450) / 18));
   let i = 0;
   return (
     <div className={"ix" + (phase ? " out" : "")} role="status" aria-label={t("intro.welcome")} onClick={() => setPhase(1)}>
       <div className="ix-half ix-top">
         <p className="ix-name" aria-hidden="true">
           {name.split(" ").map((w, wi) => (
-            <span className="ix-w" key={wi}>{[...w].map((c) => <span key={i} style={{ "--i": i++ }}>{c}</span>)}</span>
+            <span className="ix-w" key={wi}>{[...w].map((c) => {
+              const k = i++, solved = elapsed >= 180 + k * STEP;
+              return <span key={k} className={solved ? "ok" : ""} style={{ "--i": k }}><b>{c}</b>{!solved && <i>{glyph(k, tick)}</i>}</span>;
+            })}</span>
           ))}
         </p>
       </div>
       <div className="ix-line" aria-hidden="true"><i ref={line} /></div>
       <div className="ix-half ix-bot">
         <div className="ix-meta" aria-hidden="true">
-          <span>{p(SITE.headline) || SITE.role}</span>
+          <span>{[...headline].map((c, k) => (k < solvedHead || c === " " ? c : k < solvedHead + 6 ? glyph(k, tick) : "")).join("")}</span>
           <span className="ix-n">{String(n).padStart(3, "0")}</span>
         </div>
       </div>
